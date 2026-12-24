@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "C04 v1 · 已验证的服务端范围、变更与回执",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/Scope"
+    },
+    {
+      "$ref": "#/definitions/AccessChanged"
+    },
+    {
+      "$ref": "#/definitions/AccessReceipt"
+    }
+  ],
+  "definitions": {
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expires_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "verified": {
+          "const": true,
+          "description": "Set by the trusted verifier after subject identification."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "True when the device is a verified private endpoint for this scope. Private operations require this in addition to their action and current binding."
+        }
+      },
+      "required": [
+        "subject",
+        "workspace",
+        "device",
+        "purpose",
+        "version",
+        "expires_at",
+        "actions",
+        "sources",
+        "destinations",
+        "verified",
+        "private"
+      ],
+      "additionalProperties": false,
+      "description": "Projection from a trusted server binding. The authenticated session supplies subject, workspace and device. Check the operation's purpose, current version, expiry, actions, sources and destinations before use."
+    },
+    "AccessChanged": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Version of the invalidation, greater than the scope it invalidates."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "effective_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "event_id",
+        "subject",
+        "workspace",
+        "purpose",
+        "scope_version",
+        "reason",
+        "affected_refs",
+        "effective_at"
+      ],
+      "additionalProperties": false,
+      "description": "A server-issued invalidation for this subject, workspace and purpose. Consumers compare scope versions, ignore duplicate delivery and reject stale work at the affected boundary."
+    },
+    "AccessReceipt": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "confirmed",
+            "failed"
+          ]
+        },
+        "proof_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque evidence reference from the responsible target. Pending and failed receipts do not establish completion."
+        }
+      },
+      "required": [
+        "event_id",
+        "scope_version",
+        "target",
+        "action",
+        "status",
+        "proof_ref"
+      ],
+      "additionalProperties": false,
+      "description": "Evidence for one applicable cleanup action. Match event_id, scope_version, target and action against the cleanup plan. Only a matching confirmed receipt with proof contributes completion evidence."
+    },
+    "PrivateScope": {
+      "description": "Scope projection for operations that require a verified private endpoint. The receiving operation still checks all bindings and time.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Scope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "private": {
+              "const": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "description": "Trusted server-side exchange. Validate document shape here and provenance, scope bindings, time and replay at the receiving entry point."
+}

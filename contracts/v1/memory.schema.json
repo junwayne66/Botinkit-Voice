@@ -1,0 +1,1752 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "C09 v1 · 独立记忆直接契约",
+  "description": "保留无信封的 v1 本地数据形状。逻辑信封不指定传输、调用方向或跨客户端共享。现有内核支持本地读写和取消，Sync 返回 unsupported。",
+  "definitions": {
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authority_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verified": {
+          "const": true
+        },
+        "consent": {
+          "const": true
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "expires_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T.+(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "subject",
+        "workspace",
+        "purpose",
+        "version",
+        "authority_epoch",
+        "verified",
+        "consent",
+        "private",
+        "expires_at",
+        "actions",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        },
+        "final": {
+          "const": true
+        },
+        "confirmed": {
+          "const": true
+        },
+        "retain_until": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T.+(Z|[+-][0-9]{2}:[0-9]{2})$"
+        }
+      },
+      "required": [
+        "event_id",
+        "source_id",
+        "turn_id",
+        "revision",
+        "text",
+        "final",
+        "confirmed",
+        "retain_until"
+      ],
+      "additionalProperties": false
+    },
+    "Query": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "Fact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        },
+        "kind": {
+          "enum": [
+            "preference",
+            "decision"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        },
+        "retain_until": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T.+(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "cold": {
+          "type": "boolean"
+        },
+        "protected": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "value",
+        "kind",
+        "version",
+        "event_id",
+        "turn_id",
+        "revision",
+        "source_id",
+        "evidence",
+        "retain_until",
+        "cold",
+        "protected"
+      ],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "facts": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/definitions/Fact"
+          }
+        },
+        "watermark": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clarify": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "facts",
+        "watermark",
+        "clarify"
+      ],
+      "additionalProperties": false
+    },
+    "Correction": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "fact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event": {
+          "$ref": "#/definitions/Event"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "request_id",
+        "fact_id",
+        "expected_version",
+        "event",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Deletion": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "fact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "fact_id",
+            "expected_version"
+          ],
+          "not": {
+            "required": [
+              "source_id"
+            ]
+          }
+        },
+        {
+          "required": [
+            "source_id"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "fact_id"
+                ]
+              },
+              {
+                "required": [
+                  "expected_version"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "TurnKey": {
+      "type": "object",
+      "properties": {
+        "original_call_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "original_call_key",
+        "turn_id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "InspectTarget": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "event",
+            "fact",
+            "cleanup"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Handoff": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "state": {
+          "enum": [
+            "not_received",
+            "not_saved",
+            "staged",
+            "pending",
+            "published"
+          ]
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Fact"
+          }
+        }
+      },
+      "required": [
+        "event_id",
+        "state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "facts"
+            ],
+            "properties": {
+              "facts": {
+                "minItems": 1,
+                "type": "array"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "facts"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "已暂存要求持久确认。ACK 未知为待核；以原事件键查询。已处理不等同于已发布。"
+    },
+    "Cleanup": {
+      "type": "object",
+      "properties": {
+        "cleanup_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "watermark": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "complete"
+          ]
+        }
+      },
+      "required": [
+        "cleanup_id",
+        "watermark",
+        "state"
+      ],
+      "additionalProperties": false,
+      "description": "仅报告所选记忆实例的清理。启用同步时，仍需适用目标的核销回执。"
+    },
+    "Inspection": {
+      "type": "object",
+      "properties": {
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Fact"
+          }
+        },
+        "handoff": {
+          "$ref": "#/definitions/Handoff"
+        },
+        "cleanup": {
+          "$ref": "#/definitions/Cleanup"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "facts"
+          ]
+        },
+        {
+          "required": [
+            "handoff"
+          ]
+        },
+        {
+          "required": [
+            "cleanup"
+          ]
+        }
+      ],
+      "description": "当前内核仅列出仍可见的事实。越权不得暴露存在性。"
+    },
+    "SyncInput": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "grant_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "after_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "through_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fact",
+              "correction",
+              "tombstone"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "target_id",
+        "grant_version",
+        "batch_id",
+        "after_seq",
+        "through_seq",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "description": "单独获准后才建立同步批次。按连续游标取增量，through_seq 不得早于 after_seq，撤权后停止新批次。"
+    },
+    "SyncReceipt": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "grant_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "ack_through": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "applied",
+            "gap",
+            "conflict",
+            "revoked"
+          ]
+        },
+        "cleanup": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Cleanup"
+          }
+        }
+      },
+      "required": [
+        "target_id",
+        "grant_version",
+        "batch_id",
+        "ack_through",
+        "state",
+        "cleanup"
+      ],
+      "additionalProperties": false,
+      "description": "仅确认连续序列。重复批次按原标识查证，缺口不推进；目标尚未核销的删除保持待核。"
+    },
+    "Request": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "const": "request"
+        },
+        "operation": {
+          "enum": [
+            "Ingest",
+            "Recall",
+            "Correct",
+            "Forget",
+            "Inspect",
+            "Sync"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "scope": {
+          "$ref": "#/definitions/Scope"
+        },
+        "remaining_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event": {
+          "$ref": "#/definitions/Event"
+        },
+        "query": {
+          "$ref": "#/definitions/Query"
+        },
+        "turn": {
+          "$ref": "#/definitions/TurnKey"
+        },
+        "correction": {
+          "$ref": "#/definitions/Correction"
+        },
+        "deletion": {
+          "$ref": "#/definitions/Deletion"
+        },
+        "inspect": {
+          "$ref": "#/definitions/InspectTarget"
+        },
+        "sync": {
+          "$ref": "#/definitions/SyncInput"
+        }
+      },
+      "required": [
+        "message",
+        "operation",
+        "request_id",
+        "instance_id",
+        "scope",
+        "remaining_ms"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Ingest"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "event"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "query"
+                  ]
+                },
+                {
+                  "required": [
+                    "turn"
+                  ]
+                },
+                {
+                  "required": [
+                    "correction"
+                  ]
+                },
+                {
+                  "required": [
+                    "deletion"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspect"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Recall"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "query",
+              "turn"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "event"
+                  ]
+                },
+                {
+                  "required": [
+                    "correction"
+                  ]
+                },
+                {
+                  "required": [
+                    "deletion"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspect"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Correct"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "correction"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "event"
+                  ]
+                },
+                {
+                  "required": [
+                    "query"
+                  ]
+                },
+                {
+                  "required": [
+                    "turn"
+                  ]
+                },
+                {
+                  "required": [
+                    "deletion"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspect"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Forget"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "deletion"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "event"
+                  ]
+                },
+                {
+                  "required": [
+                    "query"
+                  ]
+                },
+                {
+                  "required": [
+                    "turn"
+                  ]
+                },
+                {
+                  "required": [
+                    "correction"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspect"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Inspect"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "event"
+                  ]
+                },
+                {
+                  "required": [
+                    "query"
+                  ]
+                },
+                {
+                  "required": [
+                    "turn"
+                  ]
+                },
+                {
+                  "required": [
+                    "correction"
+                  ]
+                },
+                {
+                  "required": [
+                    "deletion"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Sync"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "sync"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "event"
+                  ]
+                },
+                {
+                  "required": [
+                    "query"
+                  ]
+                },
+                {
+                  "required": [
+                    "turn"
+                  ]
+                },
+                {
+                  "required": [
+                    "correction"
+                  ]
+                },
+                {
+                  "required": [
+                    "deletion"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspect"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "description": "调用方选择单一实例。内嵌请求号如存在须与信封相同；Ingest 以事件键、Correct 和 Forget 以请求号去重。同键异参冲突；重放仍受当前授权和墓碑约束。"
+    },
+    "MemorySlice": {
+      "type": "object",
+      "properties": {
+        "turn": {
+          "$ref": "#/definitions/TurnKey"
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authority_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "valid_until": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T.+(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "snapshot": {
+          "$ref": "#/definitions/Snapshot"
+        },
+        "revocation_watermark": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "turn",
+        "scope_version",
+        "authority_epoch",
+        "valid_until",
+        "snapshot",
+        "revocation_watermark"
+      ],
+      "additionalProperties": false,
+      "description": "仅供当前未取消的请求和轮次使用。接收时还需核对所选实例、当前权限、权威代号、水位与有效期。证据撤回后旧快照失效；瞬时使用不授权持久化、转发或切换实例。"
+    },
+    "Response": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "const": "response"
+        },
+        "operation": {
+          "enum": [
+            "Ingest",
+            "Recall",
+            "Correct",
+            "Forget",
+            "Inspect",
+            "Sync"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "denied",
+            "invalid",
+            "conflict",
+            "failed",
+            "canceled",
+            "expired",
+            "unsupported"
+          ]
+        },
+        "handoff": {
+          "$ref": "#/definitions/Handoff"
+        },
+        "slice": {
+          "$ref": "#/definitions/MemorySlice"
+        },
+        "fact": {
+          "$ref": "#/definitions/Fact"
+        },
+        "cleanup": {
+          "$ref": "#/definitions/Cleanup"
+        },
+        "inspection": {
+          "$ref": "#/definitions/Inspection"
+        },
+        "sync": {
+          "$ref": "#/definitions/SyncReceipt"
+        }
+      },
+      "required": [
+        "message",
+        "operation",
+        "request_id",
+        "instance_id",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Ingest"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "operation",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "handoff"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "slice"
+                  ]
+                },
+                {
+                  "required": [
+                    "fact"
+                  ]
+                },
+                {
+                  "required": [
+                    "cleanup"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspection"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Recall"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "operation",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "slice"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "handoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "fact"
+                  ]
+                },
+                {
+                  "required": [
+                    "cleanup"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspection"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Correct"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "operation",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "fact"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "handoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "slice"
+                  ]
+                },
+                {
+                  "required": [
+                    "cleanup"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspection"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Forget"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "operation",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "cleanup"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "handoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "slice"
+                  ]
+                },
+                {
+                  "required": [
+                    "fact"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspection"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Inspect"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "operation",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "inspection"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "handoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "slice"
+                  ]
+                },
+                {
+                  "required": [
+                    "fact"
+                  ]
+                },
+                {
+                  "required": [
+                    "cleanup"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "Sync"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "operation",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "sync"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "handoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "slice"
+                  ]
+                },
+                {
+                  "required": [
+                    "fact"
+                  ]
+                },
+                {
+                  "required": [
+                    "cleanup"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspection"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "ok"
+                }
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "handoff"
+                  ]
+                },
+                {
+                  "required": [
+                    "slice"
+                  ]
+                },
+                {
+                  "required": [
+                    "fact"
+                  ]
+                },
+                {
+                  "required": [
+                    "cleanup"
+                  ]
+                },
+                {
+                  "required": [
+                    "inspection"
+                  ]
+                },
+                {
+                  "required": [
+                    "sync"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "description": "鉴权失败、取消、过期或失败均不得返回证据。失败与成功但无命中有别；拒绝或超时不触发隐式转存。"
+    },
+    "Cancel": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "const": "cancel"
+        },
+        "operation": {
+          "const": "Recall"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "turn": {
+          "$ref": "#/definitions/TurnKey"
+        }
+      },
+      "required": [
+        "message",
+        "operation",
+        "request_id",
+        "instance_id",
+        "turn"
+      ],
+      "additionalProperties": false,
+      "description": "以原请求及轮次取消。消费方立即作废，不能等待取消确认或采纳迟回。"
+    },
+    "AccessChange": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "const": "access_changed"
+        },
+        "change_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authority_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "change": {
+          "enum": [
+            "consent_enabled",
+            "consent_revoked",
+            "source_withdrawn",
+            "sync_revoked"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "message",
+        "change_id",
+        "instance_id",
+        "subject",
+        "workspace",
+        "purpose",
+        "scope_version",
+        "authority_epoch",
+        "change"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "change": {
+                "const": "consent_enabled"
+              }
+            },
+            "required": [
+              "change"
+            ]
+          },
+          "then": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "source_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "target_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "change": {
+                "const": "consent_revoked"
+              }
+            },
+            "required": [
+              "change"
+            ]
+          },
+          "then": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "source_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "target_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "change": {
+                "const": "source_withdrawn"
+              }
+            },
+            "required": [
+              "change"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_id"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "target_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "change": {
+                "const": "sync_revoked"
+              }
+            },
+            "required": [
+              "change"
+            ]
+          },
+          "then": {
+            "required": [
+              "target_id"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "source_id"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "description": "受信宿主/A1 变更通知，不能代替 Scope 或清理回执。"
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/Scope"
+    },
+    {
+      "$ref": "#/definitions/Event"
+    },
+    {
+      "$ref": "#/definitions/Query"
+    },
+    {
+      "$ref": "#/definitions/Fact"
+    },
+    {
+      "$ref": "#/definitions/Snapshot"
+    },
+    {
+      "$ref": "#/definitions/Correction"
+    },
+    {
+      "$ref": "#/definitions/Deletion"
+    },
+    {
+      "$ref": "#/definitions/Request"
+    },
+    {
+      "$ref": "#/definitions/Response"
+    },
+    {
+      "$ref": "#/definitions/Cancel"
+    },
+    {
+      "$ref": "#/definitions/AccessChange"
+    }
+  ]
+}

@@ -1,0 +1,1449 @@
+{
+  "valid": [
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "event_id": "s-1",
+      "type": "conversation.started",
+      "server_event_seq": 1,
+      "input_snapshots_v1": true,
+      "mode": "call"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-2",
+      "revision": 1,
+      "type": "conversation.item.input_audio_transcription.delta",
+      "text": "小刺尾",
+      "stable_chars": 2
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-3",
+      "revision": 2,
+      "type": "conversation.item.input_audio_transcription.completed",
+      "text": "小刺猬",
+      "server_event_seq": 2
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-4",
+      "revision": 2,
+      "type": "turn.committed",
+      "text": "小刺猬",
+      "server_event_seq": 3,
+      "last_speech_ts": 3840
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.created",
+      "event_id": "s-5",
+      "server_event_seq": 4
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "barge_in.decision",
+      "event_id": "s-6",
+      "server_event_seq": 5,
+      "action": "stop",
+      "reason": "confirmed"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {
+        "input_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rates": [
+            16000
+          ],
+          "chunk_period_ms": 20,
+          "transcription": "final_only"
+        },
+        "output_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rate": 24000,
+          "chunk_period_ms": 20
+        },
+        "interaction_modes": [
+          "call"
+        ],
+        "supports": {
+          "input_snapshots_v1": true,
+          "board_markdown": true,
+          "playback_ack": true,
+          "session_resume": false
+        }
+      }
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.heartbeat_ack",
+      "t": 5000
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "output_audio_buffer.clear",
+      "event_id": "s-7",
+      "server_event_seq": 6
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.cancel",
+      "event_id": "s-7",
+      "server_event_seq": 6
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.done",
+      "event_id": "s-7",
+      "server_event_seq": 6,
+      "status": "completed"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.done",
+      "event_id": "s-7",
+      "server_event_seq": 6,
+      "status": "failed"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.done",
+      "event_id": "s-7",
+      "server_event_seq": 6,
+      "status": "cancelled"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.done",
+      "event_id": "s-7",
+      "server_event_seq": 6,
+      "status": "truncated"
+    },
+    {
+      "type": "error",
+      "event_id": "s-8",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "ts_ms": 900,
+      "fatal": false,
+      "retryable": false,
+      "code": "input_gap",
+      "input_epoch": 0
+    }
+  ],
+  "invalid": [
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": -1,
+      "segment_id": "i2",
+      "event_id": "s-2",
+      "revision": 1,
+      "type": "conversation.item.input_audio_transcription.delta",
+      "text": "小刺尾",
+      "stable_chars": 2
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-2",
+      "revision": 0,
+      "type": "conversation.item.input_audio_transcription.delta",
+      "text": "小刺尾",
+      "stable_chars": 2
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-3",
+      "revision": 2,
+      "type": "conversation.item.input_audio_transcription.completed",
+      "text": "",
+      "server_event_seq": 2
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-3",
+      "revision": 2,
+      "type": "conversation.item.input_audio_transcription.completed",
+      "text": "小刺猬",
+      "server_event_seq": 0
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "input_epoch": 1,
+      "segment_id": "i2",
+      "event_id": "s-2",
+      "revision": 1,
+      "type": "conversation.item.input_audio_transcription.delta",
+      "text": "小刺尾",
+      "stable_chars": -1
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {}
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {
+        "input_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rates": [
+            16000
+          ],
+          "chunk_period_ms": 20,
+          "transcription": "final_only"
+        },
+        "output_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rate": 24000,
+          "chunk_period_ms": 20
+        },
+        "interaction_modes": [],
+        "supports": {
+          "input_snapshots_v1": true,
+          "board_markdown": true,
+          "playback_ack": true,
+          "session_resume": false
+        }
+      }
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {
+        "input_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rates": [
+            16000
+          ],
+          "chunk_period_ms": 20,
+          "transcription": "final_only"
+        },
+        "output_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rate": 24000,
+          "chunk_period_ms": 20
+        },
+        "interaction_modes": [
+          "call"
+        ],
+        "supports": {
+          "input_snapshots_v1": true,
+          "board_markdown": true,
+          "playback_ack": true,
+          "session_resume": false
+        },
+        "required": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {
+        "input_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rates": [
+            16000
+          ],
+          "chunk_period_ms": 20,
+          "transcription": "final_only"
+        },
+        "output_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rate": 16000,
+          "chunk_period_ms": 20
+        },
+        "interaction_modes": [
+          "call"
+        ],
+        "supports": {
+          "input_snapshots_v1": true,
+          "board_markdown": true,
+          "playback_ack": true,
+          "session_resume": false
+        }
+      }
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.heartbeat_ack",
+      "t": "5000"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.done",
+      "event_id": "s-7",
+      "server_event_seq": 6
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "response.done",
+      "event_id": "s-7",
+      "server_event_seq": 6,
+      "status": "unknown"
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "",
+      "item_id": "m1",
+      "epoch": 3,
+      "type": "output_audio_buffer.clear",
+      "event_id": "s-7",
+      "server_event_seq": 6
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 10,
+      "conversation_id": "c1",
+      "turn_id": "t2",
+      "revision": 2,
+      "response_id": "r1",
+      "item_id": "m1",
+      "epoch": -1,
+      "type": "output_audio_buffer.clear",
+      "event_id": "s-7",
+      "server_event_seq": 6
+    },
+    {
+      "type": "error",
+      "event_id": "s-8",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "ts_ms": 900,
+      "fatal": false,
+      "retryable": false,
+      "code": "input_gap"
+    },
+    {
+      "type": "error",
+      "event_id": "s-8",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "ts_ms": 900,
+      "fatal": false,
+      "retryable": false,
+      "code": "input_gap",
+      "input_epoch": -1
+    },
+    {
+      "type": "error",
+      "event_id": "s-8",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "ts_ms": 900,
+      "fatal": true,
+      "retryable": false,
+      "code": "input_gap",
+      "input_epoch": 1
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {
+        "input_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rates": [
+            16000
+          ],
+          "chunk_period_ms": 20,
+          "transcription": "final_only"
+        },
+        "output_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rate": 24000,
+          "chunk_period_ms": 20
+        },
+        "interaction_modes": [
+          "call"
+        ],
+        "supports": {
+          "input_snapshots_v1": true,
+          "board_markdown": true,
+          "playback_ack": true,
+          "session_resume": true
+        }
+      },
+      "resumed": true,
+      "resume_token": ""
+    },
+    {
+      "session_id": "s-1",
+      "ts_ms": 1,
+      "event_id": "s-1",
+      "type": "session.created",
+      "capabilities": {
+        "input_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rates": [
+            16000
+          ],
+          "chunk_period_ms": 20,
+          "transcription": "final_only"
+        },
+        "output_audio": {
+          "codecs": [
+            "pcm16"
+          ],
+          "sample_rate": 24000,
+          "chunk_period_ms": 20
+        },
+        "interaction_modes": [
+          "call"
+        ],
+        "supports": {
+          "input_snapshots_v1": true,
+          "board_markdown": true,
+          "playback_ack": true,
+          "session_resume": false
+        }
+      },
+      "resumed": true,
+      "resume_token": "synthetic-resume"
+    },
+    {
+      "type": "session.snapshot",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "event_id": "s-20",
+      "ts_ms": 12000,
+      "base_server_event_seq": 815,
+      "mode": "call",
+      "policy": "listen_only",
+      "config_version": 1,
+      "remaining_ms": 0,
+      "muted": true,
+      "terminated_responses": [
+        {
+          "response_id": "r-old",
+          "item_id": "i-old",
+          "epoch": 1,
+          "ack_seq": 3,
+          "position_ms": 20,
+          "played_ms": 20
+        }
+      ],
+      "server_event_seq": 815
+    },
+    {
+      "type": "session.snapshot",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "event_id": "s-20",
+      "ts_ms": 12000,
+      "base_server_event_seq": 815,
+      "mode": "call",
+      "policy": "listen_only",
+      "config_version": 1,
+      "remaining_ms": 0,
+      "muted": true,
+      "terminated_responses": [
+        {
+          "response_id": "r-old",
+          "item_id": "i-old",
+          "epoch": 1,
+          "ack_seq": 3,
+          "position_ms": 20,
+          "played_ms": -1
+        }
+      ]
+    },
+    {
+      "type": "session.ready",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "event_id": "s-20",
+      "ts_ms": 12000,
+      "base_server_event_seq": 815
+    }
+  ],
+  "traces": [
+    {
+      "name": "frames",
+      "steps": [
+        "uplink.bin 16+640",
+        "downlink.bin 16+960",
+        "tail.bin 16+128",
+        "controls.json"
+      ],
+      "expect": "16kHz uplink, 24kHz downlink, 20ms full frames"
+    },
+    {
+      "name": "revision",
+      "steps": [
+        "delta 1",
+        "completed 2",
+        "delta 1",
+        "commit 2"
+      ],
+      "expect": "小刺猬"
+    },
+    {
+      "name": "interruption",
+      "steps": [
+        "duck E1",
+        "stop E1",
+        "reply E2",
+        "audio E1"
+      ],
+      "expect": "discard E1"
+    },
+    {
+      "name": "disconnect",
+      "steps": [
+        "gap before final",
+        "close"
+      ],
+      "expect": "no synthetic end; session_resume=false"
+    },
+    {
+      "name": "ack identity",
+      "steps": [
+        "c-2",
+        "identical c-2",
+        "altered c-2",
+        "expired c-2"
+      ],
+      "expect": "once; ok; conflict; reconcile_required"
+    },
+    {
+      "name": "order",
+      "steps": [
+        "ack 2",
+        "ack 1",
+        "ack 2 different cursor"
+      ],
+      "expect": "ignore older; reject conflict"
+    },
+    {
+      "name": "mute before hello",
+      "steps": [
+        "mute",
+        "hello",
+        "started",
+        "unmute"
+      ],
+      "expect": "mute first; zero input until explicit unmute; fresh epoch"
+    },
+    {
+      "name": "startup",
+      "steps": [
+        "hello",
+        "media before started",
+        "started"
+      ],
+      "expect": "no early capture; activate once"
+    },
+    {
+      "name": "drain",
+      "steps": [
+        "response.done completed",
+        "device drains"
+      ],
+      "expect": "stop reason done only after drain"
+    },
+    {
+      "name": "ESP32 invalid or failed status",
+      "steps": [
+        "absent or unknown status or failed"
+      ],
+      "expect": "flush and report actual cursor"
+    },
+    {
+      "name": "Go rejects malformed completion",
+      "steps": [
+        "queue audio for the current response",
+        "receive the next sequenced response.done with matching response and epoch but absent or unknown status"
+      ],
+      "expect": "protocol error before advancing the cumulative sequence or applying a playback transition"
+    },
+    {
+      "name": "cancel",
+      "steps": [
+        "wrong id same epoch",
+        "right id stale epoch",
+        "both match"
+      ],
+      "expect": "ignore; ignore; stop"
+    },
+    {
+      "name": "heartbeat",
+      "steps": [
+        "beat 5000",
+        "ack 5000",
+        "beat 10000",
+        "old ack 5000",
+        "ack as string",
+        "two misses"
+      ],
+      "expect": "renew once only; lost"
+    },
+    {
+      "name": "capability",
+      "steps": [
+        "missing required format or unknown required feature"
+      ],
+      "expect": "reject before capture"
+    },
+    {
+      "name": "control bound",
+      "steps": [
+        "fragmented message or >4096 control"
+      ],
+      "expect": "reject, no partial JSON"
+    },
+    {
+      "name": "recovery window",
+      "steps": [
+        "lost",
+        "first network available 29000ms",
+        "authenticated handshake 33000ms"
+      ],
+      "expect": "log both clocks; recovery unverified"
+    },
+    {
+      "name": "no resume",
+      "steps": [
+        "capability false",
+        "lost",
+        "reconnect"
+      ],
+      "expect": "stop media; new ticket and call; no resume claim"
+    },
+    {
+      "name": "synthetic recovery",
+      "steps": [
+        "capability true",
+        "30000 vs 30001",
+        "snapshot"
+      ],
+      "expect": "host fixture only; no production token or authorization proof"
+    },
+    {
+      "name": "input gap",
+      "steps": [
+        "gap E0",
+        "restart E1",
+        "late gap E0",
+        "mute",
+        "gap E1"
+      ],
+      "expect": "restart once; muted capture stays closed"
+    }
+  ],
+  "device_valid": [
+    {
+      "type": "conversation.start",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-1",
+      "trigger": "call",
+      "input_snapshots_v1": true,
+      "board_format": "markdown"
+    },
+    {
+      "type": "playback.stopped",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-7",
+      "response_id": "r-old",
+      "item_id": "i-old",
+      "epoch": 1,
+      "ack_seq": 2,
+      "position_ms": 0,
+      "played_ms": 0,
+      "reason": "interrupt",
+      "method": "dma_lower_bound",
+      "alignment": "estimated"
+    },
+    {
+      "type": "playback.ack",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "response_id": "r-old",
+      "item_id": "i-old",
+      "epoch": 1,
+      "ack_seq": 1,
+      "position_ms": 0,
+      "played_ms": 0,
+      "buffered_ms": 20,
+      "clock_segment": "dma1",
+      "error_bound_ms": 30
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "congestion",
+      "unknown": true
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "dma_overflow",
+      "missing_samples": "unknown"
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "congestion",
+      "missing_samples": 320
+    },
+    {
+      "type": "session.heartbeat",
+      "t": 5000,
+      "last_server_event_seq": 1
+    },
+    {
+      "type": "control.ack",
+      "last_server_event_seq": 1,
+      "gap": true
+    }
+  ],
+  "device_invalid": [
+    {
+      "type": "conversation.start",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-1",
+      "trigger": "call",
+      "input_snapshots_v1": 1
+    },
+    {
+      "type": "playback.stopped",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-7",
+      "response_id": "r-old",
+      "item_id": "i-old",
+      "epoch": 1,
+      "ack_seq": 2,
+      "position_ms": 0,
+      "played_ms": -1,
+      "reason": "interrupt"
+    },
+    {
+      "type": "playback.ack",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "response_id": "r-old",
+      "item_id": "i-old",
+      "epoch": 1,
+      "ack_seq": 1,
+      "position_ms": 0,
+      "played_ms": 0,
+      "buffered_ms": 20,
+      "clock_segment": ""
+    },
+    {
+      "type": "response.cancel",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-6",
+      "response_id": "r-old",
+      "epoch": 65536,
+      "reason": "button"
+    },
+    {
+      "type": "response.cancel",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-6",
+      "response_id": "",
+      "epoch": 1,
+      "reason": "button"
+    },
+    {
+      "type": "session.resume",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "resume_token": "synthetic-resume",
+      "last_server_event_seq": 812,
+      "muted": true,
+      "outage_ms": -1,
+      "outage_source": "socket_error",
+      "outage_error_ms": 0
+    },
+    {
+      "type": "session.resume",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "resume_token": "synthetic-resume",
+      "last_server_event_seq": 812,
+      "muted": true,
+      "outage_ms": 30000,
+      "outage_source": "auth_complete",
+      "outage_error_ms": 0
+    },
+    {
+      "type": "session.resume",
+      "session_id": "s-1",
+      "conversation_id": "c1",
+      "last_server_event_seq": 812,
+      "muted": true,
+      "outage_ms": 30000,
+      "outage_source": "socket_error",
+      "outage_error_ms": 0
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "congestion",
+      "missing_samples": -1
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "first_ts": 320,
+      "reason": "congestion",
+      "unknown": true
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "reason": "congestion",
+      "missing_samples": 320
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "missing_samples": "unknown"
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "",
+      "unknown": true
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "congestion"
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "congestion",
+      "unknown": false
+    },
+    {
+      "type": "input_audio.gap",
+      "session_id": "s-gold",
+      "conversation_id": "gold",
+      "event_id": "c-10",
+      "epoch": 2,
+      "first_ts": 320,
+      "reason": "congestion",
+      "unknown": true,
+      "missing_samples": 320
+    }
+  ],
+  "replay": {
+    "golden_controls": "sdks/protocol/controls.json",
+    "frames": {
+      "uplink": "sdks/protocol/uplink.bin",
+      "downlink": "sdks/protocol/downlink.bin",
+      "tail": "sdks/protocol/tail.bin"
+    },
+    "server": {
+      "hello": {
+        "session_id": "s-1",
+        "ts_ms": 1,
+        "event_id": "s-1",
+        "type": "session.created",
+        "capabilities": {
+          "input_audio": {
+            "codecs": [
+              "pcm16"
+            ],
+            "sample_rates": [
+              16000
+            ],
+            "chunk_period_ms": 20,
+            "transcription": "final_only"
+          },
+          "output_audio": {
+            "codecs": [
+              "pcm16"
+            ],
+            "sample_rate": 24000,
+            "chunk_period_ms": 20
+          },
+          "interaction_modes": [
+            "call"
+          ],
+          "supports": {
+            "input_snapshots_v1": true,
+            "board_markdown": true,
+            "playback_ack": true,
+            "session_resume": false
+          }
+        }
+      },
+      "started": {
+        "session_id": "s-1",
+        "ts_ms": 10,
+        "conversation_id": "c1",
+        "event_id": "s-1",
+        "type": "conversation.started",
+        "server_event_seq": 1,
+        "input_snapshots_v1": true,
+        "mode": "call"
+      },
+      "reply": {
+        "type": "response.created",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 2,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1
+      },
+      "wrong_reply": {
+        "type": "output_audio_buffer.clear",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 3,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-other",
+        "item_id": "i-old",
+        "epoch": 1
+      },
+      "old_epoch": {
+        "type": "output_audio_buffer.clear",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 4,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 0
+      },
+      "generation_done": {
+        "type": "response.done",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 5,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1,
+        "status": "completed"
+      },
+      "clear": {
+        "type": "output_audio_buffer.clear",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 6,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1
+      },
+      "next_reply": {
+        "type": "response.created",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 7,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-new",
+        "item_id": "i-new",
+        "epoch": 2
+      },
+      "failed": {
+        "type": "response.done",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 8,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-new",
+        "item_id": "i-new",
+        "epoch": 2,
+        "status": "failed"
+      },
+      "seq_gap": {
+        "type": "output_audio_buffer.clear",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "server_event_seq": 10,
+        "turn_id": "t2",
+        "revision": 2,
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1
+      },
+      "heartbeat": {
+        "type": "session.heartbeat_ack",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "t": 5000
+      },
+      "resumed": {
+        "session_id": "s-1",
+        "ts_ms": 1,
+        "event_id": "s-1",
+        "type": "session.created",
+        "capabilities": {
+          "input_audio": {
+            "codecs": [
+              "pcm16"
+            ],
+            "sample_rates": [
+              16000
+            ],
+            "chunk_period_ms": 20,
+            "transcription": "final_only"
+          },
+          "output_audio": {
+            "codecs": [
+              "pcm16"
+            ],
+            "sample_rate": 24000,
+            "chunk_period_ms": 20
+          },
+          "interaction_modes": [
+            "call"
+          ],
+          "supports": {
+            "input_snapshots_v1": true,
+            "board_markdown": true,
+            "playback_ack": true,
+            "session_resume": true
+          }
+        },
+        "resumed": true,
+        "resume_token": "synthetic-resume"
+      },
+      "snapshot": {
+        "type": "session.snapshot",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "base_server_event_seq": 815,
+        "mode": "call",
+        "policy": "listen_only",
+        "config_version": 1,
+        "remaining_ms": 0,
+        "muted": true,
+        "terminated_responses": [
+          {
+            "response_id": "r-old",
+            "item_id": "i-old",
+            "epoch": 1,
+            "ack_seq": 3,
+            "position_ms": 20,
+            "played_ms": 20
+          }
+        ]
+      },
+      "ready": {
+        "type": "session.ready",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "event_id": "s-20",
+        "ts_ms": 12000,
+        "base_server_event_seq": 815,
+        "muted": true
+      }
+    },
+    "device": {
+      "cancel": {
+        "type": "response.cancel",
+        "session_id": "s-gold",
+        "conversation_id": "gold",
+        "event_id": "c-6",
+        "response_id": "r-old",
+        "epoch": 1,
+        "reason": "button"
+      },
+      "progress": {
+        "type": "playback.ack",
+        "session_id": "s-gold",
+        "conversation_id": "gold",
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1,
+        "ack_seq": 2,
+        "position_ms": 20,
+        "played_ms": 20,
+        "buffered_ms": 20,
+        "clock_segment": "dma1",
+        "error_bound_ms": 30
+      },
+      "stopped": {
+        "type": "playback.stopped",
+        "session_id": "s-gold",
+        "conversation_id": "gold",
+        "event_id": "c-7",
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1,
+        "ack_seq": 3,
+        "position_ms": 20,
+        "played_ms": 20,
+        "reason": "interrupt",
+        "method": "dma_lower_bound",
+        "alignment": "estimated"
+      },
+      "resume": {
+        "type": "session.resume",
+        "session_id": "s-1",
+        "conversation_id": "c1",
+        "resume_token": "synthetic-resume",
+        "last_server_event_seq": 812,
+        "muted": true,
+        "outage_ms": 30000,
+        "outage_source": "socket_error",
+        "outage_error_ms": 0
+      },
+      "drained": {
+        "type": "playback.stopped",
+        "session_id": "s-gold",
+        "conversation_id": "gold",
+        "event_id": "c-7",
+        "response_id": "r-old",
+        "item_id": "i-old",
+        "epoch": 1,
+        "ack_seq": 4,
+        "position_ms": 22,
+        "played_ms": 22,
+        "reason": "done",
+        "method": "dma_lower_bound",
+        "alignment": "estimated"
+      }
+    },
+    "recovery": [
+      {
+        "name": "last eligible ms, auth takes four seconds",
+        "detected_ms": 1000,
+        "reachable_ms": 31000,
+        "authenticated_ms": 35000,
+        "ready_ms": 35900,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "ready"
+      },
+      {
+        "name": "one ms over window despite same auth time",
+        "detected_ms": 1000,
+        "reachable_ms": 31001,
+        "authenticated_ms": 35000,
+        "ready_ms": 35900,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "resume_expired"
+      },
+      {
+        "name": "expired admission ticket",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 33000,
+        "ticket": "expired",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "unauthorized"
+      },
+      {
+        "name": "used admission ticket",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 33000,
+        "ticket": "used",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "unauthorized"
+      },
+      {
+        "name": "different subject",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 33000,
+        "ticket": "fresh",
+        "same_subject": false,
+        "has_snapshot": true,
+        "want": "wrong_subject"
+      },
+      {
+        "name": "missing state after authentication",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 33000,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": false,
+        "want": "resume_unavailable"
+      },
+      {
+        "name": "eligible but readiness late",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 34000,
+        "ready_ms": 35001,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "ready_late"
+      },
+      {
+        "name": "reachable at 29 seconds, auth at 33",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 34000,
+        "ready_ms": 34900,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "ready"
+      },
+      {
+        "name": "reachable at 32 seconds, auth at 33",
+        "detected_ms": 1000,
+        "reachable_ms": 33000,
+        "authenticated_ms": 34000,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "want": "resume_expired"
+      },
+      {
+        "name": "wrong recovery token on admitted device",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 33000,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "bad_resume_token": true,
+        "want": "invalid_resume_token"
+      },
+      {
+        "name": "offline hangup takes priority",
+        "detected_ms": 1000,
+        "reachable_ms": 30000,
+        "authenticated_ms": 33000,
+        "ticket": "fresh",
+        "same_subject": true,
+        "has_snapshot": true,
+        "hung_up": true,
+        "want": "ended"
+      }
+    ]
+  }
+}

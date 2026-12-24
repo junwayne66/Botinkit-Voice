@@ -1,0 +1,1387 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "C03 v1 · 级联路由 · 不含凭据值",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "stages": {
+          "type": "object",
+          "properties": {
+            "asr": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "protocol": {
+                  "enum": [
+                    "https",
+                    "http"
+                  ]
+                },
+                "key_env": {
+                  "type": "string",
+                  "pattern": "^[A-Z_][A-Z0-9_]*$"
+                },
+                "probe": {
+                  "enum": [
+                    "catalog",
+                    "request"
+                  ]
+                },
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 120000
+                },
+                "board": {
+                  "type": "boolean"
+                },
+                "rolling_ms": {
+                  "anyOf": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 800,
+                      "maximum": 4000,
+                      "multipleOf": 20
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "url",
+                "model",
+                "protocol",
+                "key_env",
+                "probe",
+                "timeout_ms"
+              ],
+              "additionalProperties": false
+            },
+            "llm": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "protocol": {
+                  "enum": [
+                    "https",
+                    "http"
+                  ]
+                },
+                "key_env": {
+                  "type": "string",
+                  "pattern": "^[A-Z_][A-Z0-9_]*$"
+                },
+                "probe": {
+                  "enum": [
+                    "catalog",
+                    "request"
+                  ]
+                },
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 120000
+                },
+                "board": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "url",
+                "model",
+                "protocol",
+                "key_env",
+                "probe",
+                "timeout_ms"
+              ],
+              "additionalProperties": false
+            },
+            "tts": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "protocol": {
+                  "enum": [
+                    "https",
+                    "http"
+                  ]
+                },
+                "key_env": {
+                  "type": "string",
+                  "pattern": "^[A-Z_][A-Z0-9_]*$"
+                },
+                "probe": {
+                  "enum": [
+                    "catalog",
+                    "request"
+                  ]
+                },
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 120000
+                },
+                "board": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "url",
+                "model",
+                "protocol",
+                "key_env",
+                "probe",
+                "timeout_ms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "asr",
+            "llm",
+            "tts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "stages"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "#/definitions/Capabilities"
+    },
+    {
+      "$ref": "#/definitions/StageRequest"
+    },
+    {
+      "$ref": "#/definitions/StageEvent"
+    },
+    {
+      "$ref": "#/definitions/IntentInput"
+    },
+    {
+      "$ref": "#/definitions/Restrictions"
+    },
+    {
+      "$ref": "#/definitions/IntentFrame"
+    },
+    {
+      "$ref": "#/definitions/ParseFailure"
+    },
+    {
+      "$ref": "#/definitions/AnswerRequest"
+    },
+    {
+      "$ref": "#/definitions/WorkRequest"
+    },
+    {
+      "$ref": "#/definitions/AnswerCandidate"
+    },
+    {
+      "$ref": "#/definitions/Proposal"
+    },
+    {
+      "$ref": "#/definitions/HandoffFailure"
+    }
+  ],
+  "description": "Stage configuration and internal contract projections. Intent and handoff records are in-process fixtures, with no client wire message.",
+  "definitions": {
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "permission": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "scope_version": {
+          "$ref": "#/definitions/version"
+        },
+        "permitted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "purpose",
+        "scope_version",
+        "permitted"
+      ],
+      "additionalProperties": false
+    },
+    "intentKey": {
+      "type": "object",
+      "properties": {
+        "original_call_key": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "conversation_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "turn_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "revision": {
+          "$ref": "#/definitions/version"
+        },
+        "input_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "connection_generation": {
+          "$ref": "#/definitions/version"
+        },
+        "request_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "parse_version": {
+          "$ref": "#/definitions/version"
+        },
+        "policy_version": {
+          "$ref": "#/definitions/version"
+        },
+        "scope_version": {
+          "$ref": "#/definitions/version"
+        },
+        "deadline": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "original_call_key",
+        "conversation_id",
+        "turn_id",
+        "revision",
+        "input_epoch",
+        "connection_generation",
+        "request_id",
+        "parse_version",
+        "policy_version",
+        "scope_version",
+        "deadline"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "version": {
+          "$ref": "#/definitions/version"
+        }
+      },
+      "required": [
+        "ref",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "span": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/offset"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Half-open Unicode code point range; caller verifies ordering and evidence against the bound text."
+    },
+    "quote": {
+      "type": "object",
+      "properties": {
+        "span": {
+          "$ref": "#/definitions/span"
+        },
+        "text": {
+          "$ref": "#/definitions/nonempty"
+        }
+      },
+      "required": [
+        "span",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "span": {
+          "$ref": "#/definitions/span"
+        },
+        "raw": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/quote"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "name",
+        "span",
+        "raw",
+        "value",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "refers_to",
+            "negates",
+            "replaces",
+            "requires",
+            "before",
+            "holds"
+          ]
+        },
+        "target": {
+          "$ref": "#/definitions/nonempty"
+        }
+      },
+      "required": [
+        "kind",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "restriction": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "purpose": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/quote"
+          },
+          "minItems": 1
+        },
+        "uncertainty": {
+          "enum": [
+            "none",
+            "partial",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "purpose",
+        "evidence",
+        "uncertainty"
+      ],
+      "additionalProperties": false
+    },
+    "act": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z]+(\\.[a-z_]+)+$"
+        },
+        "target_ref": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/slot"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/link"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/quote"
+          },
+          "minItems": 1
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "missing",
+            "ambiguous",
+            "unknown",
+            "oos"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "slots",
+        "links",
+        "evidence",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "segment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "span": {
+          "$ref": "#/definitions/span"
+        },
+        "source": {
+          "enum": [
+            "speaker",
+            "quoted",
+            "read_aloud",
+            "media",
+            "echo",
+            "overlap",
+            "unknown"
+          ]
+        },
+        "addressee": {
+          "enum": [
+            "assistant",
+            "other",
+            "group",
+            "self",
+            "unknown"
+          ]
+        },
+        "force": {
+          "enum": [
+            "request",
+            "statement",
+            "hypothetical",
+            "quotation",
+            "prohibition",
+            "correction"
+          ]
+        },
+        "acts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/act"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "span",
+        "source",
+        "addressee",
+        "force",
+        "acts"
+      ],
+      "additionalProperties": false
+    },
+    "mode": {
+      "type": "object",
+      "properties": {
+        "interaction": {
+          "enum": [
+            "call",
+            "wake"
+          ]
+        },
+        "policy": {
+          "enum": [
+            "normal",
+            "listen_only"
+          ]
+        },
+        "strict": {
+          "type": "boolean"
+        },
+        "waiting": {
+          "type": "boolean"
+        },
+        "invite_condition": {
+          "$ref": "#/definitions/nonempty"
+        }
+      },
+      "required": [
+        "interaction",
+        "policy",
+        "strict",
+        "waiting"
+      ],
+      "additionalProperties": false
+    },
+    "handoffKey": {
+      "type": "object",
+      "properties": {
+        "original_call_key": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "conversation_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "connection_generation": {
+          "$ref": "#/definitions/version"
+        },
+        "input_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "turnId": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "revision": {
+          "$ref": "#/definitions/version"
+        },
+        "requestId": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "intentId": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "policyVersion": {
+          "$ref": "#/definitions/version"
+        },
+        "scopeVersion": {
+          "$ref": "#/definitions/version"
+        },
+        "deadline": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "original_call_key",
+        "conversation_id",
+        "connection_generation",
+        "input_epoch",
+        "turnId",
+        "revision",
+        "requestId",
+        "intentId",
+        "policyVersion",
+        "scopeVersion",
+        "deadline"
+      ],
+      "additionalProperties": false
+    },
+    "Capabilities": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Capabilities"
+        },
+        "stage": {
+          "enum": [
+            "asr",
+            "llm",
+            "tts"
+          ]
+        },
+        "route": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "model_version": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "stream_input": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "stream_output": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "cancel": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "truncate": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "rebuild": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "tool_result": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "turn_mapping": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            },
+            "context_before_reply": {
+              "enum": [
+                "supported",
+                "rejected",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "stream_input",
+            "stream_output",
+            "cancel",
+            "truncate",
+            "rebuild",
+            "tool_result",
+            "turn_mapping",
+            "context_before_reply"
+          ],
+          "additionalProperties": false
+        },
+        "probe_evidence": {
+          "description": "Static capability declarations do not establish admission. Unknown probe evidence cannot admit a route.",
+          "enum": [
+            "unknown",
+            "listed",
+            "verified",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "stage",
+        "route",
+        "model_version",
+        "capabilities",
+        "probe_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "StageRequest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "StageRequest"
+        },
+        "stage": {
+          "enum": [
+            "asr",
+            "llm",
+            "tts"
+          ]
+        },
+        "request_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "route": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "model_version": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "stream_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "owner": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "original_call_key": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "conversation_id": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "turn_id": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "revision": {
+                  "$ref": "#/definitions/version"
+                },
+                "input_epoch": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 65535
+                }
+              },
+              "required": [
+                "original_call_key",
+                "conversation_id",
+                "turn_id",
+                "revision",
+                "input_epoch"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_id": {
+                  "$ref": "#/definitions/nonempty"
+                }
+              },
+              "required": [
+                "operation_id"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "input_format": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "output_format": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "permission": {
+          "$ref": "#/definitions/permission"
+        },
+        "timeout_ms": {
+          "$ref": "#/definitions/version"
+        },
+        "cancel_ref": {
+          "$ref": "#/definitions/nonempty"
+        }
+      },
+      "required": [
+        "kind",
+        "stage",
+        "request_id",
+        "route",
+        "model_version",
+        "stream_id",
+        "owner",
+        "input_format",
+        "output_format",
+        "permission",
+        "timeout_ms",
+        "cancel_ref"
+      ],
+      "additionalProperties": false
+    },
+    "StageEvent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "StageEvent"
+            },
+            "stage": {
+              "enum": [
+                "asr",
+                "llm",
+                "tts"
+              ]
+            },
+            "request_id": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "stream_id": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "seq": {
+              "$ref": "#/definitions/offset"
+            },
+            "event": {
+              "enum": [
+                "delta",
+                "completed"
+              ]
+            },
+            "sample_range": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "$ref": "#/definitions/offset"
+                },
+                "end": {
+                  "$ref": "#/definitions/offset"
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "text": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "alignment": {
+              "enum": [
+                "sentence",
+                "word",
+                "estimated",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "stage",
+            "request_id",
+            "stream_id",
+            "seq",
+            "event"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "stage": {
+                    "enum": [
+                      "asr",
+                      "llm"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {}
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "stage": {
+                    "const": "tts"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "sample_range"
+                ],
+                "properties": {
+                  "sample_range": {}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "StageEvent"
+            },
+            "stage": {
+              "enum": [
+                "asr",
+                "llm",
+                "tts"
+              ]
+            },
+            "request_id": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "stream_id": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "seq": {
+              "$ref": "#/definitions/offset"
+            },
+            "event": {
+              "const": "failed"
+            },
+            "code": {
+              "$ref": "#/definitions/nonempty"
+            }
+          },
+          "required": [
+            "kind",
+            "stage",
+            "request_id",
+            "stream_id",
+            "seq",
+            "event",
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "StageEvent"
+            },
+            "stage": {
+              "enum": [
+                "asr",
+                "llm",
+                "tts"
+              ]
+            },
+            "request_id": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "stream_id": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "seq": {
+              "$ref": "#/definitions/offset"
+            },
+            "event": {
+              "const": "canceled"
+            },
+            "ack": {
+              "enum": [
+                "local_stop",
+                "upstream_confirmed",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "stage",
+            "request_id",
+            "stream_id",
+            "seq",
+            "event",
+            "ack"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Payload fields apply when the stage emits text or audio samples. Ordered sequences, range consistency and stale streams are checked by the consumer."
+    },
+    "IntentInput": {
+      "type": "object",
+      "description": "The trusted permission projection must match key.scope_version before parsing or handing off work.",
+      "properties": {
+        "kind": {
+          "const": "IntentInput"
+        },
+        "key": {
+          "$ref": "#/definitions/intentKey"
+        },
+        "text": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "mode": {
+          "$ref": "#/definitions/mode"
+        },
+        "source": {
+          "enum": [
+            "speaker",
+            "quoted",
+            "read_aloud",
+            "media",
+            "echo",
+            "overlap",
+            "unknown"
+          ]
+        },
+        "addressee": {
+          "enum": [
+            "assistant",
+            "other",
+            "group",
+            "self",
+            "unknown"
+          ]
+        },
+        "disputed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/span"
+          }
+        },
+        "visible_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/evidence"
+          }
+        },
+        "permission": {
+          "$ref": "#/definitions/permission"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nonempty"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "text",
+        "mode",
+        "source",
+        "addressee",
+        "disputed",
+        "visible_refs",
+        "permission",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "Restrictions": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Restrictions"
+        },
+        "key": {
+          "$ref": "#/definitions/intentKey"
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/restriction"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "restrictions"
+      ],
+      "additionalProperties": false
+    },
+    "IntentFrame": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "IntentFrame"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/segment"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "segments"
+      ],
+      "additionalProperties": false
+    },
+    "ParseFailure": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ParseFailure"
+        },
+        "reason": {
+          "enum": [
+            "not_permitted",
+            "timeout",
+            "canceled",
+            "unavailable",
+            "invalid_output"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "AnswerRequest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "AnswerRequest"
+        },
+        "key": {
+          "$ref": "#/definitions/handoffKey"
+        },
+        "decision_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "purpose": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "visible_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/evidence"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nonempty"
+          }
+        },
+        "input": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nonempty"
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/restriction"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "decision_id",
+        "purpose",
+        "visible_evidence",
+        "missing",
+        "input",
+        "dependencies",
+        "restrictions"
+      ],
+      "additionalProperties": false
+    },
+    "WorkRequest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "WorkRequest"
+        },
+        "key": {
+          "$ref": "#/definitions/handoffKey"
+        },
+        "decision_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "purpose": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "visible_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/evidence"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nonempty"
+          }
+        },
+        "input": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nonempty"
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/restriction"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "decision_id",
+        "purpose",
+        "visible_evidence",
+        "missing",
+        "input",
+        "dependencies",
+        "restrictions"
+      ],
+      "additionalProperties": false
+    },
+    "AnswerCandidate": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "AnswerCandidate"
+        },
+        "key": {
+          "$ref": "#/definitions/handoffKey"
+        },
+        "decision_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/evidence"
+          }
+        },
+        "text": {
+          "$ref": "#/definitions/nonempty"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "decision_id",
+        "evidence",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "Proposal": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Proposal"
+        },
+        "key": {
+          "$ref": "#/definitions/handoffKey"
+        },
+        "decision_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/evidence"
+          }
+        },
+        "summary": {
+          "$ref": "#/definitions/nonempty"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "decision_id",
+        "evidence",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "HandoffFailure": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "HandoffFailure"
+        },
+        "key": {
+          "$ref": "#/definitions/handoffKey"
+        },
+        "decision_id": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "reason": {
+          "enum": [
+            "busy",
+            "denied",
+            "failed",
+            "timeout",
+            "canceled",
+            "stale",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "decision_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

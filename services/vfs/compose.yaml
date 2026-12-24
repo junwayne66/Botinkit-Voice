@@ -1,0 +1,39 @@
+name: botinkit-voice
+services:
+  vfs:
+    image: botinkit-voice/vfs-python:1
+    build:
+      context: .
+      args:
+        VFS_PYTHON_IMAGE: ${VFS_PYTHON_IMAGE:?set the prebuilt Python runtime image}
+      network: none
+      pull: false
+    init: true
+    network_mode: host
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    # A standalone VFS owns its routes. Set VFS_ROUTES_FILE explicitly for a shared mount.
+    env_file: ${VFS_ROUTES_FILE:-./routes.env}
+    environment:
+      VFS_BIND: ${VFS_BIND:?set private listener IP}
+      VFS_PEERS: ${VFS_PEERS:?set allowed client IPs}
+    volumes:
+      - type: bind
+        source: ${VFS_CASCADE_KEY_FILE:?set the service key file}
+        target: /run/secrets/cascade
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD","python","-B","-m","app.check"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 8s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}

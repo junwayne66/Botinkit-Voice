@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="voice09" viewBox="0 0 740 1288" width="740" height="1288" style="min-width:0;max-width:740px;margin:auto" role="img" aria-labelledby="ttl09 desc09" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif">
+<title id="ttl09">ESP32 · 本机先处理，联网共用小婷</title>
+<desc id="desc09">ESP32 本机命令只执行一次。未命中且有权限才流式上行，未完同轮等待。封稿后回到同一个助手，话音与设备命令分开下发，设备核实结果。</desc>
+<defs>
+<marker id="i9arr0" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#24549B"/></marker>
+<marker id="i9arr1" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#00695F"/></marker>
+<marker id="i9arr2" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#455E73"/></marker>
+<marker id="i9arr3" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#8D480A"/></marker>
+<marker id="i9arr4" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#60418A"/></marker>
+</defs>
+<rect width="740" height="1288" fill="#FFF"/>
+<g id="i9-L0" role="group" aria-label="本地固定快控">
+<rect x="20" y="16" width="57" height="38" rx="12" fill="#24549B" stroke="none" stroke-width="1.8"/>
+<text x="48.5" y="44" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">01</text>
+<text x="92" y="44" font-size="29" fill="#24549B" font-weight="700" text-anchor="start">ESP32 设备  ·  本地快控优先</text>
+<g id="i9-front" role="group" aria-label="触发与声学前端">
+<rect x="20" y="70" width="700" height="96" rx="14" fill="#132F44" stroke="none" stroke-width="1.8"/>
+<g transform="translate(68 117) scale(1.22)" aria-hidden="true">
+<path d="M-15 -4v8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -9v18" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-3 -15v30" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 -7v14" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 -12v24" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 -5v10" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="394" y="108" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">按键  /  WakeNet  /  窗口内续说</text>
+<text x="394" y="145" font-size="25" fill="#FFFFFF" font-weight="550" text-anchor="middle">AFE 并行采播  ·  有效接话才停旧声</text>
+</g>
+<path id="i9-w-classify" data-wire="1" data-from="i9-front" data-to="i9-local" d="M370 166V190" stroke="#24549B" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr0)"/>
+<g id="i9-local" role="group" aria-label="MultiNet 识别固定命令">
+<rect x="146" y="193" width="448" height="60" rx="14" fill="#24549B" stroke="#24549B" stroke-width="1.8"/>
+<text x="370.0" y="232.0" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">MultiNet 识别固定命令</text>
+</g>
+<path id="i9-w-local" data-wire="1" data-from="i9-local" data-to="i9-hit" d="M370 253V270H170V287" stroke="#24549B" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr0)"/>
+<path id="i9-w-miss" data-wire="1" data-from="i9-local" data-to="i9-miss" d="M370 253V270H528V287" stroke="#00695F" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr1)"/>
+<g id="i9-hit" role="group" aria-label="命中  ·  本地处理 不重复交给 VFS">
+<rect x="20" y="290" width="300" height="86" rx="14" fill="#EAF2FF" stroke="#AFCAEF" stroke-width="1.8"/>
+<text x="170.0" y="326.0" font-size="25" fill="#24549B" font-weight="700" text-anchor="middle">命中  ·  本地处理</text>
+<text x="170.0" y="359.0" font-size="23" fill="#132F44" font-weight="550" text-anchor="middle">不重复交给 VFS</text>
+</g>
+<g id="i9-miss" role="group" aria-label="未命中且获准  ·  上行 Opus 音频 ＋ 设备头">
+<rect x="336" y="290" width="384" height="86" rx="14" fill="#E4F5F0" stroke="#96D4C5" stroke-width="1.8"/>
+<text x="528.0" y="326.0" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">未命中且获准  ·  上行</text>
+<text x="528.0" y="359.0" font-size="23" fill="#132F44" font-weight="550" text-anchor="middle">Opus 音频 ＋ 设备头</text>
+</g>
+</g>
+<path id="i9-w-upload" data-wire="1" data-from="i9-miss" data-to="i9-asr" d="M528 376V407" stroke="#00695F" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr1)"/>
+<g id="i9-asr" role="group" aria-label="流式 ASR ＋ 说话人线索 同轮修订  ·  声纹不授权">
+<rect x="144" y="410" width="452" height="78" rx="14" fill="#00695F" stroke="#00695F" stroke-width="1.8"/>
+<text x="370.0" y="442.0" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">流式 ASR ＋ 说话人线索</text>
+<text x="370.0" y="475.0" font-size="23" fill="#FFFFFF" font-weight="550" text-anchor="middle">同轮修订  ·  声纹不授权</text>
+</g>
+<path id="i9-w-asr" data-wire="1" d="M330 488V566" stroke="#00695F" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr1)"/>
+<rect x="16" y="509" width="50" height="36" rx="12" fill="#00695F" stroke="#00695F" stroke-width="1.7"/>
+<text x="41" y="537" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">02</text>
+<text x="82" y="537" font-size="28" fill="#00695F" font-weight="700" text-anchor="start">同轮等续说</text>
+<g id="i9-eou" role="group" aria-label="表达完整吗？ · VAD 静音不等于话说完">
+<rect x="20" y="569" width="436" height="103" rx="12" fill="#E4F5F0" stroke="#96D4C5" stroke-width="1.7"/>
+<text x="238.0" y="609" font-size="28" fill="#00695F" font-weight="700" text-anchor="middle">表达完整吗？</text>
+<text x="238.0" y="647" font-size="24" fill="#132F44" font-weight="540" text-anchor="middle">VAD 静音不等于话说完</text>
+</g>
+<path id="i9-hold" data-wire="1" d="M456 620H487" stroke="#455E73" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr2)"/>
+<g id="i9-continue" role="group" aria-label="未完就等 · 不催问、不执行">
+<rect x="490" y="569" width="229" height="103" rx="12" fill="#F2F6FA" stroke="#C8D6E1" stroke-width="1.7"/>
+<text x="604.5" y="609" font-size="26" fill="#455E73" font-weight="700" text-anchor="middle">未完就等</text>
+<text x="604.5" y="647" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">不催问、不执行</text>
+</g>
+<path id="i9-back" data-wire="1" d="M604 569V542H682V451H599" stroke="#455E73" stroke-width="3.2" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#i9arr2)"/>
+<path id="i9-final" data-wire="1" d="M238 672V738" stroke="#00695F" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr1)"/>
+<text x="260" y="714" font-size="24" fill="#00695F" font-weight="650" text-anchor="start">整句复核通过  ·  确认终稿</text>
+<g id="i9-dialogue" role="group" aria-label="VFS  ·  同一个对话助手 · 按上下文直接回应，或提出一项操作 · 关键条件不清就短问，保留原要求">
+<rect x="20" y="741" width="645" height="128" rx="12" fill="#00695F" stroke="#00695F" stroke-width="1.7"/>
+<text x="342.5" y="784" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">VFS  ·  同一个对话助手</text>
+<text x="342.5" y="823" font-size="24" fill="#FFFFFF" font-weight="540" text-anchor="middle">按上下文直接回应，或提出一项操作</text>
+<text x="342.5" y="853" font-size="23" fill="#FFFFFF" font-weight="540" text-anchor="middle">关键条件不清就短问，保留原要求</text>
+</g>
+<path id="i9-clarify" data-wire="1" d="M665 806H728V421H599" stroke="#934709" stroke-width="3.2" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#i9arr3)"/>
+<text x="662" y="723" font-size="22" fill="#934709" font-weight="700" text-anchor="middle">补充</text>
+<path id="i9-say" data-wire="1" d="M166 869V956" stroke="#00695F" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr1)"/>
+<path id="i9-device" data-wire="1" d="M521 869V956" stroke="#60418A" stroke-width="3.2" stroke-linejoin="round" fill="none" marker-end="url(#i9arr4)"/>
+<text x="188" y="922" font-size="24" fill="#00695F" font-weight="650" text-anchor="start">语音</text>
+<text x="543" y="922" font-size="24" fill="#60418A" font-weight="650" text-anchor="start">控制提案</text>
+<g id="i9-reply" role="group" aria-label="核对发言时机 · 只听约定优先 · 实质接话立即停 · 附和照常播报">
+<rect x="20" y="959" width="336" height="155" rx="12" fill="#E4F5F0" stroke="#96D4C5" stroke-width="1.7"/>
+<text x="188.0" y="997" font-size="26" fill="#00695F" font-weight="700" text-anchor="middle">核对发言时机</text>
+<text x="188.0" y="1033" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">只听约定优先</text>
+<text x="188.0" y="1063" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">实质接话立即停</text>
+<text x="188.0" y="1094" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">附和照常播报</text>
+</g>
+<g id="i9-actions" role="group" aria-label="核对授权与参数 · 受理后按标识下发 · 端侧去重并回报 · 结果不明先对账">
+<rect x="382" y="959" width="338" height="155" rx="12" fill="#F2EDFC" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="551.0" y="997" font-size="26" fill="#60418A" font-weight="700" text-anchor="middle">核对授权与参数</text>
+<text x="551.0" y="1033" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">受理后按标识下发</text>
+<text x="551.0" y="1063" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">端侧去重并回报</text>
+<text x="551.0" y="1094" font-size="23" fill="#132F44" font-weight="540" text-anchor="middle">结果不明先对账</text>
+</g>
+<g id="i9-state" role="group" aria-label="续窗与模式由会话服务管理 · 有录存许可才异步处理，不增加通话等待">
+<rect x="20" y="1145" width="700" height="118" rx="12" fill="#132F44" stroke="#132F44" stroke-width="1.7"/>
+<text x="370.0" y="1190" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle">续窗与模式由会话服务管理</text>
+<text x="370.0" y="1233" font-size="24" fill="#FFFFFF" font-weight="540" text-anchor="middle">有录存许可才异步处理，不增加通话等待</text>
+</g>
+</svg>

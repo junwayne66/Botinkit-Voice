@@ -1,0 +1,13 @@
+[
+  {"type":"conversation.start","session_id":"s-gold","conversation_id":"gold","event_id":"c-1","trigger":"call"},
+  {"type":"input_audio.started","session_id":"s-gold","conversation_id":"gold","event_id":"c-2","epoch":0,"first_ts":0},
+  {"type":"input_audio_mute.commit","session_id":"s-gold","conversation_id":"gold","event_id":"c-3"},
+  {"type":"input_audio_mute.commit","session_id":"s-gold","conversation_id":"gold","event_id":"c-3"},
+  {"type":"input_audio_unmute.commit","session_id":"s-gold","conversation_id":"gold","event_id":"c-4"},
+  {"type":"input_audio.started","session_id":"s-gold","conversation_id":"gold","event_id":"c-5","epoch":1,"first_ts":0},
+  {"type":"session.heartbeat","t":101},
+  {"type":"response.cancel","session_id":"s-gold","conversation_id":"gold","event_id":"c-6","response_id":"r-old","epoch":1,"reason":"button"},
+  {"type":"playback.ack","session_id":"s-gold","conversation_id":"gold","response_id":"r-old","item_id":"i-old","epoch":1,"ack_seq":1,"position_ms":0,"played_ms":0,"buffered_ms":20},
+  {"type":"playback.stopped","session_id":"s-gold","conversation_id":"gold","event_id":"c-7","response_id":"r-old","item_id":"i-old","epoch":1,"ack_seq":2,"position_ms":0,"played_ms":0,"reason":"interrupt"},
+  {"type":"conversation.end","session_id":"s-gold","conversation_id":"gold","event_id":"c-8","reason":"hangup"}
+]

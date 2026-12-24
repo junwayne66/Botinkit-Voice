@@ -1,0 +1,24 @@
+# Go VFS example. Inject the referenced variables in the service environment.
+stages:
+  asr:
+    url: https://asr.example.invalid/v1/
+    protocol: https
+    model: example-asr
+    key_env: VFS_ASR_KEY
+    timeout_ms: 5000
+    probe: catalog
+  llm:
+    url: https://text.example.invalid/v1/
+    protocol: https
+    model: example-llm
+    key_env: VFS_LLM_KEY
+    timeout_ms: 12000
+    probe: request
+    board: true
+  tts:
+    url: https://audio.example.invalid/v1/
+    protocol: https
+    model: example-tts
+    key_env: VFS_TTS_KEY
+    timeout_ms: 10000
+    probe: request

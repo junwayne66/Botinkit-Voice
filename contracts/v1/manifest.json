@@ -1,0 +1,245 @@
+{
+  "version": "1.0.0-candidate.4",
+  "base": "e1ed7bb",
+  "status": "replayed_subsets_only",
+  "paths": "relative to project root",
+  "contracts": {
+    "C01": {
+      "owner": "R3",
+      "consumers": [
+        "R1"
+      ],
+      "scope": "vfs.v1 call, input snapshots, mute, generation-bound stop, heartbeat, gap and resume admission fixtures",
+      "exclusions": "Actual authenticated resume, hardware stop and device audio require separate evidence. Normalize unknown:true and missing_samples:unknown as unknown loss, never silence.",
+      "sha256": {
+        "contracts/v1/cases/C01.json": "c8a75cfce08464b3834daeefa8ba14cf1e9e27234c271a9246fbd9d4aba920c8",
+        "sdks/protocol/control.schema.json": "6c96ad61420c13891e52047cc0d19a82b03f7b35c43b61d3b8f7c9d83672a41a",
+        "sdks/protocol/controls.json": "cdb4b6bcdd6945abc7bf1b8c304fc5c9ff0a764a572bc5abc4aaa41c444641ff",
+        "sdks/protocol/downlink.bin": "447260fffa1e06f7a5588b2092e880d563a6aa6ae40f1107d10a3b44482d37d7",
+        "sdks/protocol/server-control.schema.json": "c45d4b2ebba07d4ba49bbfa673ebe6eeefa6cd13d4a04fe155f27b97744d0ead",
+        "sdks/protocol/tail.bin": "e7017c31944076f877d014f37a5e94749e1502e39e10aea89a0b84cf2c189c72",
+        "sdks/protocol/uplink.bin": "ca7747d0df7032f2915598c00c959febe370da57c62740ca9c033d6100ddc119"
+      },
+      "esp32": {
+        "profile": "call; PCM16 20 ms; vfs.v1; single complete JSON <=4096 bytes",
+        "frames_bytes": [
+          656,
+          976,
+          144
+        ],
+        "required": [
+          "session_id",
+          "interaction_modes:call",
+          "input_audio:pcm16/16000",
+          "output_audio:pcm16/24000",
+          "conversation_id",
+          "epoch",
+          "response_id",
+          "item_id",
+          "status",
+          "t"
+        ],
+        "negotiated": [
+          "playback_ack",
+          "input_snapshots_v1",
+          "board_markdown"
+        ],
+        "no_resume": true,
+        "event_fields": "sdks/protocol/server-control.schema.json",
+        "ordering": "contracts/v1/cases/C01.json#traces"
+      },
+      "digest": "9f0b1b85530b1a8fc437cf7299a345b7690ccb8a1bd228bde05b81c6b82e7503",
+      "replay_receipts": {
+        "r2VOwner": "4ec473f6c823352ae1d24e1d83ca496260286afd87e52e6e4abffa07bde9cd8c",
+        "r2Go": "8586741aa0050e365365947b55f4f0b1b0a5ad82d1b9f37702f227edbfc78ee0",
+        "r2Android": "f1b0bf95a14013903854274331868c5e3c6438e795d71092e406fe6f2cc56429",
+        "r2ESP": "ad1ff7de0b7b6effcf74e6953b278e69dcb6993dac916849c41ca059b32250df"
+      }
+    },
+    "C02": {
+      "owner": "R3",
+      "consumers": [
+        "A1",
+        "A2",
+        "A4",
+        "M2"
+      ],
+      "scope": "FinalEvent / PlaybackPrefix / CallEnded and consumer replay. Notification requires end_confirmed, positive end_version and explicit_hangup or resume_expired.",
+      "exclusions": "Legacy end without basis cannot authorize delivery. Estimated playback cannot prove heard text. M2 rebind is an isolated adapter replay only. Live authenticated cross-connection recovery requires separate evidence.",
+      "sha256": {
+        "contracts/v1/cases/C02.json": "a1f92015b68fdf85a3d4d1e2d9997608890f8951c244697bbf6497ae32b2bc7c",
+        "contracts/v1/media-events.schema.json": "502f6384f447fe4b4ffda04891cbd48860bb74a5624c8acf684a5e8e54c172e1"
+      },
+      "digest": "ec551b6f4ef685238f5a5a29779c6a1c5806081ce31941e25677f106d3710c54",
+      "replay_receipts": {
+        "r2Feed": "8a274caac80ed100a4d4ddb830b7b32239e9f8a606d97954d8e994029f871323",
+        "r2Intent": "1d91fd2bc660e2ef28c5a201de3f99efb88cf4cd1a7206cfdb376001b5cfc61e",
+        "r3Delivery": "b64014860becd7abad642202696f664f36265b4168a028fac797ee6876de89b8",
+        "r4Execution": "3c44101919f374f007b792287d02bcf641b8f91a4d1988f5e38105b54d66f851",
+        "r6M2": "bea09d62e2135232842de49a2dbff9caa9b626a1c160c72e4c2cc1c599166589"
+      }
+    },
+    "C03": {
+      "owner": "P0",
+      "consumers": [
+        "R2",
+        "R3",
+        "A3"
+      ],
+      "scope": "Cascade including request and cancellation. Internal parser, adjudicated work and answer handoff with connection generation, version and failure. R2 retains implementation.",
+      "exclusions": "Synthetic peers only for handoff. Declared capability is not verified readiness. No live model or end-to-end authorization attestation.",
+      "sha256": {
+        "contracts/v1/cases/C03.json": "1792b0bb59820ae2b0ef3dfe25730d83b436b30736513dc6eda3bfd1763d967c",
+        "contracts/v1/model.schema.json": "51184be30caab9cb4e51f531b1e3245c46a0e1bb7f5efd2d2fabd55adfa3da12"
+      },
+      "digest": "c631d5d1645285fb8231fb3a31c3995b1bf823a983bdc7d54957a01d4d83a044",
+      "replay_receipts": {
+        "r2Model": "ce1463666e4e04bd6a5422faf2e40bf95a851c92459a46bd96a51a8182023ac2",
+        "r2Feed": "8a274caac80ed100a4d4ddb830b7b32239e9f8a606d97954d8e994029f871323",
+        "r2Intent": "1d91fd2bc660e2ef28c5a201de3f99efb88cf4cd1a7206cfdb376001b5cfc61e",
+        "r2Answer": "a5eff7d52b0e7e9a577311106913725aa38cdfdf95a0c2be447bffd7960afb32",
+        "r4Proposal": "55f4e82221f07aa2056d98221c283485670e45852501bb331322be6ce88312fb"
+      }
+    },
+    "C04": {
+      "owner": "A1",
+      "consumers": [
+        "R1",
+        "R3",
+        "A2",
+        "A3",
+        "A4",
+        "M1",
+        "M2"
+      ],
+      "scope": "Trusted identity, purpose, expiry, revocation and per-target receipt projections. A grant for tasks confers neither memory consent nor model export.",
+      "exclusions": "No real identity issuer, downstream aggregate purge or production binding.",
+      "sha256": {
+        "contracts/v1/access.schema.json": "ab7097aa0866dc9234998912373d70a7bbac8036d00e04cec4b571c74c00802a",
+        "contracts/v1/cases/C04.json": "6e4b455a5fec12f5c32bb93916c2a00eaa45002ff5845fbaf379e7e92379ada1"
+      },
+      "digest": "2eada90c02efd47c0457064676d050b70cfd45d13ef147e2a5d5c56a469743df",
+      "replay_receipts": {
+        "A1": "64f648d8b5fa29fc56b8a60704f3e300573feab8670664539614b3485cd3cf6e",
+        "A2": "b8638e595dcf91f5a3646adb786ac244e4b32008f0b4856f5869f7cc791dc7ed",
+        "r2VOwner": "4ec473f6c823352ae1d24e1d83ca496260286afd87e52e6e4abffa07bde9cd8c",
+        "r2Scope": "84731622a94a7eae473b906e33ebd5c0e55e5385af58abf4c5e3c41b3f8ff1ce",
+        "r2Answer": "a5eff7d52b0e7e9a577311106913725aa38cdfdf95a0c2be447bffd7960afb32",
+        "r2Intent": "1d91fd2bc660e2ef28c5a201de3f99efb88cf4cd1a7206cfdb376001b5cfc61e",
+        "r3Delivery": "b64014860becd7abad642202696f664f36265b4168a028fac797ee6876de89b8",
+        "r6M2": "bea09d62e2135232842de49a2dbff9caa9b626a1c160c72e4c2cc1c599166589"
+      }
+    },
+    "C05": {
+      "owner": "A2",
+      "consumers": [
+        "R1",
+        "R3",
+        "A1",
+        "A3",
+        "A4"
+      ],
+      "scope": "Versioned approval, claim and receipt. Multiple steps and uniqueness of step, operation and idempotency keys checked by contract peer.",
+      "exclusions": "No production multi-step execution signed.",
+      "sha256": {
+        "contracts/v1/actions.schema.json": "f13350fdcf062a26bfceb73f466861f221011d6bec73f30c47d81e6fb588748a",
+        "contracts/v1/cases/C05.json": "0fb99d886591739076b81eabf4c35ac5dfb418ee2ae0ea5848dd8cec87cb54f7"
+      },
+      "digest": "0b055cd5efb77667544b781691c5424c234b498bee4b970e20b7e1a22d0e40aa",
+      "replay_receipts": {
+        "r4Ledger": "963d4c8fc75e6daecf3453c13698b82668603501d42e4a4591ebc7fda2bde223",
+        "r4Plan": "2beb2f8912f0eac61bb29fab7c65fd0fa532fa95dcfdb6bac3826f6385709c35",
+        "r4Proposal": "55f4e82221f07aa2056d98221c283485670e45852501bb331322be6ce88312fb"
+      }
+    },
+    "C06": {
+      "owner": "A3",
+      "consumers": [
+        "R2",
+        "R3",
+        "A2"
+      ],
+      "scope": "Read invoke requires registered read effect and ReadInput. Writes only via approved C05 claim/receipt. Both read and dispatch counts checked.",
+      "exclusions": "No dynamic tool inheritance, remote cancellation or MCP Tasks assumed.",
+      "sha256": {
+        "contracts/v1/cases/C06.json": "0960c604576e80812a3c4236411ba60dbb23cc83642886a803bfd206918d94fa",
+        "contracts/v1/tools.schema.json": "8903f84aa9e3b6ced5decdcfeb8d4c8df053bbd684328285e3613d25c72ab027"
+      },
+      "digest": "019e582b6939eaa589b44d9d42ad314105b0e43ac45600a828560a46c27e6150",
+      "replay_receipts": {
+        "r4Plan": "2beb2f8912f0eac61bb29fab7c65fd0fa532fa95dcfdb6bac3826f6385709c35",
+        "r4Ledger": "963d4c8fc75e6daecf3453c13698b82668603501d42e4a4591ebc7fda2bde223",
+        "r4Execution": "3c44101919f374f007b792287d02bcf641b8f91a4d1988f5e38105b54d66f851",
+        "r4Tool": "23e3f1da90e6a9d0cfce85f82292ca6778dafd15a7cbb0179fce9446df3340ec",
+        "r4Proposal": "55f4e82221f07aa2056d98221c283485670e45852501bb331322be6ce88312fb"
+      }
+    },
+    "C07": {
+      "owner": "A3",
+      "consumers": [
+        "R1",
+        "R3",
+        "A2",
+        "A4",
+        "M1",
+        "M2"
+      ],
+      "scope": "Owned report references, operation, digest and independent read-back",
+      "exclusions": "No external storage attestation.",
+      "sha256": {
+        "contracts/v1/cases/C07.json": "198527a61c63a3ce6e07a15b9eeab5def435e79fe40476ba63f6652499a87d7d",
+        "contracts/v1/results.schema.json": "4821d8cad19b4646ce6adb75cfdea2b218c803955ea272860024162534bab0b2"
+      },
+      "digest": "a773ac10f7b67755c22ad2f1b6c1d2865dcb2b134c0ceb37d33676793f0e4d4f",
+      "replay_receipts": {
+        "A3": "be85ecd304527bb62e7f0acebd5a2c8f414349fbbd134501fa9f8b9c88d74b44",
+        "A2": "b8638e595dcf91f5a3646adb786ac244e4b32008f0b4856f5869f7cc791dc7ed",
+        "r3Delivery": "b64014860becd7abad642202696f664f36265b4168a028fac797ee6876de89b8",
+        "r4Tool": "23e3f1da90e6a9d0cfce85f82292ca6778dafd15a7cbb0179fce9446df3340ec",
+        "r6M2": "bea09d62e2135232842de49a2dbff9caa9b626a1c160c72e4c2cc1c599166589"
+      }
+    },
+    "C08": {
+      "owner": "A2",
+      "consumers": [
+        "A3",
+        "A4",
+        "R1"
+      ],
+      "scope": "Terminal, outbox, channel and display evidence. Unrecognized proofs rejected even after display.",
+      "exclusions": "No real channel, device display or click proof.",
+      "sha256": {
+        "contracts/v1/cases/C08.json": "339800d785df3fc975683f30678e6245e01ab9c5427748c135f09c7651da7dad",
+        "contracts/v1/delivery.schema.json": "ac025182b5b2a83be9affa952fd7624ad4b58a74b0242075c7961bc59d2cbe20"
+      },
+      "digest": "31247e1ac761458f040b5c4b9baf6976287b0abb5d29a13d4738b4de9cc476d0",
+      "replay_receipts": {
+        "r2Outbox": "9fc57c2a407291be454a6295122476898a4a9b8e6288a33e83f5ef38a7940182",
+        "r2Notify": "36642790a0fbdb12072be31b65ebe435ea500675ea652cd17cd632a9037242d1"
+      }
+    },
+    "C09": {
+      "owner": "M1",
+      "consumers": [
+        "R1",
+        "R3",
+        "A1",
+        "M2"
+      ],
+      "scope": "Six memory ports, single selected authority, explicit consent, correction, deletion, handoff, stale results and cursor checks.",
+      "exclusions": "Sync is a contract peer only. No production synchronization, migration or on-device receipt.",
+      "sha256": {
+        "contracts/v1/cases/C09.json": "8dc201f020a7d3fff86517973229a7232ed7a95fa7001a0858886c79ebb4f57a",
+        "contracts/v1/memory.schema.json": "0e9282fe0a88e8b653de5d707d06542193a7fc9a651ec6bbd5d407fe2f4b5926"
+      },
+      "digest": "e4aaa561ea1ba3ea1d157fa17ea0bb42f946901b299ab376492591e7d1a67000",
+      "replay_receipts": {
+        "M1": "e4f17bc333ab0eb2e6b4f31ec2e1a159ddff7a8cd3668a0441fb4e6060762238",
+        "r2Scope": "84731622a94a7eae473b906e33ebd5c0e55e5385af58abf4c5e3c41b3f8ff1ce",
+        "r4Proposal": "55f4e82221f07aa2056d98221c283485670e45852501bb331322be6ce88312fb",
+        "r6M2": "bea09d62e2135232842de49a2dbff9caa9b626a1c160c72e4c2cc1c599166589"
+      }
+    }
+  },
+  "digest_rule": "sha256 of sorted UTF-8 lines: lowercase file sha256, two spaces, repository-relative path, LF. Consumers are intended, not signatures. Replay roles identify independent offline runs for direct subsets only."
+}

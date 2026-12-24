@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2083" viewBox="0 0 1200 2083" role="img" aria-labelledby="dev02title dev02desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif"><title id="dev02title">代码目录与模块归属</title><desc id="dev02desc">基于仓库中的已有路径提出目录规划。圆点表示现存，菱形表示拟演进，加号表示拟新增。各平台共享状态、交互规范与测试用例。音频核心与可选参考界面独立维护，各平台自行渲染。Go 会话服务和级联适配已建，默认部署仍为 Python。独立 Harness 包拟增。账本和独立记忆模块已有隔离子集。根目录的构建缓存与二进制均为非源码。</desc><defs>
+<marker id="dev02p0" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#235D9C"/></marker>
+<marker id="dev02p1" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#654197"/></marker>
+<marker id="dev02p2" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006C60"/></marker>
+<marker id="dev02p3" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9A510F"/></marker>
+<marker id="dev02p4" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#112D42"/></marker>
+<marker id="dev02p5" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#425F72"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="2083" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<rect x="36" y="30" width="56" height="43" rx="9" fill="#112D42" stroke="none" stroke-width="1"/>
+<text x="64" y="60" font-size="23" fill="#fff" font-weight="700" text-anchor="middle">02</text>
+<text x="109" y="62" font-size="31" fill="#112D42" font-weight="700" text-anchor="start">代码目录与模块归属</text>
+<circle cx="729" cy="53" r="6.4" fill="#425F72"/>
+<text x="749" y="60" font-size="19" fill="#112D42" font-weight="600" text-anchor="start">现存</text>
+<path d="M843 53l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="871" y="60" font-size="19" fill="#112D42" font-weight="600" text-anchor="start">拟演进</text>
+<path d="M995 53h14M1002 46v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="1022" y="60" font-size="19" fill="#112D42" font-weight="600" text-anchor="start">拟新增</text>
+<text x="36" y="109" font-size="19" fill="#425F72" font-weight="500" text-anchor="start">路径相对项目根。各平台统一状态、交互规范与测试用例，界面由各平台独立渲染。</text>
+<rect x="36" y="138" width="1128" height="50" rx="8" fill="#112D42" stroke="none" stroke-width="1"/>
+<text x="56" y="170" font-size="18" fill="white" font-weight="650" text-anchor="start">模块与路径</text>
+<text x="580" y="170" font-size="18" fill="white" font-weight="650" text-anchor="start">工作包</text>
+<text x="760" y="170" font-size="18" fill="white" font-weight="650" text-anchor="start">职责与约束</text>
+<g data-node="section1" id="dev02_section1">
+<rect x="36" y="197" width="1128" height="47" rx="6" fill="#E8F0F5" stroke="none" stroke-width="1"/>
+<g transform="translate(54,207)" aria-hidden="true">
+<path d="M3 1h18l5 5v20H3ZM7 8h8M7 14h14M7 20h10" stroke="#112D42" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="229" font-size="20" fill="#112D42" font-weight="650" text-anchor="start">公共契约与样本</text>
+<path d="M68 244L68 387" stroke="#B8CDD9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r1_0" id="dev02_r1_0">
+<path d="M68 267L88 267" stroke="#B8CDD9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M96 267h14M103 260v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="273" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/design/</text>
+<text x="580" y="273" font-size="17" fill="#112D42" font-weight="600" text-anchor="start">R1  ·  交互稿 04</text>
+<text x="760" y="273" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">状态、交互、tokens、icons 和跨端用例的唯一源</text>
+</g>
+<g data-row="r1_1" id="dev02_r1_1">
+<path d="M68 307L88 307" stroke="#B8CDD9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 287L1150 287" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 307l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="313" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/protocol/</text>
+<text x="580" y="313" font-size="17" fill="#112D42" font-weight="600" text-anchor="start">R3  ·  C01</text>
+<text x="760" y="313" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">端侧线协议、双向控制与黄金帧</text>
+</g>
+<g data-row="r1_2" id="dev02_r1_2">
+<path d="M68 347L88 347" stroke="#B8CDD9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 327L1150 327" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 347l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="353" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">contracts/v1/</text>
+<text x="580" y="353" font-size="17" fill="#112D42" font-weight="600" text-anchor="start">P0 与各保管人</text>
+<text x="760" y="353" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">现有子集，按直接字段补齐正反例</text>
+</g>
+<g data-row="r1_3" id="dev02_r1_3">
+<path d="M68 387L88 387" stroke="#B8CDD9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 367L1150 367" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="387" r="6.4" fill="#425F72"/>
+<text x="125" y="393" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">fixtures/audio/</text>
+<text x="580" y="393" font-size="17" fill="#112D42" font-weight="600" text-anchor="start">共用</text>
+<text x="760" y="393" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">合成音样本说明，不含真实用户录音</text>
+</g>
+</g>
+<g data-node="section2" id="dev02_section2">
+<rect x="36" y="416" width="1128" height="47" rx="6" fill="#EDF5FE" stroke="none" stroke-width="1"/>
+<g transform="translate(54,426)" aria-hidden="true">
+<path d="M1 12v4m6-11v18M13 0v28m6-21v14m6-10v5" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="448" font-size="20" fill="#235D9C" font-weight="650" text-anchor="start">前台音频核心与接入  ·  不依赖参考界面</text>
+<path d="M68 463L68 606" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r2_0" id="dev02_r2_0">
+<path d="M68 486L88 486" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M95 486l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="492" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/go/cmd/vfs/</text>
+<text x="580" y="492" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  Go</text>
+<text x="760" y="492" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">Go 客户端命令，主动连接远端 VFS</text>
+</g>
+<g data-row="r2_1" id="dev02_r2_1">
+<path d="M68 526L88 526" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 506L1150 506" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 526l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="532" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/android/src/main/</text>
+<text x="580" y="532" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  Android</text>
+<text x="760" y="532" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">音频服务与采播，AAR 不依赖示例应用</text>
+</g>
+<g data-row="r2_2" id="dev02_r2_2">
+<path d="M68 566L88 566" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 546L1150 546" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 566l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="572" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/esp32/components/vfs_voice/</text>
+<text x="580" y="572" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  ESP32</text>
+<text x="760" y="572" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">I²S 采播与会话组件，不绑定屏幕</text>
+</g>
+<g data-row="r2_3" id="dev02_r2_3">
+<path d="M68 606L88 606" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 586L1150 586" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="606" r="6.4" fill="#425F72"/>
+<text x="125" y="612" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/go/cmd/h5-agent/</text>
+<text x="580" y="612" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  同源代理</text>
+<text x="760" y="612" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">提供页面与会话转接，不占用音频设备</text>
+</g>
+</g>
+<g data-node="section6" id="dev02_section6">
+<rect x="36" y="635" width="1128" height="47" rx="6" fill="#EDF5FE" stroke="none" stroke-width="1"/>
+<g transform="translate(54,645)" aria-hidden="true">
+<path d="M1 2h24v18H12l-8 6v-6H1ZM7 9h11m-11 5h7" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="667" font-size="20" fill="#235D9C" font-weight="650" text-anchor="start">前台界面与可选示例  ·  按平台选择交互方式</text>
+<path d="M68 682L68 825" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r6_0" id="dev02_r6_0">
+<path d="M68 705L88 705" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M95 705l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="711" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">web/app/</text>
+<text x="580" y="711" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  Web</text>
+<text x="760" y="711" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">H5 页面源，浏览器可独立承担采播</text>
+</g>
+<g data-row="r6_1" id="dev02_r6_1">
+<path d="M68 745L88 745" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 725L1150 725" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M96 745h14M103 738v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="751" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/go/examples/desktop/</text>
+<text x="580" y="751" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  桌面</text>
+<text x="760" y="751" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">可选桌面壳，复用 web/app/，不复制 H5</text>
+</g>
+<g data-row="r6_2" id="dev02_r6_2">
+<path d="M68 785L88 785" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 765L1150 765" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M96 785h14M103 778v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="791" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/android/sample/</text>
+<text x="580" y="791" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  Android</text>
+<text x="760" y="791" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">原生示例。同机 VFS 桥接另案验证</text>
+</g>
+<g data-row="r6_3" id="dev02_r6_3">
+<path d="M68 825L88 825" stroke="#B7D2EB" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 805L1150 805" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 825l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="831" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">sdks/esp32/example/</text>
+<text x="580" y="831" font-size="17" fill="#235D9C" font-weight="600" text-anchor="start">R1  ·  ESP32</text>
+<text x="760" y="831" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">可选轻量屏幕或无屏按键交互</text>
+</g>
+</g>
+<g data-node="section3" id="dev02_section3">
+<rect x="36" y="854" width="1128" height="47" rx="6" fill="#F4EFFB" stroke="none" stroke-width="1"/>
+<g transform="translate(54,864)" aria-hidden="true">
+<path d="M1 9h26v13H1ZM5 15h3m5 0h1M14 1v8m0 13v5" stroke="#654197" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="886" font-size="20" fill="#654197" font-weight="650" text-anchor="start">Go VFS 与行动适配  ·  身份由 A1 核验，账本由 A2 单写</text>
+<path d="M68 901L68 1228" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r3_0" id="dev02_r3_0">
+<path d="M68 924L88 924" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<circle cx="103" cy="924" r="6.4" fill="#425F72"/>
+<text x="125" y="930" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/cmd/vfs/</text>
+<text x="580" y="930" font-size="17" fill="#654197" font-weight="600" text-anchor="start">R3  ·  Go</text>
+<text x="760" y="930" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">Go 服务端入口、监听与模块装配</text>
+</g>
+<g data-row="r3_1" id="dev02_r3_1">
+<path d="M68 964L88 964" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 944L1150 944" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="964" r="6.4" fill="#425F72"/>
+<text x="125" y="970" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/server/</text>
+<text x="580" y="970" font-size="17" fill="#654197" font-weight="600" text-anchor="start">R3  ·  Go</text>
+<text x="760" y="970" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">TLS、WSS 准入、一次性设备票与本地就绪</text>
+</g>
+<g data-row="r3_2" id="dev02_r3_2">
+<path d="M68 1004L88 1004" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 984L1150 984" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="1004" r="6.4" fill="#425F72"/>
+<text x="125" y="1010" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/session/</text>
+<text x="580" y="1010" font-size="17" fill="#654197" font-weight="600" text-anchor="start">R3  ·  Go</text>
+<text x="760" y="1010" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">话轮、媒体帧、控制事件和打断取消</text>
+</g>
+<g data-row="r3_3" id="dev02_r3_3">
+<path d="M68 1044L88 1044" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1024L1150 1024" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="1044" r="6.4" fill="#425F72"/>
+<text x="125" y="1050" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/*.py</text>
+<text x="580" y="1050" font-size="17" fill="#654197" font-weight="600" text-anchor="start">R3  ·  Python</text>
+<text x="760" y="1050" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">保留默认部署与行为对照，尚未切换到 Go</text>
+</g>
+<g data-row="r3_4" id="dev02_r3_4">
+<path d="M68 1084L88 1084" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1064L1150 1064" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 1084l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1090" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/access/</text>
+<text x="580" y="1090" font-size="17" fill="#654197" font-weight="600" text-anchor="start">A1</text>
+<text x="760" y="1090" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">身份与用途授权、权限版本及撤回</text>
+</g>
+<g data-row="r3_5" id="dev02_r3_5">
+<path d="M68 1124L88 1124" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1104L1150 1104" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 1124l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1130" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/actions/</text>
+<text x="580" y="1130" font-size="17" fill="#654197" font-weight="600" text-anchor="start">A2</text>
+<text x="760" y="1130" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">本机 SQLite 事务写入任务与 outbox</text>
+<text x="760" y="1154" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">投递适配拟移交 A4 的 delivery/</text>
+</g>
+<g data-row="r3_6" id="dev02_r3_6">
+<path d="M68 1188L88 1188" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1168L1150 1168" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 1188l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1194" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/tools/</text>
+<text x="580" y="1194" font-size="17" fill="#654197" font-weight="600" text-anchor="start">A3</text>
+<text x="760" y="1194" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">拟拆 reports/。投递由 actions/ 移交 A4</text>
+</g>
+<g data-row="r3_7" id="dev02_r3_7">
+<path d="M68 1228L88 1228" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1208L1150 1208" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 1228l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1234" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/memory_adapter/</text>
+<text x="580" y="1234" font-size="17" fill="#654197" font-weight="600" text-anchor="start">M2</text>
+<text x="760" y="1234" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">C02 转 C09，保留真实已播依据</text>
+</g>
+</g>
+<g data-node="section7" id="dev02_section7">
+<rect x="36" y="1257" width="1128" height="47" rx="6" fill="#F4EFFB" stroke="none" stroke-width="1"/>
+<g transform="translate(54,1267)" aria-hidden="true">
+<path d="M8 5L1 14l7 9M20 5l7 9-7 9M17 1L11 27" stroke="#654197" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="1289" font-size="20" fill="#654197" font-weight="650" text-anchor="start">模型适配与 Harness  ·  VFS 同进程装配，推理由外部提供</text>
+<path d="M68 1304L68 1447" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r7_0" id="dev02_r7_0">
+<path d="M68 1327L88 1327" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<circle cx="103" cy="1327" r="6.4" fill="#425F72"/>
+<text x="125" y="1333" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/model/</text>
+<text x="580" y="1333" font-size="17" fill="#654197" font-weight="600" text-anchor="start">R2  ·  Go</text>
+<text x="760" y="1333" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">接口、配置、音频转换、展示解析与按需探测</text>
+</g>
+<g data-row="r7_1" id="dev02_r7_1">
+<path d="M68 1367L88 1367" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1347L1150 1347" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="1367" r="6.4" fill="#425F72"/>
+<text x="125" y="1373" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/model/cascade.go</text>
+<text x="580" y="1373" font-size="17" fill="#654197" font-weight="600" text-anchor="start">R2  ·  Go</text>
+<text x="760" y="1373" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">ASR → LLM → TTS，对照原 provider.py</text>
+</g>
+<g data-row="r7_2" id="dev02_r7_2">
+<path d="M68 1407L88 1407" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1387L1150 1387" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M96 1407h14M103 1400v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="1413" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/app/harness/</text>
+<text x="580" y="1413" font-size="17" fill="#654197" font-weight="600" text-anchor="start">Harness  ·  A2</text>
+<text x="760" y="1413" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">Harness 管 plan/ 候选，A2 管 run/ 调度执行</text>
+</g>
+<g data-row="r7_3" id="dev02_r7_3">
+<path d="M68 1447L88 1447" stroke="#D6C7ED" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1427L1150 1427" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="1447" r="6.4" fill="#425F72"/>
+<text x="125" y="1453" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/model/</text>
+<text x="580" y="1453" font-size="17" fill="#654197" font-weight="600" text-anchor="start">仅说明  ·  保留</text>
+<text x="760" y="1453" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">原位保留，不在目标源码树内</text>
+</g>
+</g>
+<g data-node="section4" id="dev02_section4">
+<rect x="36" y="1476" width="1128" height="47" rx="6" fill="#E7F6F1" stroke="none" stroke-width="1"/>
+<g transform="translate(54,1486)" aria-hidden="true">
+<path d="M4 5Q14 -2 24 5v17q-10 7-20 0ZM4 5q10 7 20 0M4 13q10 7 20 0" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="1508" font-size="20" fill="#006C60" font-weight="650" text-anchor="start">Memory  ·  独立模块，默认与 VFS 同进程</text>
+<path d="M68 1523L68 1586" stroke="#A3D7CA" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r4_0" id="dev02_r4_0">
+<path d="M68 1546L88 1546" stroke="#A3D7CA" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M95 1546l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1552" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/memory/</text>
+<text x="580" y="1552" font-size="17" fill="#006C60" font-weight="600" text-anchor="start">M1</text>
+<text x="760" y="1552" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">已有独立模块，拟拆 core/ 与 storage/</text>
+</g>
+<g data-row="r4_1" id="dev02_r4_1">
+<path d="M68 1586L88 1586" stroke="#A3D7CA" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1566L1150 1566" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M96 1586h14M103 1579v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="1592" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/memory/{transports,sync}/</text>
+<text x="580" y="1592" font-size="17" fill="#006C60" font-weight="600" text-anchor="start">M2</text>
+<text x="760" y="1592" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">进程内、同机或服务端接入及授权同步</text>
+</g>
+</g>
+<g data-node="section5" id="dev02_section5">
+<rect x="36" y="1615" width="1128" height="47" rx="6" fill="#FFF3E2" stroke="none" stroke-width="1"/>
+<g transform="translate(54,1625)" aria-hidden="true">
+<path d="M9 2h10m-8 0v9L2 25h24l-9-14V2m-9 15h12" stroke="#9A510F" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="1647" font-size="20" fill="#9A510F" font-weight="650" text-anchor="start">验证边界</text>
+<path d="M68 1662L68 1845" stroke="#E6BB8C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r5_0" id="dev02_r5_0">
+<path d="M68 1685L88 1685" stroke="#E6BB8C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<circle cx="103" cy="1685" r="6.4" fill="#425F72"/>
+<text x="125" y="1691" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/{cmd/vfs,app/*}/*_test.go</text>
+<text x="580" y="1691" font-size="17" fill="#9A510F" font-weight="600" text-anchor="start">R2  ·  R3</text>
+<text x="760" y="1691" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">Go 同包测试，含回环 WSS 与级联模型替身</text>
+</g>
+<g data-row="r5_1" id="dev02_r5_1">
+<path d="M68 1725L88 1725" stroke="#E6BB8C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1705L1150 1705" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M96 1725h14M103 1718v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="1731" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/tests/model/</text>
+<text x="580" y="1731" font-size="17" fill="#9A510F" font-weight="600" text-anchor="start">R2</text>
+<text x="760" y="1731" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">独立适配协议回放，真实推理另验</text>
+</g>
+<g data-row="r5_2" id="dev02_r5_2">
+<path d="M68 1765L88 1765" stroke="#E6BB8C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1745L1150 1745" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 1765l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1771" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/vfs/tests/</text>
+<text x="580" y="1771" font-size="17" fill="#9A510F" font-weight="600" text-anchor="start">R3  ·  A1–A4</text>
+<text x="760" y="1771" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">会话事件、工具回执、通知和集成故障</text>
+</g>
+<g data-row="r5_3" id="dev02_r5_3">
+<path d="M68 1805L88 1805" stroke="#E6BB8C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1785L1150 1785" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M96 1805h14M103 1798v14" stroke="#006C60" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="none" />
+<text x="125" y="1811" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">services/memory/tests/</text>
+<text x="580" y="1811" font-size="17" fill="#9A510F" font-weight="600" text-anchor="start">M1  ·  M2</text>
+<text x="760" y="1811" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">记忆回放、删除核销、迁移与同步</text>
+</g>
+<g data-row="r5_4" id="dev02_r5_4">
+<path d="M68 1845L88 1845" stroke="#E6BB8C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1825L1150 1825" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<path d="M95 1845l8 -8 8 8-8 8Z" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" fill="none" />
+<text x="125" y="1851" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">web/app/  ·  sdks/ 各宿主测试</text>
+<text x="580" y="1851" font-size="17" fill="#9A510F" font-weight="600" text-anchor="start">R1</text>
+<text x="760" y="1851" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">各宿主复用 sdks/design/ 的跨端用例</text>
+</g>
+</g>
+<g data-node="section8" id="dev02_section8">
+<rect x="36" y="1874" width="1128" height="47" rx="6" fill="#E8F0F5" stroke="none" stroke-width="1"/>
+<g transform="translate(54,1884)" aria-hidden="true">
+<path d="M2 8L14 2l12 6v13l-12 6L2 21ZM2 8l12 6 12-6M14 14v13M8 5l12 6" stroke="#425F72" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" />
+</g>
+<text x="98" y="1906" font-size="20" fill="#425F72" font-weight="650" text-anchor="start">根目录构建缓存与产物  ·  非项目源码</text>
+<path d="M68 1921L68 1984" stroke="#BBCED9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<g data-row="r8_0" id="dev02_r8_0">
+<path d="M68 1944L88 1944" stroke="#BBCED9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<circle cx="103" cy="1944" r="6.4" fill="#425F72"/>
+<text x="125" y="1950" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">cache/go-build/  ·  cache/go-mod/</text>
+<text x="580" y="1950" font-size="17" fill="#425F72" font-weight="600" text-anchor="start">本地缓存</text>
+<text x="760" y="1950" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">分别存放构建缓存与依赖，不随程序发布</text>
+</g>
+<g data-row="r8_1" id="dev02_r8_1">
+<path d="M68 1984L88 1984" stroke="#BBCED9" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" />
+<path d="M102 1964L1150 1964" stroke="#E4EDF1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" fill="none" />
+<circle cx="103" cy="1984" r="6.4" fill="#425F72"/>
+<text x="125" y="1990" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">dist/vfs-&lt;os&gt;-&lt;arch&gt;</text>
+<text x="580" y="1990" font-size="17" fill="#425F72" font-weight="600" text-anchor="start">可执行文件</text>
+<text x="760" y="1990" font-size="17" fill="#425F72" font-weight="500" text-anchor="start">按系统和架构构建，不含密钥、配置或状态</text>
+</g>
+</g>
+<rect x="36" y="2016" width="1128" height="47" rx="7" fill="#E8F0F5" stroke="none" stroke-width="1"/>
+<text x="55" y="2047" font-size="18" fill="#112D42" font-weight="600" text-anchor="start">一通电话只启用一个音频宿主。界面调用核心，核心不依赖参考应用。移除界面仍能独立采播。</text>
+</svg>

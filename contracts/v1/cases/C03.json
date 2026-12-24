@@ -1,0 +1,1632 @@
+{
+  "valid": [
+    {
+      "stages": {
+        "asr": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "asr",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        },
+        "llm": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "botinkit",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        },
+        "tts": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "tts",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        }
+      }
+    },
+    {
+      "stages": {
+        "asr": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "asr",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000,
+          "rolling_ms": 1200
+        },
+        "llm": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "botinkit",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        },
+        "tts": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "tts",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        }
+      }
+    },
+    {
+      "kind": "Capabilities",
+      "stage": "asr",
+      "route": "local-fixture",
+      "model_version": "v1",
+      "probe_evidence": "unknown",
+      "capabilities": {
+        "stream_input": "supported",
+        "stream_output": "supported",
+        "cancel": "supported",
+        "truncate": "unknown",
+        "rebuild": "rejected",
+        "tool_result": "rejected",
+        "turn_mapping": "supported",
+        "context_before_reply": "unknown"
+      }
+    },
+    {
+      "kind": "StageRequest",
+      "stage": "asr",
+      "request_id": "voice-1",
+      "route": "local-fixture",
+      "model_version": "v1",
+      "stream_id": "asr-1",
+      "owner": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43
+      },
+      "input_format": "pcm16",
+      "output_format": "text",
+      "permission": {
+        "purpose": "voice_turn",
+        "scope_version": 6,
+        "permitted": true
+      },
+      "timeout_ms": 250,
+      "cancel_ref": "cancel-voice-1"
+    },
+    {
+      "kind": "StageRequest",
+      "stage": "llm",
+      "request_id": "voice-1",
+      "route": "local-fixture",
+      "model_version": "v1",
+      "stream_id": "llm-1",
+      "owner": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43
+      },
+      "input_format": "text",
+      "output_format": "sse",
+      "permission": {
+        "purpose": "voice_turn",
+        "scope_version": 6,
+        "permitted": true
+      },
+      "timeout_ms": 250,
+      "cancel_ref": "cancel-voice-1"
+    },
+    {
+      "kind": "StageRequest",
+      "stage": "tts",
+      "request_id": "voice-1",
+      "route": "local-fixture",
+      "model_version": "v1",
+      "stream_id": "tts-1",
+      "owner": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43
+      },
+      "input_format": "text",
+      "output_format": "wav",
+      "permission": {
+        "purpose": "voice_turn",
+        "scope_version": 6,
+        "permitted": true
+      },
+      "timeout_ms": 250,
+      "cancel_ref": "cancel-voice-1"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "asr",
+      "request_id": "voice-1",
+      "stream_id": "asr-1",
+      "seq": 0,
+      "event": "delta",
+      "text": "合成",
+      "sample_range": {
+        "start": 0,
+        "end": 640
+      }
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "asr",
+      "request_id": "voice-1",
+      "stream_id": "asr-1",
+      "seq": 1,
+      "event": "completed",
+      "text": "合成终稿。",
+      "sample_range": {
+        "start": 0,
+        "end": 960
+      }
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "llm",
+      "request_id": "voice-1",
+      "stream_id": "llm-1",
+      "seq": 0,
+      "event": "delta",
+      "text": "收到"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "llm",
+      "request_id": "voice-1",
+      "stream_id": "llm-1",
+      "seq": 1,
+      "event": "completed",
+      "text": "收到。"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "tts",
+      "request_id": "voice-1",
+      "stream_id": "tts-1",
+      "seq": 0,
+      "event": "completed",
+      "alignment": "unknown",
+      "sample_range": {
+        "start": 0,
+        "end": 4
+      }
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "tts",
+      "request_id": "voice-1",
+      "stream_id": "tts-1",
+      "seq": 1,
+      "event": "canceled",
+      "ack": "local_stop"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "tts",
+      "request_id": "voice-1",
+      "stream_id": "tts-1",
+      "seq": 2,
+      "event": "delta",
+      "sample_range": {
+        "start": 4,
+        "end": 8
+      }
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "llm",
+      "request_id": "voice-1",
+      "stream_id": "llm-1",
+      "seq": 1,
+      "event": "failed",
+      "code": "auth_denied"
+    },
+    {
+      "kind": "IntentInput",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43,
+        "connection_generation": 2,
+        "request_id": "parse-1",
+        "parse_version": 1,
+        "policy_version": 9,
+        "scope_version": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "text": "不是三点，改四点，先别发",
+      "mode": {
+        "interaction": "call",
+        "policy": "normal",
+        "strict": false,
+        "waiting": false
+      },
+      "source": "speaker",
+      "addressee": "assistant",
+      "disputed": [],
+      "visible_refs": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "permission": {
+        "purpose": "intent_parse",
+        "scope_version": 6,
+        "permitted": true
+      },
+      "capabilities": [
+        "task.change"
+      ]
+    },
+    {
+      "kind": "Restrictions",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43,
+        "connection_generation": 2,
+        "request_id": "parse-1",
+        "parse_version": 1,
+        "policy_version": 9,
+        "scope_version": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "restrictions": [
+        {
+          "target": "P7@2.send",
+          "purpose": "dispatch",
+          "evidence": [
+            {
+              "span": [
+                9,
+                12
+              ],
+              "text": "先别发"
+            }
+          ],
+          "uncertainty": "none"
+        }
+      ]
+    },
+    {
+      "kind": "IntentFrame",
+      "segments": [
+        {
+          "id": "seg-a1",
+          "span": [
+            0,
+            4
+          ],
+          "source": "speaker",
+          "addressee": "assistant",
+          "force": "prohibition",
+          "acts": [
+            {
+              "id": "a1",
+              "kind": "task.change",
+              "target_ref": "P7@2.time",
+              "slots": [
+                {
+                  "name": "time",
+                  "span": [
+                    2,
+                    4
+                  ],
+                  "raw": "三点",
+                  "value": "三点",
+                  "evidence": [
+                    {
+                      "span": [
+                        2,
+                        4
+                      ],
+                      "text": "三点"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "kind": "negates",
+                  "target": "P7@2.time"
+                }
+              ],
+              "evidence": [
+                {
+                  "span": [
+                    2,
+                    4
+                  ],
+                  "text": "三点"
+                }
+              ],
+              "status": "resolved"
+            }
+          ]
+        },
+        {
+          "id": "seg-a2",
+          "span": [
+            5,
+            8
+          ],
+          "source": "speaker",
+          "addressee": "assistant",
+          "force": "correction",
+          "acts": [
+            {
+              "id": "a2",
+              "kind": "task.change",
+              "target_ref": "P7@2.time",
+              "slots": [
+                {
+                  "name": "time",
+                  "span": [
+                    6,
+                    8
+                  ],
+                  "raw": "四点",
+                  "value": null,
+                  "evidence": [
+                    {
+                      "span": [
+                        6,
+                        8
+                      ],
+                      "text": "四点"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "kind": "replaces",
+                  "target": "P7@2.time"
+                }
+              ],
+              "evidence": [
+                {
+                  "span": [
+                    6,
+                    8
+                  ],
+                  "text": "四点"
+                }
+              ],
+              "status": "missing"
+            }
+          ]
+        },
+        {
+          "id": "seg-a3",
+          "span": [
+            9,
+            12
+          ],
+          "source": "speaker",
+          "addressee": "assistant",
+          "force": "prohibition",
+          "acts": [
+            {
+              "id": "a3",
+              "kind": "task.hold",
+              "target_ref": "P7@2.send",
+              "slots": [],
+              "links": [
+                {
+                  "kind": "holds",
+                  "target": "P7@2.send"
+                }
+              ],
+              "evidence": [
+                {
+                  "span": [
+                    9,
+                    12
+                  ],
+                  "text": "先别发"
+                }
+              ],
+              "status": "resolved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "IntentInput",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43,
+        "connection_generation": 2,
+        "request_id": "parse-1",
+        "parse_version": 1,
+        "policy_version": 9,
+        "scope_version": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "text": "不是三点，改四点，先别发",
+      "mode": {
+        "interaction": "call",
+        "policy": "normal",
+        "strict": false,
+        "waiting": false
+      },
+      "source": "speaker",
+      "addressee": "assistant",
+      "disputed": [],
+      "visible_refs": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "permission": {
+        "purpose": "intent_parse",
+        "scope_version": 6,
+        "permitted": false
+      },
+      "capabilities": [
+        "task.change"
+      ]
+    },
+    {
+      "kind": "WorkRequest",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "purpose": "preview_change",
+      "visible_evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "missing": [
+        "timezone",
+        "day_period"
+      ],
+      "input": "P7@2 待确认四点",
+      "dependencies": [
+        "a1"
+      ],
+      "restrictions": [
+        {
+          "target": "P7@2.send",
+          "purpose": "dispatch",
+          "evidence": [
+            {
+              "span": [
+                9,
+                12
+              ],
+              "text": "先别发"
+            }
+          ],
+          "uncertainty": "none"
+        }
+      ]
+    },
+    {
+      "kind": "Proposal",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "summary": "待澄清日期、时区以及上下午"
+    },
+    {
+      "kind": "AnswerRequest",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-1",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "purpose": "explain_change",
+      "visible_evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "missing": [
+        "timezone",
+        "day_period"
+      ],
+      "input": "说明待确认的时间信息",
+      "dependencies": [],
+      "restrictions": [
+        {
+          "target": "P7@2.send",
+          "purpose": "dispatch",
+          "evidence": [
+            {
+              "span": [
+                9,
+                12
+              ],
+              "text": "先别发"
+            }
+          ],
+          "uncertainty": "none"
+        }
+      ]
+    },
+    {
+      "kind": "AnswerCandidate",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-1",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "text": "请确认四点的日期、时区和上下午。"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "busy"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "denied"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "failed"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "timeout"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "canceled"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "stale"
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "reason": "conflict"
+    },
+    {
+      "kind": "ParseFailure",
+      "reason": "not_permitted"
+    },
+    {
+      "kind": "ParseFailure",
+      "reason": "timeout"
+    },
+    {
+      "kind": "ParseFailure",
+      "reason": "canceled"
+    },
+    {
+      "kind": "ParseFailure",
+      "reason": "invalid_output"
+    },
+    {
+      "kind": "ParseFailure",
+      "reason": "unavailable"
+    },
+    {
+      "kind": "AnswerRequest",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-task-scope",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 3,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-task-scope",
+      "purpose": "report",
+      "visible_evidence": [],
+      "missing": [],
+      "input": "说明报告的用途",
+      "dependencies": [],
+      "restrictions": []
+    },
+    {
+      "kind": "HandoffFailure",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-task-scope",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 3,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-task-scope",
+      "reason": "denied"
+    },
+    {
+      "kind": "IntentInput",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43,
+        "connection_generation": 2,
+        "request_id": "parse-stale-scope",
+        "parse_version": 1,
+        "policy_version": 9,
+        "scope_version": 4,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "text": "不是三点，改四点，先别发",
+      "mode": {
+        "interaction": "call",
+        "policy": "normal",
+        "strict": false,
+        "waiting": false
+      },
+      "source": "speaker",
+      "addressee": "assistant",
+      "disputed": [],
+      "visible_refs": [],
+      "permission": {
+        "purpose": "intent_parse",
+        "scope_version": 3,
+        "permitted": false
+      },
+      "capabilities": []
+    },
+    {
+      "kind": "Restrictions",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43,
+        "connection_generation": 2,
+        "request_id": "parse-stale-scope",
+        "parse_version": 1,
+        "policy_version": 9,
+        "scope_version": 4,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "restrictions": [
+        {
+          "target": "unresolved",
+          "purpose": "dispatch",
+          "evidence": [
+            {
+              "span": [
+                9,
+                12
+              ],
+              "text": "先别发"
+            }
+          ],
+          "uncertainty": "unknown"
+        }
+      ]
+    },
+    {
+      "kind": "Capabilities",
+      "stage": "asr",
+      "route": "local-fixture",
+      "model_version": "v1",
+      "probe_evidence": "verified",
+      "capabilities": {
+        "stream_input": "supported",
+        "stream_output": "supported",
+        "cancel": "supported",
+        "truncate": "unknown",
+        "rebuild": "rejected",
+        "tool_result": "rejected",
+        "turn_mapping": "supported",
+        "context_before_reply": "unknown"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "stages": {
+        "asr": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "asr",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        }
+      }
+    },
+    {
+      "stages": {
+        "asr": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "asr",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000,
+          "rolling_ms": 9001
+        },
+        "llm": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "botinkit",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        },
+        "tts": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "tts",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        }
+      }
+    },
+    {
+      "stages": {
+        "asr": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "asr",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        },
+        "llm": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "asr",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000,
+          "key": "forbidden"
+        },
+        "tts": {
+          "url": "https://example.invalid/v1/",
+          "protocol": "https",
+          "model": "tts",
+          "key_env": "VOICE_API_KEY",
+          "probe": "request",
+          "timeout_ms": 25000
+        }
+      }
+    },
+    {
+      "kind": "StageRequest",
+      "stage": "asr",
+      "request_id": "voice-1",
+      "route": "local-fixture",
+      "model_version": "v1",
+      "stream_id": "asr-1",
+      "owner": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "turn_id": "t4",
+        "revision": 2,
+        "input_epoch": 43
+      },
+      "input_format": "pcm16",
+      "output_format": "text",
+      "permission": {
+        "purpose": "voice_turn",
+        "scope_version": 6,
+        "permitted": true
+      },
+      "timeout_ms": 0,
+      "cancel_ref": "cancel-voice-1"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "tts",
+      "request_id": "voice-1",
+      "stream_id": "tts-1",
+      "seq": 1,
+      "event": "canceled",
+      "ack": "assumed_released"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "llm",
+      "request_id": "voice-1",
+      "stream_id": "llm-1",
+      "seq": 1,
+      "event": "failed",
+      "code": ""
+    },
+    {
+      "kind": "IntentFrame",
+      "segments": [
+        {
+          "id": "seg-a1",
+          "span": [
+            0,
+            4
+          ],
+          "source": "speaker",
+          "addressee": "assistant",
+          "force": "prohibition",
+          "acts": [
+            {
+              "id": "a1",
+              "kind": "task.change",
+              "target_ref": "P7@2.time",
+              "slots": [
+                {
+                  "name": "time",
+                  "span": [
+                    2,
+                    4
+                  ],
+                  "raw": "三点",
+                  "value": "三点",
+                  "evidence": [
+                    {
+                      "span": [
+                        2,
+                        4
+                      ],
+                      "text": "三点"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "kind": "negates",
+                  "target": "P7@2.time"
+                }
+              ],
+              "evidence": [
+                {
+                  "span": [
+                    2,
+                    4
+                  ],
+                  "text": "三点"
+                }
+              ],
+              "status": "resolved",
+              "approval_ref": "model-made"
+            }
+          ]
+        },
+        {
+          "id": "seg-a2",
+          "span": [
+            5,
+            8
+          ],
+          "source": "speaker",
+          "addressee": "assistant",
+          "force": "correction",
+          "acts": [
+            {
+              "id": "a2",
+              "kind": "task.change",
+              "target_ref": "P7@2.time",
+              "slots": [
+                {
+                  "name": "time",
+                  "span": [
+                    6,
+                    8
+                  ],
+                  "raw": "四点",
+                  "value": null,
+                  "evidence": [
+                    {
+                      "span": [
+                        6,
+                        8
+                      ],
+                      "text": "四点"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "kind": "replaces",
+                  "target": "P7@2.time"
+                }
+              ],
+              "evidence": [
+                {
+                  "span": [
+                    6,
+                    8
+                  ],
+                  "text": "四点"
+                }
+              ],
+              "status": "missing"
+            }
+          ]
+        },
+        {
+          "id": "seg-a3",
+          "span": [
+            9,
+            12
+          ],
+          "source": "speaker",
+          "addressee": "assistant",
+          "force": "prohibition",
+          "acts": [
+            {
+              "id": "a3",
+              "kind": "task.hold",
+              "target_ref": "P7@2.send",
+              "slots": [],
+              "links": [
+                {
+                  "kind": "holds",
+                  "target": "P7@2.send"
+                }
+              ],
+              "evidence": [
+                {
+                  "span": [
+                    9,
+                    12
+                  ],
+                  "text": "先别发"
+                }
+              ],
+              "status": "resolved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AnswerCandidate",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-1",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "text": "请确认四点的日期、时区和上下午。",
+      "epoch": 9
+    },
+    {
+      "kind": "WorkRequest",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "work-1",
+        "intentId": "a2",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "purpose": "preview_change",
+      "visible_evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "missing": [
+        "timezone",
+        "day_period"
+      ],
+      "input": "P7@2 待确认四点",
+      "dependencies": [
+        "a1"
+      ],
+      "restrictions": [
+        {
+          "target": "P7@2.send",
+          "purpose": "dispatch",
+          "evidence": [
+            {
+              "span": [
+                9,
+                12
+              ],
+              "text": "先别发"
+            }
+          ],
+          "uncertainty": "none"
+        }
+      ],
+      "approval_ref": "fake-approval"
+    },
+    {
+      "kind": "StageEvent",
+      "stage": "tts",
+      "request_id": "voice-1",
+      "stream_id": "tts-1",
+      "seq": 0,
+      "event": "completed",
+      "alignment": "unknown"
+    },
+    {
+      "kind": "AnswerCandidate",
+      "key": {
+        "original_call_key": "s/c1",
+        "connection_generation": 2,
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-1",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "text": "请确认四点的日期、时区和上下午。"
+    },
+    {
+      "kind": "AnswerCandidate",
+      "key": {
+        "original_call_key": "s/c1",
+        "conversation_id": "c1",
+        "input_epoch": 43,
+        "turnId": "t4",
+        "revision": 2,
+        "requestId": "answer-1",
+        "intentId": "a4",
+        "policyVersion": 9,
+        "scopeVersion": 6,
+        "deadline": "2026-12-15T00:00:01Z"
+      },
+      "decision_id": "decision-1",
+      "evidence": [
+        {
+          "ref": "P7",
+          "version": 2
+        }
+      ],
+      "text": "请确认四点的日期、时区和上下午。"
+    }
+  ],
+  "traces": [
+    {
+      "name": "readiness",
+      "steps": [
+        "/ready",
+        "/ready"
+      ],
+      "expect": "0 model requests"
+    },
+    {
+      "name": "request",
+      "steps": [
+        "call.before",
+        "request.before",
+        "sent",
+        "timeout"
+      ],
+      "expect": "one generation, no automatic replay"
+    },
+    {
+      "name": "rolling",
+      "steps": [
+        "preview",
+        "revised final",
+        "cancel",
+        "late PCM"
+      ],
+      "expect": "preview never generates; late output dropped"
+    }
+  ],
+  "intent_records": {
+    "intent_input": 14,
+    "restrictions": 15,
+    "candidate": 16,
+    "denied_input": 17,
+    "work_request": 18,
+    "proposal": 19,
+    "answer_request": 20,
+    "answer": 21,
+    "work_busy": 22,
+    "work_denied": 23,
+    "work_failed": 24,
+    "work_timeout": 25,
+    "work_canceled": 26,
+    "work_stale": 27,
+    "work_conflict": 28,
+    "parse_not_permitted": 29,
+    "parse_timeout": 30,
+    "parse_canceled": 31,
+    "parse_invalid_output": 32,
+    "parse_unavailable": 33,
+    "answer_request_task_scope": 34,
+    "answer_denied": 35,
+    "intent_input_stale_scope": 36,
+    "restrictions_stale_scope": 37
+  },
+  "intent_replays": [
+    {
+      "name": "parse_then_plan",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "work_request",
+      "peer_reply": "proposal",
+      "expect": "Proposal",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "proposals": 1
+    },
+    {
+      "name": "parse_then_answer",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "answer_request",
+      "peer_reply": "answer",
+      "expect": "AnswerCandidate",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "model_calls": 1,
+      "playback": 1
+    },
+    {
+      "name": "permission_refused",
+      "input": "denied_input",
+      "parser_reply": "parse_not_permitted",
+      "expect": "not_permitted",
+      "parse_calls": 0,
+      "handoff_calls": 0
+    },
+    {
+      "name": "parser_timeout",
+      "input": "intent_input",
+      "parser_reply": "parse_timeout",
+      "expect": "timeout",
+      "parse_calls": 1,
+      "handoff_calls": 0
+    },
+    {
+      "name": "parser_invalid",
+      "input": "intent_input",
+      "parser_reply": "parse_invalid_output",
+      "expect": "invalid_output",
+      "parse_calls": 1,
+      "handoff_calls": 0
+    },
+    {
+      "name": "peer_denies",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "work_request",
+      "peer_reply": "work_denied",
+      "expect": "denied",
+      "parse_calls": 1,
+      "handoff_calls": 1
+    },
+    {
+      "name": "canceled_with_late_candidate",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "answer_request",
+      "peer_reply": "answer",
+      "cancel": true,
+      "expect": "canceled",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "model_calls": 1,
+      "proposals": 0,
+      "playback": 0
+    },
+    {
+      "name": "after_deadline",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "answer_request",
+      "peer_reply": "answer",
+      "advance_ms": 1001,
+      "expect": "stale",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "model_calls": 1,
+      "proposals": 0,
+      "playback": 0
+    },
+    {
+      "name": "replay_and_conflict",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "work_request",
+      "peer_reply": "proposal",
+      "repeat": true,
+      "expect": "Proposal",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "proposals": 1
+    },
+    {
+      "name": "answer_denied_without_model_permission",
+      "scope_source": "C04.replay.scope",
+      "request": "answer_request_task_scope",
+      "peer_reply": "answer_denied",
+      "expect": "denied",
+      "parse_calls": 0,
+      "handoff_calls": 1,
+      "model_calls": 0,
+      "proposals": 0,
+      "playback": 0
+    },
+    {
+      "name": "stale_scope_input",
+      "scope_source": "C04.replay.change",
+      "input": "intent_input_stale_scope",
+      "restrictions": "restrictions_stale_scope",
+      "parser_reply": "candidate",
+      "request": "work_request",
+      "peer_reply": "proposal",
+      "expect": "stale",
+      "parse_calls": 0,
+      "handoff_calls": 0,
+      "model_calls": 0,
+      "proposals": 0,
+      "playback": 0
+    },
+    {
+      "name": "old_generation_after_reconnect",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "answer_request",
+      "peer_reply": "answer",
+      "current_generation": 3,
+      "expect": "stale",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "model_calls": 1,
+      "proposals": 0,
+      "playback": 0
+    },
+    {
+      "name": "other_conversation",
+      "input": "intent_input",
+      "parser_reply": "candidate",
+      "request": "answer_request",
+      "peer_reply": "answer",
+      "current_conversation": "c2",
+      "expect": "stale",
+      "parse_calls": 1,
+      "handoff_calls": 1,
+      "model_calls": 1,
+      "proposals": 0,
+      "playback": 0
+    }
+  ],
+  "cascade_replays": [
+    {
+      "name": "catalog_then_split",
+      "probe": "catalog",
+      "entry": "split",
+      "request_id": "voice-1",
+      "transcript": "合成终稿。",
+      "answer": "收到。",
+      "calls": [
+        "GET /v1/models",
+        "GET /v1/models",
+        "POST /v1/audio/transcriptions",
+        "GET /v1/models",
+        "POST /v1/chat/completions",
+        "GET /v1/models",
+        "POST /v1/audio/speech"
+      ]
+    },
+    {
+      "name": "request_mode_whole",
+      "probe": "request",
+      "entry": "whole",
+      "request_id": "voice-1",
+      "transcript": "合成终稿。",
+      "answer": "收到。",
+      "calls": [
+        "POST /v1/audio/transcriptions",
+        "POST /v1/chat/completions",
+        "POST /v1/audio/speech"
+      ]
+    },
+    {
+      "name": "denied_llm",
+      "probe": "request",
+      "entry": "split",
+      "request_id": "voice-1",
+      "transcript": "合成终稿。",
+      "status": 401,
+      "failure": [
+        "llm",
+        "auth_denied"
+      ],
+      "calls": [
+        "POST /v1/audio/transcriptions",
+        "POST /v1/chat/completions"
+      ]
+    },
+    {
+      "name": "timed_out_llm",
+      "probe": "request",
+      "entry": "split",
+      "request_id": "voice-1",
+      "transcript": "合成终稿。",
+      "interrupt": "timeout",
+      "failure": [
+        "llm",
+        "timeout"
+      ],
+      "calls": [
+        "POST /v1/audio/transcriptions",
+        "POST /v1/chat/completions"
+      ]
+    },
+    {
+      "name": "canceled_llm",
+      "probe": "request",
+      "entry": "split",
+      "request_id": "voice-1",
+      "transcript": "合成终稿。",
+      "interrupt": "cancel",
+      "failure": [
+        "model",
+        "cancelled"
+      ],
+      "calls": [
+        "POST /v1/audio/transcriptions",
+        "POST /v1/chat/completions"
+      ]
+    },
+    {
+      "name": "canceled_tts_late_wav",
+      "probe": "request",
+      "entry": "split",
+      "request_id": "voice-1",
+      "transcript": "合成终稿。",
+      "answer": "收到。",
+      "interrupt": "cancel_tts",
+      "failure": [
+        "model",
+        "cancelled"
+      ],
+      "published_answer": true,
+      "calls": [
+        "POST /v1/audio/transcriptions",
+        "POST /v1/chat/completions",
+        "POST /v1/audio/speech"
+      ]
+    }
+  ],
+  "session_replays": [
+    {
+      "name": "late_correction",
+      "draft": "合成旧稿",
+      "late": "已迟到的校对。",
+      "epoch": 1
+    },
+    {
+      "name": "cancel_tail",
+      "stream": "tts-1",
+      "late": "已取消的尾包"
+    }
+  ],
+  "capability_replays": [
+    {
+      "name": "static_support_without_probe_is_denied",
+      "record": 2,
+      "capability": "stream_input",
+      "expect": "denied",
+      "stage_calls": 0
+    },
+    {
+      "name": "verified_support_is_admitted",
+      "record": 38,
+      "capability": "stream_input",
+      "expect": "admitted",
+      "stage_calls": 1
+    }
+  ]
+}

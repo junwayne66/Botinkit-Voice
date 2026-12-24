@@ -1,0 +1,1152 @@
+{
+  "valid": [
+    {
+      "subject": "alice",
+      "workspace": "demo",
+      "purpose": "personal",
+      "version": 1,
+      "authority_epoch": 1,
+      "verified": true,
+      "consent": true,
+      "private": true,
+      "expires_at": "2090-01-02T00:00:00Z",
+      "actions": [
+        "memory.read",
+        "memory.write",
+        "memory.manage"
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "event_id": "ev1",
+      "source_id": "s1",
+      "turn_id": "turn1",
+      "revision": 1,
+      "text": "以后我的报告先列结论。项目 P 的代号定为小刺猬。",
+      "final": true,
+      "confirmed": true,
+      "retain_until": "2090-01-01T00:00:00Z"
+    },
+    {
+      "request_id": "rq",
+      "text": "报告",
+      "limit": 5
+    },
+    {
+      "id": "f1",
+      "key": "报告.顺序",
+      "value": "先列结论",
+      "kind": "preference",
+      "version": 1,
+      "event_id": "ev1",
+      "turn_id": "turn1",
+      "revision": 1,
+      "source_id": "s1",
+      "evidence": "以后我的报告先列结论",
+      "retain_until": "2090-01-01T00:00:00Z",
+      "cold": false,
+      "protected": true
+    },
+    {
+      "request_id": "rq",
+      "facts": [
+        {
+          "id": "f1",
+          "key": "报告.顺序",
+          "value": "先列结论",
+          "kind": "preference",
+          "version": 1,
+          "event_id": "ev1",
+          "turn_id": "turn1",
+          "revision": 1,
+          "source_id": "s1",
+          "evidence": "以后我的报告先列结论",
+          "retain_until": "2090-01-01T00:00:00Z",
+          "cold": false,
+          "protected": true
+        }
+      ],
+      "watermark": 1,
+      "clarify": false
+    },
+    {
+      "request_id": "rc",
+      "fact_id": "f1",
+      "expected_version": 1,
+      "value": "先列风险",
+      "event": {
+        "event_id": "e2",
+        "source_id": "s2",
+        "turn_id": "t2",
+        "revision": 1,
+        "text": "我更正，以后报告先列风险。",
+        "final": true,
+        "confirmed": true,
+        "retain_until": "2090-01-01T00:00:00Z"
+      }
+    },
+    {
+      "request_id": "rd",
+      "fact_id": "f1",
+      "expected_version": 1
+    },
+    {
+      "request_id": "rx",
+      "source_id": "s1"
+    }
+  ],
+  "invalid": [
+    {
+      "subject": "alice",
+      "workspace": "demo",
+      "purpose": "personal",
+      "version": 1,
+      "authority_epoch": 1,
+      "verified": false,
+      "consent": true,
+      "private": true,
+      "expires_at": "2090-01-02T00:00:00Z",
+      "actions": [
+        "memory.read",
+        "memory.write",
+        "memory.manage"
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "subject": "alice",
+      "workspace": "demo",
+      "purpose": "personal",
+      "version": 1,
+      "authority_epoch": 1,
+      "verified": true,
+      "consent": false,
+      "private": true,
+      "expires_at": "2090-01-02T00:00:00Z",
+      "actions": [
+        "memory.read",
+        "memory.write",
+        "memory.manage"
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "subject": "alice",
+      "workspace": "demo",
+      "purpose": "personal",
+      "version": 1,
+      "authority_epoch": 0,
+      "verified": true,
+      "consent": true,
+      "private": true,
+      "expires_at": "2090-01-02T00:00:00Z",
+      "actions": [
+        "memory.read",
+        "memory.write",
+        "memory.manage"
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "event_id": "ev1",
+      "source_id": "s1",
+      "turn_id": "turn1",
+      "revision": 1,
+      "text": "以后我的报告先列结论。项目 P 的代号定为小刺猬。",
+      "final": false,
+      "confirmed": true,
+      "retain_until": "2090-01-01T00:00:00Z"
+    },
+    {
+      "event_id": "ev1",
+      "source_id": "s1",
+      "turn_id": "turn1",
+      "revision": 1,
+      "text": "以后我的报告先列结论。项目 P 的代号定为小刺猬。",
+      "final": true,
+      "confirmed": false,
+      "retain_until": "2090-01-01T00:00:00Z"
+    },
+    {
+      "event_id": "ev1",
+      "source_id": "",
+      "turn_id": "turn1",
+      "revision": 1,
+      "text": "以后我的报告先列结论。项目 P 的代号定为小刺猬。",
+      "final": true,
+      "confirmed": true,
+      "retain_until": "2090-01-01T00:00:00Z"
+    },
+    {
+      "request_id": "rq",
+      "text": "报告",
+      "limit": 6
+    },
+    {
+      "request_id": "rc",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "value": "先列风险",
+      "event": {
+        "event_id": "e2",
+        "source_id": "s2",
+        "turn_id": "t2",
+        "revision": 1,
+        "text": "我更正，以后报告先列风险。",
+        "final": true,
+        "confirmed": true,
+        "retain_until": "2090-01-01T00:00:00Z"
+      }
+    },
+    {
+      "request_id": "rd",
+      "fact_id": "f1",
+      "expected_version": 1,
+      "source_id": "s1"
+    },
+    {
+      "request_id": "rd",
+      "expected_version": 1
+    },
+    {
+      "operation": "Recall",
+      "request_id": "rq",
+      "instance_id": "selected-synthetic",
+      "message": "cancel"
+    },
+    {
+      "message": "response",
+      "operation": "Recall",
+      "request_id": "rq",
+      "instance_id": "selected-synthetic",
+      "status": "ok",
+      "slice": {
+        "turn": {
+          "original_call_key": "s/c",
+          "turn_id": "turn1",
+          "revision": 1
+        },
+        "scope_version": 1,
+        "valid_until": "2089-12-31T00:00:00.080Z",
+        "snapshot": {
+          "request_id": "rq",
+          "facts": [
+            {
+              "id": "f1",
+              "key": "报告.顺序",
+              "value": "先列结论",
+              "kind": "preference",
+              "version": 1,
+              "event_id": "ev1",
+              "turn_id": "turn1",
+              "revision": 1,
+              "source_id": "s1",
+              "evidence": "以后我的报告先列结论",
+              "retain_until": "2090-01-01T00:00:00Z",
+              "cold": false,
+              "protected": true
+            }
+          ],
+          "watermark": 1,
+          "clarify": false
+        },
+        "revocation_watermark": 0
+      }
+    },
+    {
+      "message": "request",
+      "operation": "Sync",
+      "request_id": "sync-off",
+      "instance_id": "selected-synthetic",
+      "scope": {
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "version": 1,
+        "authority_epoch": 1,
+        "verified": true,
+        "consent": true,
+        "private": true,
+        "expires_at": "2090-01-02T00:00:00Z",
+        "actions": [
+          "memory.read",
+          "memory.write",
+          "memory.manage"
+        ],
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      "remaining_ms": 80,
+      "sync": {
+        "grant_version": 1,
+        "batch_id": "batch-2",
+        "after_seq": 1,
+        "through_seq": 2,
+        "fields": [
+          "tombstone"
+        ]
+      }
+    },
+    {
+      "message": "response",
+      "operation": "Inspect",
+      "request_id": "inspect-live",
+      "instance_id": "selected-synthetic",
+      "status": "ok",
+      "inspection": {
+        "facts": [
+          {
+            "id": "f2",
+            "key": "项目P.别名",
+            "value": "小刺猬",
+            "kind": "decision",
+            "version": 1,
+            "event_id": "ev1",
+            "turn_id": "turn1",
+            "revision": 1,
+            "source_id": "s1",
+            "evidence": "项目 P 的代号定为小刺猬",
+            "retain_until": "2090-01-01T00:00:00Z",
+            "cold": false,
+            "protected": true
+          }
+        ]
+      },
+      "slice": {
+        "turn": {
+          "original_call_key": "s/c",
+          "turn_id": "turn1",
+          "revision": 1
+        },
+        "scope_version": 1,
+        "authority_epoch": 1,
+        "valid_until": "2089-12-31T00:00:00.080Z",
+        "snapshot": {
+          "request_id": "rq",
+          "facts": [
+            {
+              "id": "f1",
+              "key": "报告.顺序",
+              "value": "先列结论",
+              "kind": "preference",
+              "version": 1,
+              "event_id": "ev1",
+              "turn_id": "turn1",
+              "revision": 1,
+              "source_id": "s1",
+              "evidence": "以后我的报告先列结论",
+              "retain_until": "2090-01-01T00:00:00Z",
+              "cold": false,
+              "protected": true
+            }
+          ],
+          "watermark": 1,
+          "clarify": false
+        },
+        "revocation_watermark": 0
+      }
+    },
+    {
+      "message": "response",
+      "operation": "Recall",
+      "request_id": "rq",
+      "instance_id": "selected-synthetic",
+      "status": "denied",
+      "slice": {
+        "turn": {
+          "original_call_key": "s/c",
+          "turn_id": "turn1",
+          "revision": 1
+        },
+        "scope_version": 1,
+        "authority_epoch": 1,
+        "valid_until": "2089-12-31T00:00:00.080Z",
+        "snapshot": {
+          "request_id": "rq",
+          "facts": [
+            {
+              "id": "f1",
+              "key": "报告.顺序",
+              "value": "先列结论",
+              "kind": "preference",
+              "version": 1,
+              "event_id": "ev1",
+              "turn_id": "turn1",
+              "revision": 1,
+              "source_id": "s1",
+              "evidence": "以后我的报告先列结论",
+              "retain_until": "2090-01-01T00:00:00Z",
+              "cold": false,
+              "protected": true
+            }
+          ],
+          "watermark": 1,
+          "clarify": false
+        },
+        "revocation_watermark": 0
+      }
+    },
+    {
+      "message": "request",
+      "operation": "Recall",
+      "request_id": "rq",
+      "instance_id": "selected-synthetic",
+      "scope": {
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "version": 1,
+        "authority_epoch": 1,
+        "verified": true,
+        "consent": true,
+        "private": true,
+        "expires_at": "2090-01-02T00:00:00Z",
+        "actions": [
+          "memory.read",
+          "memory.write",
+          "memory.manage"
+        ],
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      "remaining_ms": 0,
+      "query": {
+        "request_id": "rq",
+        "text": "报告",
+        "limit": 5
+      },
+      "turn": {
+        "original_call_key": "s/c",
+        "turn_id": "turn1",
+        "revision": 1
+      }
+    },
+    {
+      "message": "access_changed",
+      "change_id": "grant-2",
+      "instance_id": "selected-synthetic",
+      "subject": "alice",
+      "workspace": "demo",
+      "purpose": "personal",
+      "scope_version": 2,
+      "authority_epoch": 1,
+      "change": "consent_revoked",
+      "target_id": "synthetic-peer"
+    },
+    {
+      "message": "request",
+      "operation": "Sync",
+      "request_id": "sync-off",
+      "instance_id": "selected-synthetic",
+      "scope": {
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "version": 1,
+        "authority_epoch": 1,
+        "verified": true,
+        "consent": true,
+        "private": true,
+        "expires_at": "2090-01-02T00:00:00Z",
+        "actions": [
+          "memory.read",
+          "memory.write",
+          "memory.manage"
+        ],
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      "remaining_ms": 80,
+      "sync": {
+        "target_id": "synthetic-peer",
+        "grant_version": 1,
+        "batch_id": "batch-2",
+        "after_seq": 1,
+        "through_seq": 2,
+        "fields": [
+          "transcript"
+        ]
+      }
+    },
+    {
+      "message": "response",
+      "operation": "Sync",
+      "request_id": "sync-off",
+      "instance_id": "selected-synthetic",
+      "status": "ok"
+    }
+  ],
+  "traces": [
+    {
+      "name": "M1",
+      "steps": [
+        "ingest.final",
+        "hangup",
+        "restart",
+        "ingest.retry"
+      ],
+      "expect": {
+        "facts": 2,
+        "raw_transcript": false
+      }
+    },
+    {
+      "name": "M2",
+      "steps": [
+        "ingest.s1.A+B",
+        "forget.A",
+        "replay.s1.newID",
+        "restart",
+        "recall"
+      ],
+      "expect": {
+        "A": false,
+        "B": true
+      }
+    },
+    {
+      "name": "R2",
+      "steps": [
+        "partial",
+        "final.alias",
+        "correct",
+        "recall.short"
+      ],
+      "expect": {
+        "prior": false,
+        "current": true
+      }
+    },
+    {
+      "name": "M6",
+      "steps": [
+        "ingest",
+        "expire",
+        "restart",
+        "recall"
+      ],
+      "expect": {
+        "facts": 0
+      }
+    }
+  ],
+  "replay": {
+    "clock": "2089-12-31T00:00:00Z",
+    "exchanges": {
+      "ingest": {
+        "request": {
+          "message": "request",
+          "operation": "Ingest",
+          "request_id": "ev1",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80,
+          "event": {
+            "event_id": "ev1",
+            "source_id": "s1",
+            "turn_id": "turn1",
+            "revision": 1,
+            "text": "以后我的报告先列结论。项目 P 的代号定为小刺猬。",
+            "final": true,
+            "confirmed": true,
+            "retain_until": "2090-01-01T00:00:00Z"
+          }
+        },
+        "response": {
+          "message": "response",
+          "operation": "Ingest",
+          "request_id": "ev1",
+          "instance_id": "selected-synthetic",
+          "status": "ok",
+          "handoff": {
+            "event_id": "ev1",
+            "state": "published",
+            "facts": [
+              {
+                "id": "f1",
+                "key": "报告.顺序",
+                "value": "先列结论",
+                "kind": "preference",
+                "version": 1,
+                "event_id": "ev1",
+                "turn_id": "turn1",
+                "revision": 1,
+                "source_id": "s1",
+                "evidence": "以后我的报告先列结论",
+                "retain_until": "2090-01-01T00:00:00Z",
+                "cold": false,
+                "protected": true
+              },
+              {
+                "id": "f2",
+                "key": "项目P.别名",
+                "value": "小刺猬",
+                "kind": "decision",
+                "version": 1,
+                "event_id": "ev1",
+                "turn_id": "turn1",
+                "revision": 1,
+                "source_id": "s1",
+                "evidence": "项目 P 的代号定为小刺猬",
+                "retain_until": "2090-01-01T00:00:00Z",
+                "cold": false,
+                "protected": true
+              }
+            ]
+          }
+        }
+      },
+      "recall": {
+        "request": {
+          "message": "request",
+          "operation": "Recall",
+          "request_id": "rq",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80,
+          "query": {
+            "request_id": "rq",
+            "text": "报告",
+            "limit": 5
+          },
+          "turn": {
+            "original_call_key": "s/c",
+            "turn_id": "turn1",
+            "revision": 1
+          }
+        },
+        "response": {
+          "message": "response",
+          "operation": "Recall",
+          "request_id": "rq",
+          "instance_id": "selected-synthetic",
+          "status": "ok",
+          "slice": {
+            "turn": {
+              "original_call_key": "s/c",
+              "turn_id": "turn1",
+              "revision": 1
+            },
+            "scope_version": 1,
+            "authority_epoch": 1,
+            "valid_until": "2089-12-31T00:00:00.080Z",
+            "snapshot": {
+              "request_id": "rq",
+              "facts": [
+                {
+                  "id": "f1",
+                  "key": "报告.顺序",
+                  "value": "先列结论",
+                  "kind": "preference",
+                  "version": 1,
+                  "event_id": "ev1",
+                  "turn_id": "turn1",
+                  "revision": 1,
+                  "source_id": "s1",
+                  "evidence": "以后我的报告先列结论",
+                  "retain_until": "2090-01-01T00:00:00Z",
+                  "cold": false,
+                  "protected": true
+                }
+              ],
+              "watermark": 1,
+              "clarify": false
+            },
+            "revocation_watermark": 0
+          }
+        }
+      },
+      "correct": {
+        "request": {
+          "message": "request",
+          "operation": "Correct",
+          "request_id": "rc",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80,
+          "correction": {
+            "request_id": "rc",
+            "fact_id": "f1",
+            "expected_version": 1,
+            "value": "先列风险",
+            "event": {
+              "event_id": "e2",
+              "source_id": "s2",
+              "turn_id": "t2",
+              "revision": 1,
+              "text": "我更正，以后报告先列风险。",
+              "final": true,
+              "confirmed": true,
+              "retain_until": "2090-01-01T00:00:00Z"
+            }
+          }
+        },
+        "response": {
+          "message": "response",
+          "operation": "Correct",
+          "request_id": "rc",
+          "instance_id": "selected-synthetic",
+          "status": "ok",
+          "fact": {
+            "id": "f1",
+            "key": "报告.顺序",
+            "value": "先列风险",
+            "kind": "preference",
+            "version": 2,
+            "event_id": "e2",
+            "turn_id": "t2",
+            "revision": 1,
+            "source_id": "s2",
+            "evidence": "先列风险",
+            "retain_until": "2090-01-01T00:00:00Z",
+            "cold": false,
+            "protected": true
+          }
+        }
+      },
+      "forget": {
+        "request": {
+          "message": "request",
+          "operation": "Forget",
+          "request_id": "rd",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80,
+          "deletion": {
+            "request_id": "rd",
+            "fact_id": "f1",
+            "expected_version": 2
+          }
+        },
+        "response": {
+          "message": "response",
+          "operation": "Forget",
+          "request_id": "rd",
+          "instance_id": "selected-synthetic",
+          "status": "ok",
+          "cleanup": {
+            "cleanup_id": "rd",
+            "watermark": 3,
+            "state": "complete"
+          }
+        }
+      },
+      "inspect": {
+        "request": {
+          "message": "request",
+          "operation": "Inspect",
+          "request_id": "inspect-live",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80
+        },
+        "response": {
+          "message": "response",
+          "operation": "Inspect",
+          "request_id": "inspect-live",
+          "instance_id": "selected-synthetic",
+          "status": "ok",
+          "inspection": {
+            "facts": [
+              {
+                "id": "f2",
+                "key": "项目P.别名",
+                "value": "小刺猬",
+                "kind": "decision",
+                "version": 1,
+                "event_id": "ev1",
+                "turn_id": "turn1",
+                "revision": 1,
+                "source_id": "s1",
+                "evidence": "项目 P 的代号定为小刺猬",
+                "retain_until": "2090-01-01T00:00:00Z",
+                "cold": false,
+                "protected": true
+              }
+            ]
+          }
+        }
+      },
+      "sync": {
+        "request": {
+          "message": "request",
+          "operation": "Sync",
+          "request_id": "sync-off",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80,
+          "sync": {
+            "target_id": "synthetic-peer",
+            "grant_version": 1,
+            "batch_id": "batch-2",
+            "after_seq": 1,
+            "through_seq": 2,
+            "fields": [
+              "tombstone"
+            ]
+          }
+        },
+        "response": {
+          "message": "response",
+          "operation": "Sync",
+          "request_id": "sync-off",
+          "instance_id": "selected-synthetic",
+          "status": "unsupported"
+        }
+      },
+      "withdraw": {
+        "request": {
+          "message": "request",
+          "operation": "Forget",
+          "request_id": "withdraw-s1",
+          "instance_id": "selected-synthetic",
+          "scope": {
+            "subject": "alice",
+            "workspace": "demo",
+            "purpose": "personal",
+            "version": 1,
+            "authority_epoch": 1,
+            "verified": true,
+            "consent": true,
+            "private": true,
+            "expires_at": "2090-01-02T00:00:00Z",
+            "actions": [
+              "memory.read",
+              "memory.write",
+              "memory.manage"
+            ],
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "remaining_ms": 80,
+          "deletion": {
+            "request_id": "withdraw-s1",
+            "source_id": "s1"
+          }
+        },
+        "response": {
+          "message": "response",
+          "operation": "Forget",
+          "request_id": "withdraw-s1",
+          "instance_id": "selected-synthetic",
+          "status": "ok",
+          "cleanup": {
+            "cleanup_id": "withdraw-s1",
+            "watermark": 5,
+            "state": "complete"
+          }
+        }
+      }
+    },
+    "outcomes": {
+      "denied": "denied",
+      "changed_input": "conflict",
+      "unavailable": "failed",
+      "canceled": "canceled",
+      "deadline": "expired",
+      "stale": "denied"
+    },
+    "consumer": {
+      "queued": 1,
+      "processed": 1,
+      "dropped": 0,
+      "end_confirmed": true
+    },
+    "cancel": {
+      "operation": "Recall",
+      "request_id": "rq",
+      "instance_id": "selected-synthetic",
+      "turn": {
+        "original_call_key": "s/c",
+        "turn_id": "turn1",
+        "revision": 1
+      },
+      "message": "cancel"
+    },
+    "access_changes": [
+      {
+        "message": "access_changed",
+        "change_id": "consent-2",
+        "instance_id": "selected-synthetic",
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "scope_version": 2,
+        "authority_epoch": 1,
+        "change": "consent_revoked"
+      },
+      {
+        "message": "access_changed",
+        "change_id": "source-2",
+        "instance_id": "selected-synthetic",
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "scope_version": 2,
+        "authority_epoch": 1,
+        "change": "source_withdrawn",
+        "source_id": "s1"
+      },
+      {
+        "message": "access_changed",
+        "change_id": "grant-2",
+        "instance_id": "selected-synthetic",
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "scope_version": 2,
+        "authority_epoch": 1,
+        "change": "sync_revoked",
+        "target_id": "synthetic-peer"
+      },
+      {
+        "message": "access_changed",
+        "change_id": "consent-3",
+        "instance_id": "selected-synthetic",
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "scope_version": 3,
+        "authority_epoch": 1,
+        "change": "consent_enabled"
+      }
+    ],
+    "sync_examples": {
+      "gap": {
+        "message": "response",
+        "operation": "Sync",
+        "request_id": "sync-with-grant",
+        "instance_id": "selected-synthetic",
+        "status": "ok",
+        "sync": {
+          "target_id": "synthetic-peer",
+          "grant_version": 1,
+          "batch_id": "batch-2",
+          "ack_through": 1,
+          "state": "gap",
+          "cleanup": [
+            {
+              "cleanup_id": "cleanup-2",
+              "watermark": 2,
+              "state": "pending"
+            }
+          ]
+        }
+      },
+      "revoked": {
+        "message": "response",
+        "operation": "Sync",
+        "request_id": "sync-with-grant",
+        "instance_id": "selected-synthetic",
+        "status": "ok",
+        "sync": {
+          "target_id": "synthetic-peer",
+          "grant_version": 1,
+          "batch_id": "batch-2",
+          "ack_through": 1,
+          "state": "revoked",
+          "cleanup": [
+            {
+              "cleanup_id": "cleanup-2",
+              "watermark": 2,
+              "state": "pending"
+            }
+          ]
+        }
+      },
+      "applied": {
+        "message": "response",
+        "operation": "Sync",
+        "request_id": "sync-with-grant",
+        "instance_id": "selected-synthetic",
+        "status": "ok",
+        "sync": {
+          "target_id": "synthetic-peer",
+          "grant_version": 1,
+          "batch_id": "batch-2",
+          "ack_through": 2,
+          "state": "applied",
+          "cleanup": [
+            {
+              "cleanup_id": "cleanup-2",
+              "watermark": 2,
+              "state": "complete"
+            }
+          ]
+        }
+      }
+    },
+    "sync_authorized_request": {
+      "message": "request",
+      "operation": "Sync",
+      "request_id": "sync-with-grant",
+      "instance_id": "selected-synthetic",
+      "scope": {
+        "subject": "alice",
+        "workspace": "demo",
+        "purpose": "personal",
+        "version": 1,
+        "authority_epoch": 1,
+        "verified": true,
+        "consent": true,
+        "private": true,
+        "expires_at": "2090-01-02T00:00:00Z",
+        "actions": [
+          "memory.read",
+          "memory.write",
+          "memory.manage",
+          "memory.sync"
+        ],
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      "remaining_ms": 80,
+      "sync": {
+        "target_id": "synthetic-peer",
+        "grant_version": 1,
+        "batch_id": "batch-2",
+        "after_seq": 1,
+        "through_seq": 2,
+        "fields": [
+          "tombstone"
+        ]
+      }
+    }
+  }
+}

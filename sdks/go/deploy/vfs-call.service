@@ -1,0 +1,12 @@
+[Unit]
+Description=VFS voice call via ALSA (manual start)
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/vfs/call.env
+ExecStart=/usr/bin/bash -c 'exec "%h/.local/bin/vfs" -pipe < <(/usr/bin/arecord -q -t raw -f S16_LE -c 1 -r 16000) > >(/usr/bin/aplay -q -t raw -f S16_LE -c 1 -r 24000)'
+Restart=no
+KillMode=control-group
+TimeoutStopSec=3
+UMask=0077
+NoNewPrivileges=true

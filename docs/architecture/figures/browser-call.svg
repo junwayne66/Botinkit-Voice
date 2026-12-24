@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="296" viewBox="0 0 1120 296" role="img" aria-labelledby="title description">
+  <title id="title">Botinkit-Voice · 三层架构</title>
+  <desc id="description">前台服务负责收音、播音，交互状态统一，各端独立渲染。会话服务独立管理会话、记忆、工具调用、模型适配器及状态。模型服务独立管理本地和云端模型。语音采用级联，VFS 内嵌独立 Harness。</desc>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .num{font-size:16px;font-weight:600;letter-spacing:1px}.name{font-size:26px;font-weight:700;fill:#142d45}
+    .body{font-size:18px;fill:#243d56}.note{font-size:16px;fill:#415871}.wire{font-size:16px;font-weight:600;fill:#415871;text-anchor:middle}
+  </style>
+  <rect width="1120" height="296" rx="14" fill="#f6f8fb"/>
+  <g transform="translate(18 18)">
+    <rect width="304" height="222" rx="12" stroke="#bfd2f6" fill="#edf4ff"/>
+    <text x="20" y="33" class="num" fill="#205db0">01　交互与设备</text>
+    <text x="20" y="74" class="name">前台服务</text>
+    <path d="M20 92H284" stroke="#bfd2f6"/>
+    <text x="20" y="124" class="body">H5、原生或无屏控制</text>
+    <text x="20" y="155" class="body">收音、播音、即时控制</text>
+    <text x="20" y="193" class="note">单一宿主独占采播</text>
+  </g>
+  <g transform="translate(408 18)">
+    <rect width="304" height="222" rx="12" stroke="#acdcd8" fill="#e7f7f4"/>
+    <text x="20" y="33" class="num" fill="#086963">02　独立运行</text>
+    <text x="20" y="74" class="name">会话服务</text>
+    <path d="M20 92H284" stroke="#acdcd8"/>
+    <text x="20" y="124" class="body">会话、状态、模型适配器</text>
+    <text x="20" y="155" class="body">内嵌 Harness · 工具与任务</text>
+    <text x="20" y="193" class="note">记忆、通知与跨会话恢复</text>
+  </g>
+  <g transform="translate(798 18)">
+    <rect width="304" height="222" rx="12" stroke="#d7cef5" fill="#f2effd"/>
+    <text x="20" y="33" class="num" fill="#6147a7">03　独立管理</text>
+    <text x="20" y="74" class="name">模型服务</text>
+    <path d="M20 92H284" stroke="#d7cef5"/>
+    <text x="20" y="124" class="body">级联　ASR → LLM → TTS</text>
+    <text x="20" y="155" class="body">按阶段独立适配</text>
+    <text x="20" y="193" class="note">本地或云端，按能力接入</text>
+  </g>
+  <path d="M333 125H397m-56-7-8 7 8 7m48-14 8 7-8 7M723 125H787m-56-7-8 7 8 7m48-14 8 7-8 7" stroke="#627d99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="365" y="107" class="wire">媒体</text><text x="365" y="155" class="wire">控制</text>
+  <text x="755" y="107" class="wire">请求</text><text x="755" y="155" class="wire">结果</text>
+  <text x="560" y="274" class="wire">产品能力　听、说、做并行协作　·　部署分工　前台、会话、模型独立演进</text>
+</svg>

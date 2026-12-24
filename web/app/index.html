@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>Botinkit-Voice · 语音通话</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2v2c0 2-1 3-3 3C10 20 4 14 3 6q0-3 3-3Z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5 2M9 5a3 3 0 0 1 6 0v6m-10 0a7 7 0 0 0 12 5m2-5-.5 2M12 18v4m-3 0h6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 7q0-4 4-4h10q4 0 4 4v8q0 4-4 4h-6l-6 3v-3q-2 0-2-4Z"/><path d="M7 9h10M7 13h6"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.4" r="3.4"/><path d="M2 20v-2.2a6 4.4 0 0 1 6-4.4h2a6 4.4 0 0 1 6 4.4V20M16 4.5a3.3 3.3 0 0 1 0 6.3m2 3.2c2 .5 4 1.7 4 4v2"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+</svg>
+<header><div class="bar">
+  <div class="brand"><span><svg><use href="#i-wave"/></svg></span>Botinkit-Voice</div>
+  <span id="health" role="img" aria-label="正在检查服务" data-state="checking">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 8a14 14 0 0 1 18.4 0M6.1 11.5a9 9 0 0 1 11.8 0M9.3 15a4.2 4.2 0 0 1 5.4 0"/><circle cx="12" cy="18.6" r="1" fill="currentColor"/></svg>
+  </span>
+</div></header>
+<main>
+  <section class="console" aria-label="语音通话">
+    <div class="topline"><h1>语音通话</h1><button id="tasks" hidden>任务</button><button id="withdraw" hidden>撤回本次授权</button><time id="time">00:00</time></div>
+    <div class="hero" aria-hidden="true"><div class="orb"><div id="wave" data-level="0"></div></div></div>
+    <h2 id="status" data-state="idle" aria-live="polite"></h2>
+    <span id="signal" data-state="idle" hidden></span>
+    <div id="subtitles" aria-label="通话字幕" aria-live="polite" aria-relevant="additions text"></div>
+    <p id="notice" role="alert" hidden></p>
+    <section id="taskOffer" aria-label="确认任务" hidden>
+      <div><button id="confirmTask"></button><button id="declineTask">取消</button></div>
+    </section>
+    <div id="nameOffer" hidden>
+      <button id="confirmName">确认在线播报我的称呼</button>
+      <button id="declineName">取消</button>
+    </div>
+    <div id="actions">
+      <button class="primary" id="start"><svg><use href="#i-call"/></svg>开始通话</button>
+      <div id="incall" hidden>
+        <button id="mute"><svg><use href="#i-off"/></svg><span>闭麦</span></button>
+        <button id="interrupt"><svg><use href="#i-stop"/></svg>打断</button>
+        <button id="hangup"><svg><use href="#i-call"/></svg>挂断</button>
+      </div>
+    </div>
+    <div class="settings">
+      <div class="row">
+        <label for="device"><svg><use href="#i-mic"/></svg>麦克风<small id="permission" hidden>已授权</small></label>
+        <select id="device" aria-label="选择麦克风"><option value="">系统默认设备</option></select>
+        <strong id="deviceName" hidden></strong>
+      </div>
+      <div class="row auto" id="voiceRow" hidden>
+        <label for="voice"><svg><use href="#i-wave"/></svg>音色</label>
+        <select id="voice" aria-label="选择音色"></select>
+      </div>
+      <div id="discussionRow" class="row auto" hidden>
+        <label><svg><use href="#i-people"/></svg>讨论</label>
+        <div class="peopleActions">
+          <button id="listen">旁听并分组</button>
+          <button id="resumeTalk" hidden>恢复对话</button>
+        </div>
+      </div>
+      <div id="peopleRow" class="row auto" hidden>
+        <label><svg><use href="#i-people"/></svg>发言人</label>
+        <div class="peopleActions">
+          <button id="pastMeetings">讨论记录</button>
+          <button id="profiles">声纹管理</button>
+        </div>
+      </div>
+      <div class="row auto"><label for="auto"><svg><use href="#i-wave"/></svg>说话打断</label>
+        <input id="auto" type="checkbox" role="switch" checked aria-label="说话打断">
+      </div>
+    </div>
+  </section>
+  <section class="conversation" aria-label="聊天板" id="panel" hidden>
+    <div class="topline"><h2><svg><use href="#i-chat"/></svg>聊天板</h2><button id="erase" aria-label="关闭聊天板"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+    <div id="board" class="board-content" aria-live="polite" tabindex="0"></div>
+  </section>
+</main>
+<dialog id="taskPanel" aria-labelledby="taskTitle">
+  <div class="topline"><h2 id="taskTitle">后台任务</h2><button id="closeTasks" aria-label="关闭任务">×</button></div>
+  <div id="taskList"></div>
+  <p role="status" id="taskStatus"></p>
+  <h3 id="toolTitle">本次工具调用</h3>
+  <div id="toolActivity" aria-labelledby="toolTitle" aria-live="polite"></div>
+</dialog>
+<dialog id="meetings" aria-labelledby="meetingTitle">
+  <div class="topline">
+    <button id="meetingBack" hidden>返回</button>
+    <h2 id="meetingTitle">讨论记录</h2>
+    <button id="meetingClose" aria-label="关闭记录">×</button>
+  </div>
+  <p id="meetingStatus" role="status"></p>
+  <div id="meetingRows"></div>
+  <button id="meetingMore" hidden>加载更多</button>
+  <div id="meetingChoices" hidden>
+    <button id="meetingKeep">取消</button>
+    <button id="meetingDelete">删除本场记录</button>
+  </div>
+</dialog>
+<dialog id="people" aria-labelledby="peopleTitle">
+  <div class="topline">
+    <h2 id="peopleTitle">声纹管理</h2>
+    <button id="peopleDone" aria-label="关闭">×</button>
+  </div>
+  <div id="roster">
+    <h3 class="privacyLine">本次通话 · 参与者同意</h3>
+    <div class="privacyLine"><label for="match">按名单匹配 VFS 登记声纹</label><input id="match" type="checkbox"></div>
+    <div class="privacyLine"><label for="sayName">问名时可确认在线播报</label><input id="sayName" type="checkbox" disabled></div>
+    <div class="privacyLine"><label for="guests" title="经参与者同意，仅限本次通话">本机临时区分访客</label><input id="guests" type="checkbox"></div>
+    <div class="privacyLine"><label for="notes" title="经参与者同意，仅限本次通话">允许语音服务综合本场讨论</label><input id="notes" type="checkbox"></div>
+    <div class="privacyLine"><label for="retain">保留讨论文字 3 天</label><input id="retain" type="checkbox" disabled></div>
+    <div id="members"></div>
+    <button id="legacy" class="secondary" hidden>从本机导入</button>
+    <button id="unlockProfiles" class="primary" hidden>解锁声纹</button>
+    <button id="enroll" class="primary">登记声纹</button>
+  </div>
+  <div id="memoryPanel" hidden>
+    <div class="privacyLine"><label for="autoMemory">自动匹配声纹并记忆 · 在线对话</label><input id="autoMemory" type="checkbox"></div>
+    <div id="memoryRows"></div>
+    <button id="memoryBack" class="secondary">返回</button>
+  </div>
+  <form id="editMember" hidden autocomplete="off">
+    <label for="memberName">称呼</label>
+    <input id="memberName" required maxlength="24" type="text" autocomplete="off">
+    <div id="memberDetails">
+      <label for="memberInfo">身份介绍</label>
+      <textarea id="memberInfo" maxlength="300" rows="2" spellcheck="false"></textarea>
+    </div>
+    <label id="dropSupplementLine" class="consent" hidden><input id="dropSupplement" type="checkbox">移除补录声纹</label>
+    <label id="dropQuestionLine" class="consent" hidden><input id="dropQuestion" type="checkbox">移除自然问句样本</label>
+    <label id="consentLine" class="consent"><input id="consent" type="checkbox">本人同意 VFS 保存声纹、称呼和介绍至删除</label>
+    <p id="reading">“今天的阳光很好，我们一起沿着河边散步，聊一聊周末的旅行计划。走累了，就坐下来喝杯茶。”</p>
+    <progress id="levelMeter" aria-label="有效语音" max="100" value="0" hidden></progress>
+    <button class="primary" id="record" type="submit">开始录入</button>
+  </form>
+  <form id="importMember" hidden autocomplete="off">
+    <p id="importName"></p>
+    <label class="consent"><input id="importConsent" type="checkbox" required>本人同意将登记、补录、自然问句的声纹及称呼和介绍保存至 VFS，保留至删除</label>
+    <button class="primary" type="submit" id="confirmImport">导入 VFS，保留本机原件</button>
+  </form>
+  <div id="removeMember" hidden>
+    <p id="deleteName"></p>
+    <button class="primary" id="confirmDelete">删除声纹与档案</button>
+  </div>
+  <p role="status" id="profileStatus" hidden></p>
+</dialog>
+</body>
+</html>

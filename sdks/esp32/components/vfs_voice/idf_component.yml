@@ -1,0 +1,8 @@
+version: "0.1.0"
+description: "VFS LAN PCM call client for ESP32-S3"
+targets: [esp32s3]
+dependencies:
+  idf: ">=6.1,<7"
+  espressif/esp_websocket_client: "1.8.0"
+  espressif/esp_codec_dev: "1.6.2"
+  espressif/cjson: "1.7.19~2"

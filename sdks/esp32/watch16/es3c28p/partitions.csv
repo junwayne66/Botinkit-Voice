@@ -1,0 +1,9 @@
+# Existing ES3C28P layout. Build for the measured inactive slot only.
+legacy_nvs,data,nvs,0x9000,0x4000
+otadata,data,ota,0xd000,0x2000
+phy_init,data,phy,0xf000,0x1000
+ota_0,app,ota_0,0x20000,0x200000
+ota_1,app,ota_1,0x220000,0x200000
+nvs,data,nvs,0x420000,0x10000
+mimi_fs,data,spiffs,0x430000,0x3d0000
+assets,data,spiffs,0x800000,0x800000

@@ -1,0 +1,365 @@
+{
+  "valid": [
+    {
+      "report_id": "r1",
+      "operation_id": "op1",
+      "subject": "alice",
+      "workspace": "demo",
+      "version": 1,
+      "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+      "size": 18,
+      "location": "ref1",
+      "verified": true
+    },
+    {
+      "notification_id": "n1",
+      "task_id": "task1",
+      "task_version": 3,
+      "state": "pending_decision",
+      "target": "inbox",
+      "attempts": 0
+    },
+    {
+      "notification_id": "n1",
+      "task_id": "task1",
+      "task_version": 3,
+      "state": "pending",
+      "target": "inbox",
+      "attempts": 0
+    },
+    {
+      "notification_id": "n1",
+      "task_id": "task1",
+      "task_version": 3,
+      "state": "submitted",
+      "target": "inbox",
+      "attempts": 1,
+      "submitted_at": 1800000050000,
+      "proof_ref": "ack"
+    },
+    {
+      "notification_id": "n1",
+      "task_id": "task1",
+      "task_version": 3,
+      "state": "displayed",
+      "target": "inbox",
+      "attempts": 1,
+      "displayed_at": 1800000050000,
+      "proof_ref": "evidence"
+    },
+    {
+      "notification_id": "n1",
+      "task_version": 3,
+      "message": "有一条新消息"
+    },
+    {
+      "notification_id": "n1",
+      "task_version": 3,
+      "target": "inbox",
+      "status": "displayed",
+      "proof_ref": "evidence",
+      "observed_at": 1800000050000
+    }
+  ],
+  "invalid": [
+    {
+      "report_id": "r1",
+      "operation_id": "op1",
+      "subject": "alice",
+      "workspace": "demo",
+      "version": 1,
+      "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+      "size": 0,
+      "location": "ref1",
+      "verified": true
+    },
+    {
+      "notification_id": "n1",
+      "task_id": "task1",
+      "task_version": 3,
+      "state": "displayed",
+      "target": "inbox",
+      "attempts": 0
+    },
+    {
+      "notification_id": "n1",
+      "task_id": "task1",
+      "task_version": 3,
+      "state": "pending",
+      "attempts": 0
+    },
+    {
+      "notification_id": "n1",
+      "task_version": 3,
+      "message": "私密内容"
+    },
+    {
+      "notification_id": "n1",
+      "task_version": 3,
+      "message": "有一条新消息",
+      "task_id": "task1"
+    },
+    {
+      "notification_id": "n1",
+      "task_version": 3,
+      "target": "inbox",
+      "status": "displayed",
+      "proof_ref": "",
+      "observed_at": 1800000050000
+    },
+    {
+      "notification_id": "n1",
+      "task_version": 3,
+      "target": "inbox",
+      "status": "clicked",
+      "proof_ref": "evidence",
+      "observed_at": 1800000050000
+    }
+  ],
+  "traces": [
+    {
+      "name": "B8-after",
+      "steps": [
+        "hangup",
+        "success",
+        "restart",
+        "channel.accepted",
+        "displayed",
+        "displayed"
+      ],
+      "expect": {
+        "notifications": 1,
+        "state": "displayed"
+      }
+    },
+    {
+      "name": "B8-before",
+      "steps": [
+        "success",
+        "restart",
+        "close.unknown",
+        "hangup",
+        "ack_lost",
+        "lookup_unknown"
+      ],
+      "expect": {
+        "notifications": 1,
+        "state": "unknown",
+        "attempts": 1
+      }
+    },
+    {
+      "name": "B9",
+      "steps": [
+        "hangup",
+        "success",
+        "revoke",
+        "send"
+      ],
+      "expect": {
+        "state": "suppressed",
+        "attempts": 0
+      }
+    }
+  ],
+  "direct": {
+    "valid": [
+      {
+        "event_id": "event1",
+        "original_call_key": "call1",
+        "task_id": "task1",
+        "task_version": 3,
+        "status": "succeeded",
+        "observed_at": 1800000000000,
+        "report": {
+          "report_id": "r1",
+          "operation_id": "op1",
+          "subject": "alice",
+          "workspace": "demo",
+          "version": 1,
+          "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+          "size": 18,
+          "location": "ref1",
+          "verified": true
+        }
+      },
+      {
+        "event_id": "event1",
+        "original_call_key": "call1",
+        "task_id": "task1",
+        "task_version": 3,
+        "status": "failed",
+        "observed_at": 1800000000000
+      },
+      {
+        "event_id": "event1",
+        "original_call_key": "call1",
+        "task_id": "task1",
+        "task_version": 3,
+        "status": "canceled",
+        "observed_at": 1800000000000
+      },
+      {
+        "target": "inbox",
+        "envelope": {
+          "notification_id": "n1",
+          "task_version": 3,
+          "message": "有一条新消息"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "event_id": "event1",
+        "original_call_key": "call1",
+        "task_id": "task1",
+        "task_version": 3,
+        "status": "succeeded",
+        "observed_at": 1800000000000
+      },
+      {
+        "event_id": "event1",
+        "original_call_key": "call1",
+        "task_id": "task1",
+        "task_version": 3,
+        "status": "failed",
+        "observed_at": 1800000000000,
+        "report": {
+          "report_id": "r1",
+          "operation_id": "op1",
+          "subject": "alice",
+          "workspace": "demo",
+          "version": 1,
+          "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+          "size": 18,
+          "location": "ref1",
+          "verified": true
+        }
+      },
+      {
+        "target": "inbox",
+        "envelope": {
+          "notification_id": "n1",
+          "task_version": 3,
+          "message": "有一条新消息",
+          "task_id": "task1"
+        }
+      },
+      {
+        "notification_id": "n1",
+        "task_id": "task1",
+        "task_version": 3,
+        "state": "submitted",
+        "target": "inbox",
+        "attempts": 0,
+        "submitted_at": 1800000050000,
+        "proof_ref": "ack"
+      },
+      {
+        "notification_id": "n1",
+        "task_id": "task1",
+        "task_version": 3,
+        "state": "displayed",
+        "target": "inbox",
+        "attempts": 0,
+        "displayed_at": 1800000050000,
+        "proof_ref": "evidence"
+      }
+    ]
+  },
+  "replay": [
+    {
+      "name": "ack_then_display",
+      "hangup_first": true,
+      "terminal": "succeeded",
+      "proofs": [
+        {
+          "status": "submitted",
+          "proof_ref": "submitted-fixture",
+          "observed_at": 1800000050000
+        },
+        {
+          "status": "displayed",
+          "proof_ref": "displayed-fixture",
+          "observed_at": 1800000050001
+        },
+        {
+          "status": "displayed",
+          "proof_ref": "displayed-fixture",
+          "observed_at": 1800000050001
+        }
+      ],
+      "state": "displayed",
+      "calls": 1
+    },
+    {
+      "name": "late_ack",
+      "hangup_first": false,
+      "terminal": "succeeded",
+      "proofs": [
+        {
+          "status": "displayed",
+          "proof_ref": "displayed-fixture",
+          "observed_at": 1800000050000
+        },
+        {
+          "status": "submitted",
+          "proof_ref": "submitted-fixture",
+          "observed_at": 1800000050001
+        }
+      ],
+      "state": "displayed",
+      "calls": 1
+    },
+    {
+      "name": "channel_rejected",
+      "hangup_first": true,
+      "terminal": "succeeded",
+      "proofs": [
+        {
+          "status": "unreachable",
+          "proof_ref": "unreachable-fixture",
+          "observed_at": 1800000050000
+        },
+        {
+          "status": "unreachable",
+          "proof_ref": "unreachable-fixture",
+          "observed_at": 1800000050000
+        }
+      ],
+      "state": "unreachable",
+      "calls": 1
+    },
+    {
+      "name": "ack_lost",
+      "lookups": 1,
+      "hangup_first": false,
+      "terminal": "succeeded",
+      "proofs": [
+        {
+          "status": "unknown",
+          "proof_ref": "unknown-fixture",
+          "observed_at": 1800000050000
+        }
+      ],
+      "state": "unknown",
+      "calls": 1
+    },
+    {
+      "name": "failed_task",
+      "hangup_first": true,
+      "terminal": "failed",
+      "proofs": [],
+      "state": "",
+      "calls": 0
+    },
+    {
+      "name": "canceled_task",
+      "hangup_first": false,
+      "terminal": "canceled",
+      "proofs": [],
+      "state": "",
+      "calls": 0
+    }
+  ]
+}

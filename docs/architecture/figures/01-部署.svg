@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="voice01" viewBox="0 0 1200 1265" width="1200" height="1265" role="img" aria-labelledby="ttl01 desc01" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif">
+<title id="ttl01">部署架构 · 一个助手，边聊边办</title>
+<desc id="desc01">端侧独占采播。Go VFS 实时处理接话和断句。确认终稿直接进入同一对话，普通问答分句播放。需要行动时按权使用工具，长任务由独立队列执行。结果回到会话，不直接占用扬声器。右侧为通过适配器调用的外部模型。</desc>
+<defs><marker id="p010" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#006F65"/></marker><marker id="p011" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#2958A4"/></marker><marker id="p012" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#A24C12"/></marker><marker id="p013" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#694693"/></marker><marker id="p014" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#49647A"/></marker></defs>
+<rect x="0" y="0" width="1200" height="1265" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<g id="g01Head">
+<rect x="24" y="23" width="52" height="40" rx="9" fill="#132F44" stroke="none" stroke-width="1.4"/>
+<text x="50" y="51" text-anchor="middle" font-size="22" font-weight="650" fill="white">01</text>
+<text x="92" y="53" text-anchor="start" font-size="29" font-weight="700" fill="#132F44">部署架构 · 一个助手，边聊边办</text>
+</g>
+<g id="g01legend">
+<circle cx="633" cy="44" r="5" fill="#2958A4"/>
+<text x="643" y="50" text-anchor="start" font-size="16" font-weight="650" fill="#2958A4">采播</text>
+<circle cx="700" cy="44" r="5" fill="#A24C12"/>
+<text x="710" y="50" text-anchor="start" font-size="16" font-weight="650" fill="#A24C12">停播</text>
+<circle cx="767" cy="44" r="5" fill="#694693"/>
+<text x="777" y="50" text-anchor="start" font-size="16" font-weight="650" fill="#694693">模型调用</text>
+<path data-wire="1" id="g01wire-legend" d="M878 44H911" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p010)"/>
+<text x="945" y="50" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">主路径</text>
+<path data-wire="1" id="g01wire-legendReturn" d="M1003 44H1052" stroke="#49647A" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p014)" stroke-dasharray="7 5"/>
+<text x="1110" y="50" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">回传或续说</text>
+</g>
+<g id="g01layers" role="group" aria-label="三个独立的服务边界">
+<rect x="22" y="89" width="185" height="1112" rx="16" fill="#F5F8FE" stroke="#B5CDF1" stroke-width="1.4"/>
+<text x="40" y="125" text-anchor="start" font-size="23" font-weight="700" fill="#2958A4">前台服务</text>
+<path d="M36 141h157" stroke="#B5CDF1" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256" y="89" width="688" height="1112" rx="16" fill="#F4FAF9" stroke="#9AD5C7" stroke-width="1.4"/>
+<text x="274" y="125" text-anchor="start" font-size="23" font-weight="700" fill="#006F65">会话服务  VFS</text>
+<path d="M270 141h660" stroke="#9AD5C7" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="993" y="89" width="185" height="1112" rx="16" fill="#FAF8FE" stroke="#CFB9E7" stroke-width="1.4"/>
+<text x="1011" y="125" text-anchor="start" font-size="23" font-weight="700" fill="#694693">外部模型服务</text>
+<path d="M1007 141h157" stroke="#CFB9E7" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="921" y="124" text-anchor="end" font-size="16" font-weight="550" fill="#49647A">Go  ·  vfs.v1 WSS  ·  内嵌 Harness  ·  模型适配器</text>
+</g>
+<g id="g01Capture" role="group" aria-label="单一宿主采播">
+<rect x="34" y="163" width="161" height="88" rx="10" fill="white" stroke="#B5CDF1" stroke-width="1.4"/>
+<g transform="translate(63 192)" aria-hidden="true">
+<rect x="-6" y="-15" width="12" height="20" rx="6" fill="none" stroke="#2958A4" stroke-width="2.5"/>
+<path d="M-11 -2 V0 A11 11 0 0 0 11 0 V-2 M0 11 V16 M-6 16 H6" stroke="#2958A4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="131" y="199" text-anchor="middle" font-size="20" font-weight="700" fill="#2958A4">持续收音</text>
+<text x="114" y="231" text-anchor="middle" font-size="16" font-weight="500" fill="#132F44">单宿主  ·  20 ms 帧</text>
+<text x="114" y="286" text-anchor="middle" font-size="18" font-weight="650" fill="#2958A4">同轮字幕覆盖</text>
+<text x="114" y="311" text-anchor="middle" font-size="16" font-weight="500" fill="#49647A">播放中仍保留输入</text>
+</g>
+<g id="g01Input" role="group" aria-label="同一输入并行判断接话和表达完整性">
+<rect x="280" y="163" width="640" height="88" rx="10" fill="#E3F5F0" stroke="#9AD5C7" stroke-width="1.4"/>
+<g transform="translate(318 207)" aria-hidden="true">
+<path d="M-15 -4v8" stroke="#006F65" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -9v18" stroke="#006F65" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-3 -15v30" stroke="#006F65" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 -7v14" stroke="#006F65" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 -12v24" stroke="#006F65" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 -5v10" stroke="#006F65" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="350" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#006F65">实时输入</text>
+<text x="350" y="230" text-anchor="start" font-size="17" font-weight="500" fill="#132F44">近端声音  ·  播放参考</text>
+<path data-wire="1" id="g01wire-fan" d="M553 206H618" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p010)"/>
+<text x="647" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#006F65">同轮识别快照</text>
+<text x="647" y="230" text-anchor="start" font-size="17" font-weight="500" fill="#132F44">辅助判断接话，不触发行动</text>
+</g>
+<g id="g01ASR" role="group" aria-label="Zipformer">
+<rect x="1005" y="163" width="161" height="88" rx="11" fill="#F1EBFA" stroke="#CFB9E7" stroke-width="1.4"/>
+<text x="1085.5" y="201.0" text-anchor="middle" font-size="20" font-weight="700" fill="#694693">Zipformer</text>
+<text x="1085.5" y="226.0" text-anchor="middle" font-size="17" font-weight="500" fill="#132F44">流式 ASR</text>
+</g>
+<path data-wire="1" id="g01wire-pcm" d="M195 188H280" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p011)"/>
+<text x="237" y="180" text-anchor="middle" font-size="16" font-weight="650" fill="#2958A4">音频</text>
+<path data-wire="1" id="g01wire-pcmr" d="M280 238H195" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p011)" stroke-dasharray="7 5"/>
+<text x="237" y="229" text-anchor="middle" font-size="16" font-weight="650" fill="#2958A4">字幕</text>
+<path data-wire="1" id="g01wire-asr" d="M920 188H1005" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p013)"/>
+<text x="963" y="180" text-anchor="middle" font-size="16" font-weight="650" fill="#694693">音频</text>
+<path data-wire="1" id="g01wire-asrr" d="M1005 238H920" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p013)" stroke-dasharray="7 5"/>
+<text x="963" y="229" text-anchor="middle" font-size="16" font-weight="650" fill="#694693">转写</text>
+<path id="g01split" data-wire="1" d="M600 251V273H433V300" stroke="#00695F" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p010)"/>
+<path id="g01end" data-wire="1" d="M600 273H767V300" stroke="#00695F" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p010)"/>
+<g id="g01Floor" role="group" aria-label="先让出话头 · 实质接话立即停旧声 · 附和、噪声、回声不降音">
+<rect x="280" y="303" width="304" height="112" rx="12" fill="#FFF2E1" stroke="#E8B27B" stroke-width="1.7"/>
+<text x="432.0" y="337" font-size="23" fill="#934709" font-weight="700" text-anchor="middle">先让出话头</text>
+<text x="432.0" y="369" font-size="19" fill="#132F44" font-weight="540" text-anchor="middle">实质接话立即停旧声</text>
+<text x="432.0" y="397" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">附和、噪声、回声不降音</text>
+</g>
+<g id="g01End" role="group" aria-label="把这一句听完整 · 未完同轮等，续说就修订 · 同轮音频复核后才封稿">
+<rect x="616" y="303" width="304" height="112" rx="12" fill="#fff" stroke="#9AD5C7" stroke-width="1.7"/>
+<text x="768.0" y="337" font-size="23" fill="#00695F" font-weight="700" text-anchor="middle">把这一句听完整</text>
+<text x="768.0" y="369" font-size="19" fill="#132F44" font-weight="540" text-anchor="middle">未完同轮等，续说就修订</text>
+<text x="768.0" y="397" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">同轮音频复核后才封稿</text>
+</g>
+<g id="g01Stop" role="group" aria-label="清旧代次 · 采音不中断">
+<rect x="34" y="333" width="161" height="87" rx="12" fill="#FFF2E1" stroke="#E8B27B" stroke-width="1.7"/>
+<text x="114.5" y="367" font-size="20" fill="#934709" font-weight="700" text-anchor="middle">清旧代次</text>
+<text x="114.5" y="398" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">采音不中断</text>
+</g>
+<path id="g01stopvoice" data-wire="1" d="M280 370H196" stroke="#934709" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p012)"/>
+<text x="237" y="359" font-size="16" fill="#934709" font-weight="560" text-anchor="middle">停播</text>
+<g id="g01CheckASR" role="group" aria-label="Qwen3-ASR · 0.6B · 整句校对">
+<rect x="1005" y="303" width="161" height="112" rx="12" fill="#F2EDFC" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="1085.5" y="337" font-size="19" fill="#60418A" font-weight="700" text-anchor="middle">Qwen3-ASR</text>
+<text x="1085.5" y="369" font-size="19" fill="#132F44" font-weight="540" text-anchor="middle">0.6B</text>
+<text x="1085.5" y="396" font-size="17" fill="#132F44" font-weight="540" text-anchor="middle">整句校对</text>
+</g>
+<path id="g01asrrq" data-wire="1" d="M920 330H1004" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p013)"/>
+<path id="g01asrret" data-wire="1" d="M1005 391H921" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#p013)"/>
+<text x="962" y="319" font-size="16" fill="#60418A" font-weight="560" text-anchor="middle">复核</text>
+<text x="962" y="381" font-size="16" fill="#60418A" font-weight="560" text-anchor="middle">结果</text>
+<path id="g01turn" data-wire="1" d="M767 415V448H600V479" stroke="#00695F" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p010)"/>
+<text x="581" y="456" font-size="18" fill="#00695F" font-weight="650" text-anchor="end">确认终稿  ·  当前修订</text>
+<g id="g01Agent" role="group" aria-label="小婷  ·  同一段持续对话 · 实际听到的上一问   ＋   当前约束   ＋   获准记忆 · 直接回答、问清缺项，或提出真实工具调用">
+<rect x="280" y="482" width="640" height="143" rx="12" fill="#00695F" stroke="#00695F" stroke-width="1.7"/>
+<text x="600.0" y="522" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">小婷  ·  同一段持续对话</text>
+<text x="600.0" y="563" font-size="21" fill="#FFFFFF" font-weight="540" text-anchor="middle">实际听到的上一问   ＋   当前约束   ＋   获准记忆</text>
+<text x="600.0" y="598" font-size="20" fill="#FFFFFF" font-weight="540" text-anchor="middle">直接回答、问清缺项，或提出真实工具调用</text>
+</g>
+<g id="g01LLM" role="group" aria-label="LLM · 流式正文 · 工具提案">
+<rect x="1005" y="495" width="161" height="117" rx="12" fill="#F2EDFC" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="1085.5" y="530" font-size="23" fill="#60418A" font-weight="700" text-anchor="middle">LLM</text>
+<text x="1085.5" y="563" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">流式正文</text>
+<text x="1085.5" y="589" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">工具提案</text>
+</g>
+<path id="g01llmrq" data-wire="1" d="M920 522H1004" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p013)"/>
+<path id="g01llmans" data-wire="1" d="M1005 592H921" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#p013)"/>
+<text x="961" y="511" font-size="16" fill="#60418A" font-weight="560" text-anchor="middle">生成</text>
+<text x="961" y="581" font-size="16" fill="#60418A" font-weight="560" text-anchor="middle">候选</text>
+<text x="114" y="522" font-size="19" fill="#24549B" font-weight="670" text-anchor="middle">说话不必等</text>
+<text x="114" y="557" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">可以继续问</text>
+<text x="114" y="586" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">也能改主意</text>
+<path id="g01answer" data-wire="1" d="M326 625V993" stroke="#00695F" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p010)"/>
+<text x="341" y="755" font-size="19" fill="#00695F" font-weight="680" text-anchor="start">直接</text>
+<text x="341" y="785" font-size="19" fill="#00695F" font-weight="680" text-anchor="start">回答</text>
+<path id="g01act" data-wire="1" d="M536 625V696" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p013)"/>
+<text x="552" y="666" font-size="18" fill="#60418A" font-weight="640" text-anchor="start">按需调用</text>
+<path id="g01receipt" data-wire="1" d="M811 699V628" stroke="#455E73" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#p014)"/>
+<text x="789" y="666" font-size="18" fill="#455E73" font-weight="640" text-anchor="end">证据与回执</text>
+<g id="g01Actions" role="group" aria-label="VFS 核权，Harness 负责工具和持久任务">
+<rect x="403" y="699" width="517" height="258" rx="15" fill="#F3EFFA" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="662" y="737" font-size="23" fill="#60418A" font-weight="700" text-anchor="middle">Harness  ·  工具与后台工作</text>
+<text x="662" y="771" font-size="18" fill="#132F44" font-weight="560" text-anchor="middle">VFS 核对范围与许可，执行前复核</text>
+</g>
+<g id="g01Direct" role="group" aria-label="当轮工具 · 读指定文件 · 查网页，带回来源">
+<rect x="419" y="791" width="225" height="143" rx="12" fill="#fff" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="531.5" y="826" font-size="21" fill="#60418A" font-weight="700" text-anchor="middle">当轮工具</text>
+<text x="531.5" y="862" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">读指定文件</text>
+<text x="531.5" y="898" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">查网页，带回来源</text>
+</g>
+<g id="g01Jobs" role="group" aria-label="持久任务 · 受理入账  ·  独立调度 · 等待条件、执行、对账">
+<rect x="662" y="791" width="242" height="143" rx="12" fill="#fff" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="783.0" y="826" font-size="21" fill="#60418A" font-weight="700" text-anchor="middle">持久任务</text>
+<text x="783.0" y="862" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">受理入账  ·  独立调度</text>
+<text x="783.0" y="898" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">等待条件、执行、对账</text>
+</g>
+<text x="1085" y="752" font-size="19" fill="#60418A" font-weight="700" text-anchor="middle">按需调用</text>
+<text x="1085" y="789" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">只使用获准</text>
+<text x="1085" y="817" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">的输入和工具</text>
+<text x="1085" y="877" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">模型不签发</text>
+<text x="1085" y="904" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">操作许可</text>
+<text x="114" y="764" font-size="19" fill="#24549B" font-weight="670" text-anchor="middle">独立接入</text>
+<text x="114" y="799" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">Mac / 浏览器</text>
+<text x="114" y="829" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">Android</text>
+<text x="114" y="859" font-size="17" fill="#132F44" font-weight="560" text-anchor="middle">ESP32</text>
+<g id="g01Speak" role="group" aria-label="唯一发言出口  ·  VFS · 当前话轮有效、用户已让话、证据足够才开口 · 分句合成  ·  只听不插播  ·  旧代次不复播">
+<rect x="280" y="996" width="640" height="142" rx="12" fill="#E4F5F0" stroke="#96D4C5" stroke-width="1.7"/>
+<text x="600.0" y="1036" font-size="25" fill="#00695F" font-weight="700" text-anchor="middle">唯一发言出口  ·  VFS</text>
+<text x="600.0" y="1076" font-size="20" fill="#132F44" font-weight="540" text-anchor="middle">当前话轮有效、用户已让话、证据足够才开口</text>
+<text x="600.0" y="1110" font-size="19" fill="#132F44" font-weight="540" text-anchor="middle">分句合成  ·  只听不插播  ·  旧代次不复播</text>
+</g>
+<g id="g01Render" role="group" aria-label="播放新声音 · 按代次排队 · 回报实播位置">
+<rect x="34" y="1002" width="161" height="130" rx="12" fill="#fff" stroke="#B5CDF1" stroke-width="1.7"/>
+<text x="114.5" y="1036" font-size="20" fill="#24549B" font-weight="700" text-anchor="middle">播放新声音</text>
+<text x="114.5" y="1073" font-size="17" fill="#132F44" font-weight="540" text-anchor="middle">按代次排队</text>
+<text x="114.5" y="1105" font-size="17" fill="#132F44" font-weight="540" text-anchor="middle">回报实播位置</text>
+</g>
+<g id="g01TTS" role="group" aria-label="TTS · 选定音色 · 分句合成">
+<rect x="1005" y="1002" width="161" height="130" rx="12" fill="#F2EDFC" stroke="#CFB9E7" stroke-width="1.7"/>
+<text x="1085.5" y="1036" font-size="22" fill="#60418A" font-weight="700" text-anchor="middle">TTS</text>
+<text x="1085.5" y="1073" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">选定音色</text>
+<text x="1085.5" y="1105" font-size="18" fill="#132F44" font-weight="540" text-anchor="middle">分句合成</text>
+</g>
+<path id="g01audio" data-wire="1" d="M280 1038H196" stroke="#24549B" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p011)"/>
+<text x="236" y="1026" font-size="16" fill="#24549B" font-weight="560" text-anchor="middle">音频</text>
+<path id="g01played" data-wire="1" d="M195 1107H279" stroke="#24549B" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#p011)"/>
+<text x="236" y="1096" font-size="16" fill="#24549B" font-weight="560" text-anchor="middle">游标</text>
+<path id="g01ttsrq" data-wire="1" d="M920 1038H1004" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#p013)"/>
+<path id="g01ttsback" data-wire="1" d="M1005 1107H921" stroke="#60418A" stroke-width="2.6" stroke-linejoin="round" fill="none" stroke-dasharray="8 6" marker-end="url(#p013)"/>
+<text x="961" y="1026" font-size="16" fill="#60418A" font-weight="560" text-anchor="middle">分句</text>
+<text x="961" y="1096" font-size="16" fill="#60418A" font-weight="560" text-anchor="middle">音频</text>
+<text x="600" y="1175" font-size="18" fill="#455E73" font-weight="560" text-anchor="middle">前台推理与任务队列分开调度  ·  不新增必部署服务</text>
+<text x="24" y="1241" font-size="20" fill="#60418A" font-weight="700" text-anchor="start">挂断以后</text>
+<text x="158" y="1241" font-size="19" fill="#132F44" font-weight="550" text-anchor="start">只继续获准的工作。完成后按约定通知本人，下次通话可查同一份结果。</text>
+</svg>

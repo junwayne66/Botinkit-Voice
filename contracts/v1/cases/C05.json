@@ -1,0 +1,702 @@
+{
+  "valid": [
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report@1",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox"
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report@1",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox",
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "scope_version": 4,
+      "operation_id": "op1",
+      "idempotency_key": "key1"
+    },
+    {
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "revision": 1,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "device": "device",
+      "scope_version": 4,
+      "expires_at": 1999999999999,
+      "continue_after_call": true
+    },
+    {
+      "task_id": "task1"
+    },
+    {
+      "task_id": "task1",
+      "task_version": 2,
+      "step_id": "step1",
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "lease_version": 1
+    },
+    {
+      "task_id": "task1",
+      "step_id": "step1",
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "receipt_id": "rec1",
+      "provider": "report@1",
+      "revision": 1,
+      "business_version": 1,
+      "status": "succeeded",
+      "proof_ref": "proof1",
+      "report": {
+        "report_id": "r1",
+        "operation_id": "op1",
+        "subject": "alice",
+        "workspace": "demo",
+        "version": 1,
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "size": 18,
+        "location": "ref1",
+        "verified": true
+      }
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report@1",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox",
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "scope_version": 4,
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "task_id": "task1",
+      "task_version": 3,
+      "step_id": "step1",
+      "lease_version": 1,
+      "business_version": 1,
+      "dispatch_count": 1,
+      "state": "succeeded",
+      "accepted_at": 1800000000000,
+      "cancel_requested": false,
+      "report": {
+        "report_id": "r1",
+        "operation_id": "op1",
+        "subject": "alice",
+        "workspace": "demo",
+        "version": 1,
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "size": 18,
+        "location": "ref1",
+        "verified": true
+      },
+      "proof_ref": "proof1"
+    }
+  ],
+  "invalid": [
+    {
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "revision": 1,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "device": "device",
+      "scope_version": 4,
+      "expires_at": 1999999999999
+    },
+    {
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "revision": 1,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "device": "device",
+      "scope_version": 4,
+      "expires_at": 1999999999999,
+      "continue_after_call": false
+    },
+    {
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "revision": 1,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "device": "device",
+      "scope_version": 4,
+      "expires_at": 1999999999999,
+      "continue_after_call": 1
+    },
+    {
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "revision": 1,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "device": "device",
+      "scope_version": 4,
+      "expires_at": 1999999999999,
+      "continue_after_call": "true"
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 0,
+      "base_revision": 1,
+      "tool_ref": "report@1",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox"
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report@1",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a",
+        "a"
+      ],
+      "destination": "reports",
+      "target": "inbox"
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report@1",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox",
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "scope_version": 4,
+      "operation_id": "",
+      "idempotency_key": "key1"
+    },
+    {
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "revision": 1,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "device": "device",
+      "scope_version": 4,
+      "expires_at": 1999999999999,
+      "continue_after_call": true,
+      "subject": "alice"
+    },
+    {
+      "task_id": "task1",
+      "step_id": "step1",
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "receipt_id": "rec1",
+      "provider": "report@1",
+      "revision": 1,
+      "business_version": 1,
+      "status": "succeeded",
+      "proof_ref": "proof1"
+    },
+    {
+      "task_id": "task1",
+      "step_id": "step1",
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "receipt_id": "rec1",
+      "provider": "report@1",
+      "revision": 1,
+      "business_version": 1,
+      "status": "succeeded",
+      "proof_ref": "proof1",
+      "report": {
+        "report_id": "r1",
+        "operation_id": "op1",
+        "subject": "alice",
+        "workspace": "demo",
+        "version": 1,
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "size": 18,
+        "location": "ref1",
+        "verified": false
+      }
+    },
+    {
+      "task_id": "task1",
+      "step_id": "step1",
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "receipt_id": "rec1",
+      "provider": "report@1",
+      "revision": 1,
+      "business_version": 1,
+      "status": "canceled",
+      "proof_ref": "proof1",
+      "report": {
+        "report_id": "r1",
+        "operation_id": "op1",
+        "subject": "alice",
+        "workspace": "demo",
+        "version": 1,
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "size": 18,
+        "location": "ref1",
+        "verified": true
+      }
+    },
+    {
+      "task_id": "task1",
+      "task_version": 2,
+      "step_id": "step1",
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "lease_version": 0
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox"
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox",
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "scope_version": 4,
+      "operation_id": "op1",
+      "idempotency_key": "key1"
+    },
+    {
+      "call_id": "call-1",
+      "intent_id": "i1",
+      "turn_id": "t2",
+      "revision": 1,
+      "base_revision": 1,
+      "tool_ref": "report",
+      "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+      "args": {
+        "quarter": "Q2"
+      },
+      "sources": [
+        "a@1",
+        "b@1"
+      ],
+      "destination": "reports",
+      "target": "inbox",
+      "proposal_id": "p2",
+      "intent_revision": 2,
+      "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "scope_version": 4,
+      "operation_id": "op1",
+      "idempotency_key": "key1",
+      "task_id": "task1",
+      "task_version": 3,
+      "step_id": "step1",
+      "lease_version": 1,
+      "business_version": 1,
+      "dispatch_count": 1,
+      "state": "succeeded",
+      "accepted_at": 1800000000000,
+      "cancel_requested": false,
+      "report": {
+        "report_id": "r1",
+        "operation_id": "op1",
+        "subject": "alice",
+        "workspace": "demo",
+        "version": 1,
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "size": 18,
+        "location": "ref1",
+        "verified": true
+      },
+      "proof_ref": "proof1"
+    }
+  ],
+  "traces": [
+    {
+      "name": "B1",
+      "steps": [
+        "propose.Q1",
+        "propose.Q2",
+        "approve.Q1",
+        "approve.Q2",
+        "submit.retry"
+      ],
+      "expect": {
+        "accepted": 1,
+        "quarter": "Q2"
+      }
+    },
+    {
+      "name": "B2",
+      "steps": [
+        "propose",
+        "hangup",
+        "submit"
+      ],
+      "expect": {
+        "state": "abandoned",
+        "dispatch_count": 0
+      }
+    },
+    {
+      "name": "B3",
+      "steps": [
+        "submit",
+        "claim",
+        "hangup",
+        "E2",
+        "success",
+        "success.repeat",
+        "success.new_receipt"
+      ],
+      "expect": {
+        "state": "succeeded",
+        "dispatch_count": 1,
+        "terminal_count": 1
+      }
+    },
+    {
+      "name": "B4",
+      "steps": [
+        "submit",
+        "claim",
+        "ack_lost",
+        "restart",
+        "lookup_unknown"
+      ],
+      "expect": {
+        "state": "reconciling",
+        "dispatch_count": 1
+      }
+    },
+    {
+      "name": "B6",
+      "steps": [
+        "submit",
+        "claim",
+        "cancel_requested",
+        "cancel_ack",
+        "success"
+      ],
+      "expect": {
+        "state": "succeeded",
+        "cancel_requested": true
+      }
+    }
+  ],
+  "direct": {
+    "valid": [
+      {
+        "proposal": {
+          "call_id": "call-1",
+          "intent_id": "i1",
+          "turn_id": "t2",
+          "revision": 1,
+          "base_revision": 1,
+          "tool_ref": "report@1",
+          "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+          "args": {
+            "quarter": "Q2"
+          },
+          "sources": [
+            "a@1",
+            "b@1"
+          ],
+          "destination": "reports",
+          "target": "inbox",
+          "proposal_id": "p2",
+          "intent_revision": 2,
+          "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "scope_version": 4,
+          "operation_id": "op1",
+          "idempotency_key": "key1"
+        },
+        "steps": [
+          {
+            "step_id": "read",
+            "operation_id": "op-read",
+            "idempotency_key": "key-read",
+            "args_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "tool_ref": "file@1",
+            "contract": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "args": {
+              "quarter": "Q1"
+            },
+            "depends_on": []
+          },
+          {
+            "step_id": "publish",
+            "operation_id": "op1",
+            "idempotency_key": "key1",
+            "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "tool_ref": "report@1",
+            "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+            "args": {
+              "quarter": "Q2"
+            },
+            "depends_on": [
+              "read"
+            ]
+          }
+        ]
+      },
+      {
+        "approval": {
+          "proposal_id": "p2",
+          "intent_revision": 2,
+          "revision": 1,
+          "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+          "device": "device",
+          "scope_version": 4,
+          "expires_at": 1999999999999,
+          "continue_after_call": true
+        },
+        "step_bindings": [
+          {
+            "step_id": "read",
+            "operation_id": "op-read",
+            "idempotency_key": "key-read",
+            "args_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "step_id": "publish",
+            "operation_id": "op1",
+            "idempotency_key": "key1",
+            "args_digest": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        ]
+      },
+      {
+        "subject": "alice",
+        "workspace": "demo",
+        "intent_id": "i1",
+        "intent_revision": 2
+      },
+      {
+        "submit_key": {
+          "subject": "alice",
+          "workspace": "demo",
+          "intent_id": "i1",
+          "intent_revision": 2
+        },
+        "proposal_id": "p2",
+        "task_id": "task1",
+        "task_version": 1,
+        "accepted_at": 1800000000000,
+        "step_bindings": [
+          {
+            "step_id": "read",
+            "operation_id": "op-read",
+            "idempotency_key": "key-read",
+            "args_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "step_id": "publish",
+            "operation_id": "op1",
+            "idempotency_key": "key1",
+            "args_digest": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "proposal": {
+          "call_id": "call-1",
+          "intent_id": "i1",
+          "turn_id": "t2",
+          "revision": 1,
+          "base_revision": 1,
+          "tool_ref": "report@1",
+          "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+          "args": {
+            "quarter": "Q2"
+          },
+          "sources": [
+            "a@1",
+            "b@1"
+          ],
+          "destination": "reports",
+          "target": "inbox",
+          "proposal_id": "p2",
+          "intent_revision": 2,
+          "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "scope_version": 4,
+          "operation_id": "op1",
+          "idempotency_key": "key1"
+        },
+        "steps": []
+      },
+      {
+        "approval": {
+          "proposal_id": "p2",
+          "intent_revision": 2,
+          "revision": 1,
+          "args_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "contract": "1111111111111111111111111111111111111111111111111111111111111111",
+          "device": "device",
+          "scope_version": 4,
+          "expires_at": 1999999999999,
+          "continue_after_call": true
+        },
+        "step_bindings": [
+          {
+            "step_id": "read",
+            "operation_id": "op-read",
+            "idempotency_key": "key-read",
+            "args_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "step_id": "read",
+            "operation_id": "op-read",
+            "idempotency_key": "key-read",
+            "args_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      },
+      {
+        "subject": "alice",
+        "workspace": "demo",
+        "intent_id": "i1",
+        "intent_revision": 0
+      }
+    ]
+  },
+  "replay": [
+    {
+      "name": "correction",
+      "quarter": "Q2",
+      "old_error": "revision conflict",
+      "dispatches": 1
+    },
+    {
+      "name": "late_terminal",
+      "cancel_state": "cancel_requested",
+      "state": "succeeded",
+      "dispatches": 1,
+      "facts": 1
+    },
+    {
+      "name": "failed",
+      "state": "failed",
+      "dispatches": 1,
+      "facts": 1
+    }
+  ],
+  "semantic_invalid": [
+    {
+      "name": "reused_step_id",
+      "second_binding": {
+        "step_id": "read"
+      },
+      "error": "duplicate step_id"
+    },
+    {
+      "name": "reused_operation_id",
+      "second_binding": {
+        "operation_id": "op-read"
+      },
+      "error": "duplicate operation_id"
+    },
+    {
+      "name": "reused_idempotency_key",
+      "second_binding": {
+        "idempotency_key": "key-read"
+      },
+      "error": "duplicate idempotency_key"
+    }
+  ]
+}

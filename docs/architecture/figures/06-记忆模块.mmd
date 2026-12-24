@@ -1,0 +1,46 @@
+flowchart TB
+%% 设计边界。宿主管理身份、策略、采播和外部任务。适配器可接收非语音终稿事件。
+%% 每个客户端独立选用模块。Android 的本机记忆只供本机使用。只有本地权威库可经单独授权定期增量同步至云端副本。
+subgraph Host["宿主与适配器"]
+HostApp["会话宿主 · Harness"]
+%% HostApp · 管理身份、授权策略、采播与输出 · 控制外部工具与任务，保有独立任务账本
+Adapter["接入适配器"]
+%% Adapter · 仅传最小授权范围 Scope 和终稿事件 final-event · 支持非语音输入，返回带来源的结果或状态
+end
+subgraph Module["独立记忆模块"]
+Contract["统一调用契约<br/>Ingest 写入　Recall 检索　Correct 更正<br/>Forget 遗忘　Inspect 查看　Sync 同步"]
+%% Contract · Ingest 写入      Recall 检索      Correct 更正      Forget 遗忘      Inspect 查看      Sync 同步
+Core["记忆内核"]
+%% Core · 短期 · 保留优先轮与已播证据 · 回查旧轮，在时间与长度预算内组装上下文 · 长期 · 开启且授权后异步形成与巩固 · 检索、校验来源，处理更正、撤回和淘汰
+Store["存储与索引插件"]
+%% Store · 权威版本先写入，派生索引可重建
+Optional["可选向量与摘要插件"]
+%% Optional · 只返回候选或线索，不改写事实和权限
+end
+subgraph Deployment["部署选择"]
+Mode["按客户端选择 · 服务端或本机记忆实例"]
+Server["服务端 · 默认"]
+%% Server · 模块作为独立服务运行 · 终端不必持有完整记忆库
+SDK["进程内 SDK"]
+%% SDK · 由宿主进程加载模块 · 可配置具备条件的本地存储
+Sidecar["本机 sidecar"]
+%% Sidecar · 由同机独立进程承载模块 · 通过受控本地接口访问
+Authority["实例内单写"]
+%% Authority · 所选实例按分区单写。ESP32 用服务端，Android 可选本机。 · 仅本地为权威且获准时，才定期同步增量和删除标记。不含音频、声纹。
+Replica["可选云端副本<br/>不含音频、声纹"]
+%% Replica · 仅同步获准变更，不含音频、声纹 · 不作为第二个写入主库
+end
+HostApp <-->|受控调用| Adapter
+Adapter <-->|按授权范围访问| Contract
+Contract <-->|执行与返回| Core
+Core <-->|按版本读写| Store
+Core <-->|按需调用| Optional
+Contract -.->|选择部署形态| Mode
+Mode -->|默认| Server
+Mode -->|可选| SDK
+Mode -->|可选| Sidecar
+Server -->|服务端存储| Authority
+SDK -->|选定存储| Authority
+Sidecar -->|选定存储| Authority
+Authority -.->|本地获准后同步| Replica
+%% Ingest / Recall / Correct / Forget / Inspect / Sync 共用上述最小授权范围。

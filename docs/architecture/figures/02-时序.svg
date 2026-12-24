@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="voice02" viewBox="0 0 1200 1558" width="1200" height="1558" role="img" aria-labelledby="ttl02 desc02" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif">
+<title id="ttl02">通话时序 · 边查边聊，改口也能接上</title>
+<desc id="desc02">实质接话停旧播，附和保持原音量。查馆址的半句话续说后才封稿，交给一个助手。后台核对期间用户先问外滩又改口，旧答不再播放。挂断后仍获准的查证按原操作入账，不复播旧声音。</desc>
+<defs><marker id="p020" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#006F65"/></marker><marker id="p021" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#2958A4"/></marker><marker id="p022" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#A24C12"/></marker><marker id="p023" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#694693"/></marker><marker id="p024" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#49647A"/></marker></defs>
+<rect x="0" y="0" width="1200" height="1558" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<g id="g02Head">
+<rect x="24" y="23" width="52" height="40" rx="9" fill="#132F44" stroke="none" stroke-width="1.4"/>
+<text x="50" y="51" text-anchor="middle" font-size="22" font-weight="650" fill="white">02</text>
+<text x="92" y="53" text-anchor="start" font-size="29" font-weight="700" fill="#132F44">通话时序 · 边查边聊，改口也能接上</text>
+</g>
+<text x="1174" y="49" text-anchor="end" font-size="17" font-weight="550" fill="#49647A">三条逻辑泳道   ·   时间向下，间距不代表时延</text>
+<g id="g02actors" role="group" aria-label="运行职责，不代表三台主机">
+<rect x="22.0" y="83" width="264" height="74" rx="10" fill="#E9F1FF" stroke="none" stroke-width="1.4"/>
+<text x="154" y="115" text-anchor="middle" font-size="21" font-weight="700" fill="#2958A4">端侧采播</text>
+<text x="154" y="141" text-anchor="middle" font-size="16" font-weight="500" fill="#132F44">持续上行与真实播放回执</text>
+<rect x="402.5" y="83" width="341" height="74" rx="10" fill="#E3F5F0" stroke="none" stroke-width="1.4"/>
+<text x="573" y="115" text-anchor="middle" font-size="21" font-weight="700" fill="#006F65">VFS 对话控制</text>
+<text x="573" y="141" text-anchor="middle" font-size="16" font-weight="500" fill="#132F44">接话、语义断句与发言时机</text>
+<rect x="892.0" y="83" width="286" height="74" rx="10" fill="#F1EBFA" stroke="none" stroke-width="1.4"/>
+<text x="1035" y="115" text-anchor="middle" font-size="21" font-weight="700" fill="#694693">Harness · 内嵌执行</text>
+<text x="1035" y="141" text-anchor="middle" font-size="16" font-weight="500" fill="#132F44">答复与持久任务分开调度</text>
+</g>
+<g id="g02A" role="group" aria-label="播放中接话  ·  打断与话尾并行判断">
+<rect x="22" y="174" width="1156" height="41" rx="8" fill="#E9F1FF" stroke="none" stroke-width="1.4"/>
+<rect x="22" y="174" width="50" height="41" rx="8" fill="#2958A4" stroke="none" stroke-width="1.4"/>
+<text x="47" y="202" text-anchor="middle" font-size="21" font-weight="700" fill="white">A</text>
+<text x="88" y="202" text-anchor="start" font-size="20" font-weight="700" fill="#2958A4">播放中接话  ·  打断与话尾并行判断</text>
+<text x="1157" y="201" text-anchor="end" font-size="17" font-weight="550" fill="#49647A">已鉴权  ·  旧回复 R7 在播，开麦持续上行</text>
+</g>
+<path d="M154 215V491" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M573 215V491" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M1035 215V491" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<g id="g02speech" role="group" aria-label="新声候选  ·  持续送 20 ms 帧">
+<path data-wire="1" id="g02wire-speech" d="M154 257H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="248" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">新声候选  ·  持续送 20 ms 帧</text>
+</g>
+<g id="g02first" role="group" aria-label="Zipformer 字幕 r1  “帮我茶…”">
+<path data-wire="1" id="g02wire-first" d="M573 303H154" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)" stroke-dasharray="7 5"/>
+<text x="363.5" y="294" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Zipformer 字幕 r1  “帮我茶…”</text>
+</g>
+<g id="g02negative" role="group" aria-label="若只是附和、噪声或回声">
+<g fill-opacity="0.88">
+<rect x="677" y="228" width="492" height="90" rx="11" fill="#EDF3F7" stroke="none" stroke-width="1.4"/>
+</g>
+<rect x="677" y="241" width="4" height="64" rx="2" fill="#49647A" stroke="none" stroke-width="1.4"/>
+<text x="694" y="259" text-anchor="start" font-size="19" font-weight="700" fill="#49647A">若只是附和、噪声或回声</text>
+<text x="694" y="287" text-anchor="start" font-size="17" font-weight="500" fill="#132F44">继续播放 R7，不降音。临时字幕不能触发行动。</text>
+</g>
+<rect x="181" y="329" width="856" height="37" rx="8" fill="#FFF1DF" stroke="none" stroke-width="1.4"/>
+<text x="609" y="355" text-anchor="middle" font-size="19" font-weight="700" fill="#A24C12">确认实质接话   ·   不等终稿，收音继续</text>
+<g id="g02stop" role="group" aria-label="stop R7  ·  清匹配旧代次的待播音频">
+<path data-wire="1" id="g02wire-stop" d="M573 405H154" stroke="#A24C12" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p022)"/>
+<text x="363.5" y="396" text-anchor="middle" font-size="18" font-weight="600" fill="#A24C12" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">stop R7  ·  清匹配旧代次的待播音频</text>
+</g>
+<g id="g02abort" role="group" aria-label="撤销 R7 的回答生成  ·  不取消任务">
+<path data-wire="1" id="g02wire-abort" d="M573 405H1035" stroke="#A24C12" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p022)"/>
+<text x="804" y="396" text-anchor="middle" font-size="18" font-weight="600" fill="#A24C12" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">撤销 R7 的回答生成  ·  不取消任务</text>
+</g>
+<g id="g02cursor" role="group" aria-label="回报播放头与可信已播前缀">
+<path data-wire="1" id="g02wire-cursor" d="M154 444H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)" stroke-dasharray="7 5"/>
+<text x="363.5" y="435" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">回报播放头与可信已播前缀</text>
+</g>
+<g id="g02carry" role="group" aria-label="继续上行，不等旧请求返回">
+<path data-wire="1" id="g02wire-carry" d="M154 481H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="472" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">继续上行，不等旧请求返回</text>
+</g>
+<text x="828" y="454" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">VFS 同时取消旧合成，丢弃迟到的 R7 音频</text>
+<g id="g02B" role="group" aria-label="语义断句  ·  续说与校对">
+<rect x="22" y="497" width="1156" height="41" rx="8" fill="#E3F5F0" stroke="none" stroke-width="1.4"/>
+<rect x="22" y="497" width="50" height="41" rx="8" fill="#006F65" stroke="none" stroke-width="1.4"/>
+<text x="47" y="525" text-anchor="middle" font-size="21" font-weight="700" fill="white">B</text>
+<text x="88" y="525" text-anchor="start" font-size="20" font-weight="700" fill="#006F65">语义断句  ·  续说与校对</text>
+<text x="1157" y="524" text-anchor="end" font-size="17" font-weight="550" fill="#49647A">同一行按修订覆盖，ASR Done 不能决定提交</text>
+</g>
+<path d="M154 538V735" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M573 538V735" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M1035 538V735" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<g id="g02r2" role="group" aria-label="r2 覆盖  “帮我查那个展…”  ·  同轮未完">
+<path data-wire="1" id="g02wire-r2" d="M573 576H154" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)" stroke-dasharray="7 5"/>
+<text x="363.5" y="567" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">r2 覆盖  “帮我查那个展…”  ·  同轮未完</text>
+</g>
+<g id="g02continue" role="group" aria-label="同轮续说  “在哪个馆”">
+<path data-wire="1" id="g02wire-continue" d="M154 626H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="617" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">同轮续说  “在哪个馆”</text>
+</g>
+<g id="g02hold" role="group" aria-label="未完就等，明确等待或只听时不催问">
+<g fill-opacity="0.88">
+<rect x="677" y="550" width="492" height="107" rx="11" fill="#EDF3F7" stroke="none" stroke-width="1.4"/>
+</g>
+<rect x="677" y="563" width="4" height="81" rx="2" fill="#49647A" stroke="none" stroke-width="1.4"/>
+<text x="694" y="581" text-anchor="start" font-size="19" font-weight="700" fill="#49647A">未完就等，明确等待或只听时不催问</text>
+<text x="694" y="609" text-anchor="start" font-size="17" font-weight="500" fill="#132F44">通用配置下，面向助手且连续有效静音约 5 秒</text>
+<text x="694" y="633" text-anchor="start" font-size="17" font-weight="500" fill="#132F44">允许才问一次，续说撤销。ESP32 未完不追问。</text>
+</g>
+<rect x="232" y="646" width="435" height="37" rx="9" fill="#E3F5F0" stroke="none" stroke-width="1.4"/>
+<text x="449" y="671" text-anchor="middle" font-size="18" font-weight="650" fill="#006F65">VFS 判定可能完整 → Qwen3-ASR-0.6B 校对</text>
+<g id="g02commit" role="group" aria-label="r3 封稿  “帮我查那个展在哪个馆”">
+<path data-wire="1" id="g02wire-commit" d="M573 722H154" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)" stroke-dasharray="7 5"/>
+<text x="363.5" y="713" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">r3 封稿  “帮我查那个展在哪个馆”</text>
+</g>
+<text x="843" y="687" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">校对缺失时只用有效流式终识别，标明疑点</text>
+<text x="843" y="716" text-anchor="middle" font-size="17" font-weight="500" fill="#49647A">复核通过才提交，同版只提交一次</text>
+<g id="g02C" role="group" aria-label="同一个助手  ·  需要查证才用工具">
+<rect x="22" y="743" width="1156" height="41" rx="8" fill="#F1EBFA" stroke="none" stroke-width="1.4"/>
+<rect x="22" y="743" width="50" height="41" rx="8" fill="#694693" stroke="none" stroke-width="1.4"/>
+<text x="47" y="771" text-anchor="middle" font-size="21" font-weight="700" fill="white">C</text>
+<text x="88" y="771" text-anchor="start" font-size="20" font-weight="700" fill="#694693">同一个助手  ·  需要查证才用工具</text>
+<text x="1157" y="770" text-anchor="end" font-size="17" font-weight="550" fill="#49647A">普通问答从这里直接回到发言</text>
+</g>
+<path d="M154 784V1090" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M573 784V1090" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M1035 784V1090" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="169" y="798" width="877" height="44" rx="11" fill="#006F65" stroke="none" stroke-width="1.4"/>
+<text x="608" y="828" text-anchor="middle" font-size="20" font-weight="650" fill="white">VFS  绑定已确认的展名、实际播过的上一问、当前约束和可用工具</text>
+<g id="g02goal" role="group" aria-label="把终稿与已知信息交给对话执行器">
+<path data-wire="1" id="g02wire-goal" d="M573 883H1035" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)"/>
+<text x="804" y="874" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">把终稿与已知信息交给对话执行器</text>
+</g>
+<g id="g02proposal" role="group" aria-label="浏览器查询提案  ·  公开展名和馆方页面">
+<path data-wire="1" id="g02wire-proposal" d="M1035 924H573" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p023)" stroke-dasharray="7 5"/>
+<text x="804" y="915" text-anchor="middle" font-size="18" font-weight="600" fill="#694693" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">浏览器查询提案  ·  公开展名和馆方页面</text>
+</g>
+<g id="g02listen" role="group" aria-label="普通聊天只生成回答，不建任务">
+<g fill-opacity="0.88">
+<rect x="28" y="850" width="482" height="74" rx="11" fill="#EDF3F7" stroke="none" stroke-width="1.4"/>
+</g>
+<rect x="28" y="863" width="4" height="48" rx="2" fill="#49647A" stroke="none" stroke-width="1.4"/>
+<text x="45" y="881" text-anchor="start" font-size="19" font-weight="700" fill="#49647A">普通聊天只生成回答，不建任务</text>
+<text x="45" y="909" text-anchor="start" font-size="17" font-weight="500" fill="#132F44">只听时按约定保持安静，受邀只答一次。</text>
+</g>
+<g id="g02displayProposal" role="group" aria-label="若需要跨通话继续，先说明查什么">
+<path data-wire="1" id="g02wire-displayProposal" d="M573 954H154" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)"/>
+<text x="363.5" y="945" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">若需要跨通话继续，先说明查什么</text>
+</g>
+<g id="g02approval" role="group" aria-label="本例允许后台查证，未授权订票">
+<path data-wire="1" id="g02wire-approval" d="M154 991H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="982" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">本例允许后台查证，未授权订票</text>
+</g>
+<g id="g02startJob" role="group" aria-label="范围与版本有效 → 只受理一次，记为 T1">
+<path data-wire="1" id="g02wire-startJob" d="M573 1019H1035" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p023)"/>
+<text x="804" y="1010" text-anchor="middle" font-size="18" font-weight="600" fill="#694693" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">范围与版本有效 → 只受理一次，记为 T1</text>
+</g>
+<g id="g02accepted" role="group" aria-label="T1 已受理  ·  后台查馆方资料">
+<path data-wire="1" id="g02wire-accepted" d="M1035 1058H573" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p023)" stroke-dasharray="7 5"/>
+<text x="804" y="1049" text-anchor="middle" font-size="18" font-weight="600" fill="#694693" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">T1 已受理  ·  后台查馆方资料</text>
+</g>
+<g id="g02display" role="group" aria-label="“我来核对一下。”  ·  尚未确认馆址">
+<path data-wire="1" id="g02wire-display" d="M573 1076H154" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)" stroke-dasharray="7 5"/>
+<text x="363.5" y="1067" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">“我来核对一下。”  ·  尚未确认馆址</text>
+</g>
+<g id="g02D" role="group" aria-label="展馆还在查  ·  用户能接着聊">
+<rect x="22" y="1097" width="1156" height="41" rx="8" fill="#E9F1FF" stroke="none" stroke-width="1.4"/>
+<rect x="22" y="1097" width="50" height="41" rx="8" fill="#2958A4" stroke="none" stroke-width="1.4"/>
+<text x="47" y="1125" text-anchor="middle" font-size="21" font-weight="700" fill="white">D</text>
+<text x="88" y="1125" text-anchor="start" font-size="20" font-weight="700" fill="#2958A4">展馆还在查  ·  用户能接着聊</text>
+<text x="1157" y="1124" text-anchor="end" font-size="17" font-weight="550" fill="#49647A">问题被改写，任务仍独立进行</text>
+</g>
+<path d="M154 1138V1465" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M573 1138V1465" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M1035 1138V1465" stroke="#ADBFCE" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="1030" y="1160" width="10" height="273" rx="4" fill="#D7C9EE" stroke="none" stroke-width="1.4"/>
+<text x="1106" y="1220" text-anchor="middle" font-size="16" font-weight="650" fill="#694693">T1 在途</text>
+<g id="g02question" role="group" aria-label="Q2  “还来得及逛外滩吗？”">
+<path data-wire="1" id="g02wire-question" d="M154 1180H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="1171" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Q2  “还来得及逛外滩吗？”</text>
+</g>
+<g id="g02analyze" role="group" aria-label="Q2   ·  根据现有行程估算，不等 T1">
+<path data-wire="1" id="g02wire-analyze" d="M573 1204H1035" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)"/>
+<text x="804" y="1195" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Q2   ·  根据现有行程估算，不等 T1</text>
+</g>
+<g id="g02correction" role="group" aria-label="Q3  “不逛了，妈妈一点要午睡。”">
+<path data-wire="1" id="g02wire-correction" d="M154 1247H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="1238" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Q3  “不逛了，妈妈一点要午睡。”</text>
+</g>
+<g id="g02replace" role="group" aria-label="停用 Q2  ·  按新的午睡约束重算">
+<path data-wire="1" id="g02wire-replace" d="M573 1272H1035" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)"/>
+<text x="804" y="1263" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">停用 Q2  ·  按新的午睡约束重算</text>
+</g>
+<g id="g02late" role="group" aria-label="Q2 旧答晚到   ·   不再建议外滩">
+<path data-wire="1" id="g02wire-late" d="M1035 1314H573" stroke="#A24C12" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p022)" stroke-dasharray="7 5"/>
+<text x="804" y="1305" text-anchor="middle" font-size="18" font-weight="600" fill="#A24C12" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Q2 旧答晚到   ·   不再建议外滩</text>
+</g>
+<g id="g02good" role="group" aria-label="Q3 返回   ·   结合车程给出建议">
+<path data-wire="1" id="g02wire-good" d="M1035 1358H573" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p023)" stroke-dasharray="7 5"/>
+<text x="804" y="1349" text-anchor="middle" font-size="18" font-weight="600" fill="#694693" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Q3 返回   ·   结合车程给出建议</text>
+</g>
+<g id="g02play" role="group" aria-label="按新代次播放  “十一点一刻就往回走吧。”">
+<path data-wire="1" id="g02wire-play" d="M573 1381H154" stroke="#006F65" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p020)"/>
+<text x="363.5" y="1372" text-anchor="middle" font-size="18" font-weight="600" fill="#006F65" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">按新代次播放  “十一点一刻就往回走吧。”</text>
+</g>
+<g id="g02endCall" role="group" aria-label="用户挂断  ·  已获准的查证继续">
+<path data-wire="1" id="g02wire-endCall" d="M154 1425H573" stroke="#2958A4" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p021)"/>
+<text x="363.5" y="1416" text-anchor="middle" font-size="18" font-weight="600" fill="#2958A4" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">用户挂断  ·  已获准的查证继续</text>
+</g>
+<g id="g02receipt" role="group" aria-label="T1 回执   ·   核对馆址、来源和时效">
+<path data-wire="1" id="g02wire-receipt" d="M1035 1453H573" stroke="#694693" stroke-width="2.4" fill="none" stroke-linejoin="round" marker-end="url(#p023)" stroke-dasharray="7 5"/>
+<text x="804" y="1444" text-anchor="middle" font-size="18" font-weight="600" fill="#694693" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">T1 回执   ·   核对馆址、来源和时效</text>
+</g>
+<rect x="22" y="1479" width="1156" height="62" rx="10" fill="#EDF3F7" stroke="none" stroke-width="1.4"/>
+<text x="47" y="1505" text-anchor="start" font-size="18" font-weight="650" fill="#132F44">核实后记录结果。只通知获准的馆址信息，不重放旧行程。通知是否送达另行核对。</text>
+<text x="47" y="1530" text-anchor="start" font-size="17" font-weight="500" fill="#49647A">断线不等于用户挂断。新通话可查进度，不能因迟到或重连再次派发同一操作。</text>
+</svg>

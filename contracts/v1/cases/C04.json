@@ -1,0 +1,611 @@
+{
+  "valid": [
+    {
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "device": "private-device",
+      "purpose": "report",
+      "version": 3,
+      "expires_at": "2030-01-01T00:00:00Z",
+      "actions": [
+        "task.read"
+      ],
+      "sources": [
+        "a@1"
+      ],
+      "destinations": [
+        "reports"
+      ],
+      "verified": true,
+      "private": true
+    },
+    {
+      "event_id": "e-1",
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "purpose": "report",
+      "scope_version": 4,
+      "reason": "revoked",
+      "affected_refs": [
+        "a@1"
+      ],
+      "effective_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "event_id": "e-1",
+      "scope_version": 4,
+      "target": "memory",
+      "action": "block",
+      "status": "confirmed",
+      "proof_ref": "ref1"
+    }
+  ],
+  "invalid": [
+    {
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "device": "private-device",
+      "purpose": "report",
+      "version": 3,
+      "expires_at": "2030-01-01T00:00:00Z",
+      "actions": [
+        "task.read"
+      ],
+      "sources": [
+        "a@1"
+      ],
+      "destinations": [
+        "reports"
+      ],
+      "verified": false,
+      "private": true
+    },
+    {
+      "subject": "",
+      "workspace": "kitchen",
+      "device": "private-device",
+      "purpose": "report",
+      "version": 3,
+      "expires_at": "2030-01-01T00:00:00Z",
+      "actions": [
+        "task.read"
+      ],
+      "sources": [
+        "a@1"
+      ],
+      "destinations": [
+        "reports"
+      ],
+      "verified": true,
+      "private": true
+    },
+    {
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "device": "private-device",
+      "purpose": "report",
+      "version": 3,
+      "expires_at": "2030-01-01T00:00:00Z",
+      "actions": [
+        "task.read"
+      ],
+      "sources": [
+        "a@1"
+      ],
+      "destinations": [
+        "reports"
+      ],
+      "verified": true,
+      "private": 1
+    },
+    {
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "device": "private-device",
+      "purpose": "report",
+      "version": 3,
+      "expires_at": 0,
+      "actions": [
+        "task.read"
+      ],
+      "sources": [
+        "a@1"
+      ],
+      "destinations": [
+        "reports"
+      ],
+      "verified": true,
+      "private": true
+    },
+    {
+      "event_id": "e-1",
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "purpose": "report",
+      "scope_version": 0,
+      "reason": "revoked",
+      "affected_refs": [
+        "a@1"
+      ],
+      "effective_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "event_id": "e-1",
+      "scope_version": 4,
+      "target": "",
+      "action": "block",
+      "status": "confirmed",
+      "proof_ref": "ref1"
+    }
+  ],
+  "traces": [
+    {
+      "name": "授权按受信会话解析",
+      "steps": [
+        "bind A",
+        "client claims B",
+        "load B report"
+      ],
+      "expect": "denied"
+    },
+    {
+      "name": "撤权",
+      "steps": [
+        "resolve v3",
+        "revoke v4",
+        "use v3"
+      ],
+      "expect": "denied"
+    }
+  ],
+  "replay": {
+    "scope_ttl_ms": 3600000,
+    "call": "synthetic-session/synthetic-call",
+    "scope": {
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "device": "private-device",
+      "purpose": "report",
+      "version": 3,
+      "expires_at": "2030-01-01T00:00:00Z",
+      "actions": [
+        "task.propose",
+        "task.approve",
+        "task.execute",
+        "task.cancel",
+        "task.read"
+      ],
+      "sources": [
+        "a@1"
+      ],
+      "destinations": [
+        "reports"
+      ],
+      "verified": true,
+      "private": true
+    },
+    "bindings": [
+      {
+        "name": "owner",
+        "claimed_subject": "person-b",
+        "want": "bound",
+        "verifier_calls": 1
+      },
+      {
+        "name": "same_workspace_other_person",
+        "subject": "person-b",
+        "want": "bound",
+        "verifier_calls": 1
+      },
+      {
+        "name": "cross_workspace",
+        "workspace": "other-workspace",
+        "want": "bound",
+        "verifier_calls": 1
+      },
+      {
+        "name": "visitor",
+        "fault": "unattributed",
+        "want": "denied",
+        "verifier_calls": 1
+      },
+      {
+        "name": "overlapping_speakers",
+        "fault": "unattributed",
+        "want": "denied",
+        "verifier_calls": 1
+      },
+      {
+        "name": "device_self_grant",
+        "claimed_subject": "person-a",
+        "fault": "untrusted",
+        "want": "denied",
+        "verifier_calls": 1
+      },
+      {
+        "name": "expired_scope",
+        "expires_in_ms": -1,
+        "want": "denied",
+        "verifier_calls": 1
+      },
+      {
+        "name": "verifier_failure",
+        "fault": "unavailable",
+        "want": "unavailable",
+        "verifier_calls": 1
+      },
+      {
+        "name": "canceled_before_verify",
+        "fault": "canceled",
+        "want": "canceled",
+        "verifier_calls": 0
+      },
+      {
+        "name": "verify_deadline",
+        "fault": "deadline",
+        "want": "deadline",
+        "verifier_calls": 1
+      },
+      {
+        "name": "late_identity_after_cancel",
+        "fault": "late",
+        "want": "canceled",
+        "verifier_calls": 1
+      }
+    ],
+    "approvals": [
+      {
+        "name": "owner",
+        "want": "accepted"
+      },
+      {
+        "name": "same_workspace_other_person",
+        "subject": "person-b",
+        "want": "denied"
+      },
+      {
+        "name": "cross_workspace",
+        "workspace": "other-workspace",
+        "want": "denied"
+      },
+      {
+        "name": "wrong_purpose",
+        "purpose": "conversation",
+        "want": "denied"
+      },
+      {
+        "name": "public_device",
+        "private": false,
+        "want": "denied"
+      },
+      {
+        "name": "other_confirmation_device",
+        "device": "replacement-device",
+        "want": "denied"
+      },
+      {
+        "name": "old_approval_after_version_change",
+        "version": 4,
+        "want": "denied"
+      },
+      {
+        "name": "expired_approval",
+        "expires_in_ms": -1,
+        "want": "denied"
+      },
+      {
+        "name": "approval_outlives_scope",
+        "expires_in_ms": 7200000,
+        "want": "denied"
+      },
+      {
+        "name": "source_denied",
+        "sources": [
+          "b@1"
+        ],
+        "want": "denied"
+      },
+      {
+        "name": "destination_denied",
+        "destinations": [
+          "elsewhere"
+        ],
+        "want": "denied"
+      },
+      {
+        "name": "canceled_request",
+        "fault": "canceled",
+        "want": "canceled"
+      },
+      {
+        "name": "deadline_elapsed",
+        "fault": "deadline",
+        "want": "deadline"
+      }
+    ],
+    "lifecycle": [
+      {
+        "name": "invoke_failure_and_lookup",
+        "want": "failed",
+        "invoke_calls": 1,
+        "lookup_calls": 1
+      },
+      {
+        "name": "cancel_before_dispatch",
+        "want": "canceled",
+        "invoke_calls": 0,
+        "lookup_calls": 0
+      },
+      {
+        "name": "revoke_before_late_result",
+        "want": "dispatched",
+        "invoke_calls": 1,
+        "lookup_calls": 0
+      }
+    ],
+    "change": {
+      "event_id": "c04-revoke",
+      "subject": "person-a",
+      "workspace": "kitchen",
+      "purpose": "report",
+      "scope_version": 4,
+      "reason": "revoked",
+      "affected_refs": [
+        "a@1"
+      ],
+      "effective_at": "2026-12-15T00:00:00Z"
+    },
+    "cleanup": {
+      "applicable": [
+        {
+          "target": "memory",
+          "action": "block"
+        },
+        {
+          "target": "frontend",
+          "action": "clear"
+        },
+        {
+          "target": "notification",
+          "action": "stop"
+        },
+        {
+          "target": "a2-dispatch",
+          "action": "pause"
+        }
+      ],
+      "steps": [
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "memory",
+            "action": "block",
+            "status": "confirmed",
+            "proof_ref": "fixture-memory-confirmed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "memory",
+            "action": "block",
+            "status": "confirmed",
+            "proof_ref": "fixture-memory-confirmed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-previous",
+            "scope_version": 4,
+            "target": "frontend",
+            "action": "clear",
+            "status": "confirmed",
+            "proof_ref": "fixture-frontend-confirmed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 3,
+            "target": "frontend",
+            "action": "clear",
+            "status": "confirmed",
+            "proof_ref": "fixture-frontend-confirmed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "archive",
+            "action": "clear",
+            "status": "confirmed",
+            "proof_ref": "fixture-archive-confirmed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "frontend",
+            "action": "block",
+            "status": "confirmed",
+            "proof_ref": "fixture-frontend-confirmed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "frontend",
+            "action": "clear",
+            "status": "pending",
+            "proof_ref": "fixture-frontend-pending"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "frontend",
+            "action": "clear",
+            "status": "failed",
+            "proof_ref": "fixture-frontend-failed"
+          },
+          "confirmed": 1
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "frontend",
+            "action": "clear",
+            "status": "confirmed",
+            "proof_ref": "fixture-frontend-confirmed"
+          },
+          "confirmed": 2
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "notification",
+            "action": "stop",
+            "status": "confirmed",
+            "proof_ref": "fixture-notification-confirmed"
+          },
+          "confirmed": 3
+        },
+        {
+          "receipt": {
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "target": "notification",
+            "action": "stop",
+            "status": "confirmed",
+            "proof_ref": "fixture-notification-confirmed"
+          },
+          "confirmed": 3
+        },
+        {
+          "receipt": {
+            "target": "a2-dispatch",
+            "action": "pause",
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "status": "confirmed",
+            "proof_ref": "fixture-a2-paused-undispatched"
+          },
+          "confirmed": 4
+        },
+        {
+          "receipt": {
+            "target": "a2-dispatch",
+            "action": "pause",
+            "event_id": "c04-revoke",
+            "scope_version": 4,
+            "status": "confirmed",
+            "proof_ref": "fixture-a2-paused-undispatched"
+          },
+          "confirmed": 4
+        }
+      ]
+    },
+    "wire_valid": [
+      {
+        "subject": "person-a",
+        "workspace": "kitchen",
+        "device": "private-device",
+        "purpose": "report",
+        "version": 3,
+        "expires_at": "2030-01-01T00:00:00Z",
+        "actions": [
+          "task.propose",
+          "task.approve",
+          "task.execute",
+          "task.cancel",
+          "task.read"
+        ],
+        "sources": [
+          "a@1"
+        ],
+        "destinations": [
+          "reports"
+        ],
+        "verified": true,
+        "private": false
+      }
+    ],
+    "wire_invalid": [
+      {
+        "subject": "person-a",
+        "workspace": "kitchen",
+        "device": "private-device",
+        "purpose": "report",
+        "version": 3,
+        "expires_at": "2030-01-01T00:00:00Z",
+        "actions": [
+          "task.propose",
+          "task.approve",
+          "task.execute",
+          "task.cancel",
+          "task.read"
+        ],
+        "sources": [
+          "a@1"
+        ],
+        "destinations": [
+          "reports"
+        ],
+        "verified": true,
+        "private": true,
+        "issuer": "device-self-asserted"
+      },
+      {
+        "event_id": "c04-revoke",
+        "subject": "person-a",
+        "workspace": "kitchen",
+        "purpose": "report",
+        "scope_version": 4,
+        "reason": "revoked",
+        "affected_refs": [
+          "a@1"
+        ],
+        "effective_at": "not-a-time"
+      },
+      {
+        "event_id": "c04-revoke",
+        "scope_version": 4,
+        "target": "memory",
+        "action": "block",
+        "status": "confirmed",
+        "proof_ref": ""
+      },
+      {
+        "event_id": "c04-revoke",
+        "scope_version": 4,
+        "target": "memory",
+        "action": "block",
+        "status": "cleared",
+        "proof_ref": "fixture-memory-confirmed"
+      },
+      {
+        "event_id": "c04-revoke",
+        "scope_version": 4,
+        "target": "memory",
+        "action": "",
+        "status": "confirmed",
+        "proof_ref": "fixture-memory-confirmed"
+      }
+    ]
+  }
+}

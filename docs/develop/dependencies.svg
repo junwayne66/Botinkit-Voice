@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1126" viewBox="0 0 1200 1126" role="img" aria-labelledby="dev01title dev01desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif"><title id="dev01title">从契约开工到完整签收</title><desc id="dev01desc">SDK、Go VFS、Harness、Memory 各自验证。前台、会话与纯答复规划接通后，再分别接入执行与记忆。V1 级联回放与 V2 联合验证共同支撑签收。</desc><defs>
+<marker id="dev01p0" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#235D9C"/></marker>
+<marker id="dev01p1" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#654197"/></marker>
+<marker id="dev01p2" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006C60"/></marker>
+<marker id="dev01p3" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9A510F"/></marker>
+<marker id="dev01p4" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#112D42"/></marker>
+<marker id="dev01p5" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#425F72"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="1126" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<rect x="36" y="30" width="56" height="43" rx="9" fill="#112D42" stroke="none" stroke-width="1"/>
+<text x="64" y="60" font-size="23" fill="#fff" font-weight="700" text-anchor="middle">01</text>
+<text x="109" y="62" font-size="31" fill="#112D42" font-weight="700" text-anchor="start">从契约开工到完整签收</text>
+<path d="M615 51h50" stroke="#425F72" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" fill="none" stroke-dasharray="7 6" marker-end="url(#dev01p5)"/>
+<text x="679" y="57" font-size="17" fill="#425F72" font-weight="600" text-anchor="start">开工契约</text>
+<path d="M803 51h50" stroke="#235D9C" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" fill="none" marker-end="url(#dev01p0)"/>
+<text x="867" y="57" font-size="17" fill="#425F72" font-weight="600" text-anchor="start">真实接线</text>
+<path d="M984 51h50" stroke="#112D42" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="none" marker-end="url(#dev01p4)"/>
+<text x="1048" y="57" font-size="17" fill="#425F72" font-weight="600" text-anchor="start">签收依赖</text>
+
+<text x="36" y="108" font-size="19" font-weight="500" fill="#112D42">四条开发线分别取证。Memory 与 Harness 默认由 VFS 同进程装配。箭头表示交接依赖，具体前置见任务清单。</text>
+<rect x="36" y="135" width="1128" height="100" rx="12" stroke="#112D42" stroke-opacity=".38" fill="#EEF3F6"/>
+<text x="54" y="172" font-size="21" font-weight="700" fill="#112D42">P0   只冻结直接使用的字段和样本    ·    T025 – T029</text>
+<text x="54" y="207" font-size="18" font-weight="500" fill="#112D42">C01 端协议    C02 事件    C03 级联    C04 授权    C05 行动    C06 工具    C07 引用    C08 通知    C09 记忆</text>
+<path d="M171 235V279" data-wire="1" stroke="#425F72" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p5)" stroke-dasharray="6 6"/>
+<rect x="36" y="280" width="270" height="196" rx="12" stroke="#235D9C" stroke-opacity=".38" fill="#EEF6FE"/>
+<text x="54" y="317" font-size="21" font-weight="700" fill="#235D9C">前台 SDK   ·   R1</text>
+<text x="54" y="352" font-size="18" font-weight="500" fill="#112D42">ESP32 / Android / Go</text>
+<text x="54" y="383" font-size="18" font-weight="500" fill="#112D42">各端独立接 C01 替身</text>
+<text x="54" y="414" font-size="18" font-weight="500" fill="#112D42">采播、停播、已播游标</text>
+<text x="54" y="445" font-size="18" font-weight="500" fill="#112D42">按宿主分别核对</text>
+<path d="M457 235V279" data-wire="1" stroke="#425F72" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p5)" stroke-dasharray="6 6"/>
+<rect x="322" y="280" width="270" height="196" rx="12" stroke="#654197" stroke-opacity=".38" fill="#F4EFFB"/>
+<text x="340" y="317" font-size="21" font-weight="700" fill="#654197">Go VFS   ·   R2 / R3 / A1</text>
+<text x="340" y="352" font-size="18" font-weight="500" fill="#112D42">终稿、话权、身份与授权</text>
+<text x="340" y="383" font-size="18" font-weight="500" fill="#112D42">外部模型 URL 适配</text>
+<text x="340" y="414" font-size="18" font-weight="500" fill="#112D42">模拟前台与业务端口</text>
+<text x="340" y="445" font-size="18" font-weight="500" fill="#112D42">R3 独占装配入口</text>
+<path d="M743 235V279" data-wire="1" stroke="#425F72" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p5)" stroke-dasharray="6 6"/>
+<rect x="608" y="280" width="270" height="196" rx="12" stroke="#9A510F" stroke-opacity=".38" fill="#FFF5E8"/>
+<text x="626" y="317" font-size="21" font-weight="700" fill="#9A510F">Harness   ·   规划与执行</text>
+<text x="626" y="352" font-size="18" font-weight="500" fill="#112D42">规划只交候选或提案</text>
+<text x="626" y="383" font-size="18" font-weight="500" fill="#112D42">A2 账本与执行队列</text>
+<text x="626" y="414" font-size="18" font-weight="500" fill="#112D42">A3 工具与报告核验</text>
+<text x="626" y="445" font-size="18" font-weight="500" fill="#112D42">A4 通知及核销</text>
+<path d="M1029 235V279" data-wire="1" stroke="#425F72" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p5)" stroke-dasharray="6 6"/>
+<rect x="894" y="280" width="270" height="196" rx="12" stroke="#006C60" stroke-opacity=".38" fill="#E7F6F1"/>
+<text x="912" y="317" font-size="21" font-weight="700" fill="#006C60">Memory   ·   M1 / M2</text>
+<text x="912" y="352" font-size="18" font-weight="500" fill="#112D42">C09 接模拟调用方</text>
+<text x="912" y="383" font-size="18" font-weight="500" fill="#112D42">短期压缩与限时召回</text>
+<text x="912" y="414" font-size="18" font-weight="500" fill="#112D42">长期提炼、修订与淘汰</text>
+<text x="912" y="445" font-size="18" font-weight="500" fill="#112D42">独立库，单分区单写</text>
+<path d="M171 476V547" data-wire="1" stroke="#235D9C" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p0)"/>
+<path d="M457 476V547" data-wire="1" stroke="#654197" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p1)"/>
+<path d="M679 476V547" data-wire="1" stroke="#9A510F" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p3)"/>
+<text x="572" y="518" font-size="17" font-weight="500" fill="#9A510F">纯答复规划</text>
+<rect x="36" y="548" width="695" height="112" rx="12" stroke="#235D9C" stroke-opacity=".38" fill="#EEF6FE"/>
+<text x="54" y="585" font-size="21" font-weight="700" fill="#235D9C">级联接通   ·   T039</text>
+<text x="54" y="620" font-size="18" font-weight="500" fill="#112D42">前台 ↔ 会话 ↔ 纯答复规划，VFS 经适配器访问真实 ASR → LLM → TTS</text>
+<text x="54" y="651" font-size="18" font-weight="500" fill="#112D42">核对同轮输入与播放。可用于联调，真机与完整 V1 分别验收。</text>
+<path d="M205 660V765" data-wire="1" stroke="#235D9C" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p0)"/>
+<path d="M524 660V765" data-wire="1" stroke="#235D9C" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p0)"/>
+<path d="M812 476V765" data-wire="1" stroke="#9A510F" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p3)"/>
+<text x="824" y="577" font-size="17" font-weight="500" fill="#9A510F">执行</text>
+<path d="M1060 476V765" data-wire="1" stroke="#006C60" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p2)"/>
+<text x="1072" y="577" font-size="17" font-weight="500" fill="#006C60">记忆</text>
+<path d="M700 660V707H800Q812 681 824 707H916V765" data-wire="1" stroke="#235D9C" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#dev01p0)"/>
+<text x="709" y="689" font-size="16" font-weight="500" fill="#654197">共用 A1 授权</text>
+<rect x="36" y="766" width="358" height="128" rx="12" stroke="#235D9C" stroke-opacity=".38" fill="#EEF6FE"/>
+<text x="54" y="803" font-size="21" font-weight="700" fill="#235D9C">V1   级联与宿主取证</text>
+<text x="54" y="838" font-size="18" font-weight="500" fill="#112D42">A0 / A1 同源音频与回执轨迹</text>
+<text x="54" y="869" font-size="18" font-weight="500" fill="#112D42">声学、数字、长稳分列</text>
+<rect x="426" y="766" width="412" height="128" rx="12" stroke="#9A510F" stroke-opacity=".38" fill="#FFF5E8"/>
+<text x="444" y="803" font-size="21" font-weight="700" fill="#9A510F">执行接线   ·   T015–T017</text>
+<text x="444" y="838" font-size="18" font-weight="500" fill="#112D42">审批、真实工具与后台推理</text>
+<text x="444" y="869" font-size="18" font-weight="500" fill="#112D42">核验结果、挂断后收件与重开</text>
+<rect x="866" y="766" width="298" height="128" rx="12" stroke="#006C60" stroke-opacity=".38" fill="#E7F6F1"/>
+<text x="884" y="803" font-size="21" font-weight="700" fill="#006C60">记忆接线   ·   T020</text>
+<text x="884" y="838" font-size="18" font-weight="500" fill="#112D42">当前轮采纳与迟回隔离</text>
+<text x="884" y="869" font-size="18" font-weight="500" fill="#112D42">核对所选实例与撤权</text>
+<path d="M620 894V932" data-wire="1" stroke="#112D42" stroke-width="4" stroke-linejoin="round" fill="none" marker-end="url(#dev01p4)"/>
+<path d="M1014 894V932" data-wire="1" stroke="#112D42" stroke-width="4" stroke-linejoin="round" fill="none" marker-end="url(#dev01p4)"/>
+<rect x="426" y="933" width="738" height="87" rx="12" stroke="#112D42" stroke-opacity=".38" fill="#EEF3F6"/>
+<text x="444" y="970" font-size="21" font-weight="700" fill="#112D42">V2   联合验收   ·   T022</text>
+<text x="444" y="1005" font-size="18" font-weight="500" fill="#112D42">报告替换样本，重新核权后查原件与偏好。缺证据回对应分支。</text>
+<path d="M205 894V1048" data-wire="1" stroke="#112D42" stroke-width="4" stroke-linejoin="round" fill="none" marker-end="url(#dev01p4)"/>
+<path d="M793 1020V1048" data-wire="1" stroke="#112D42" stroke-width="4" stroke-linejoin="round" fill="none" marker-end="url(#dev01p4)"/>
+<text x="226" y="968" font-size="16" font-weight="500" fill="#425F72">按目标宿主分别取证</text>
+<rect x="36" y="1049" width="1128" height="60" rx="9" fill="#112D42"/><text x="58" y="1087" font-size="21" fill="#fff" font-weight="600">T023 / T024   复核与签收　汇集 V1、V2、目标配置、授权同步与故障证据。RK3576 同机试验另列。</text></svg>

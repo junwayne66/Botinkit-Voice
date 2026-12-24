@@ -1,0 +1,459 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "C02 v1 · 会话观测值 · 未与用户授权绑定",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_call_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connection_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "policy": {
+          "enum": [
+            "normal",
+            "listen_only"
+          ]
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "input_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "segment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "FinalEvent"
+        },
+        "final": {
+          "const": true
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connection_generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "origin": {
+          "enum": [
+            "unknown",
+            "local",
+            "remote"
+          ]
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes": {
+          "type": "object",
+          "properties": {
+            "turn_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "turn_id",
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "original_call_key",
+        "session_id",
+        "conversation_id",
+        "connection_id",
+        "occurred_at",
+        "policy",
+        "turn_id",
+        "revision",
+        "input_epoch",
+        "segment_id",
+        "kind",
+        "final",
+        "text"
+      ],
+      "additionalProperties": false,
+      "dependencies": {
+        "scope_ref": [
+          "scope_version"
+        ],
+        "scope_version": [
+          "scope_ref"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_call_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connection_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "policy": {
+          "enum": [
+            "normal",
+            "listen_only"
+          ]
+        },
+        "turn_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "input_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "segment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "kind": {
+          "const": "PlaybackPrefix"
+        },
+        "ack_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "position_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "played_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "alignment": {
+          "enum": [
+            "unknown",
+            "sentence",
+            "word",
+            "estimated"
+          ]
+        },
+        "final": {
+          "type": "boolean"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clock_segment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error_bound_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Missing or null means unknown, never zero."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connection_generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "event_id",
+        "original_call_key",
+        "session_id",
+        "conversation_id",
+        "connection_id",
+        "occurred_at",
+        "policy",
+        "turn_id",
+        "revision",
+        "input_epoch",
+        "segment_id",
+        "response_id",
+        "item_id",
+        "epoch",
+        "kind",
+        "ack_seq",
+        "position_ms",
+        "played_ms",
+        "alignment",
+        "final"
+      ],
+      "additionalProperties": false,
+      "dependencies": {
+        "scope_ref": [
+          "scope_version"
+        ],
+        "scope_version": [
+          "scope_ref"
+        ],
+        "text": {
+          "required": [
+            "method",
+            "clock_segment",
+            "error_bound_ms"
+          ],
+          "properties": {
+            "alignment": {
+              "enum": [
+                "word",
+                "sentence"
+              ]
+            },
+            "method": {
+              "enum": [
+                "render_cursor",
+                "output_timestamp",
+                "loopback"
+              ]
+            },
+            "error_bound_ms": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_call_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connection_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "policy": {
+          "enum": [
+            "normal",
+            "listen_only"
+          ]
+        },
+        "kind": {
+          "const": "CallEnded"
+        },
+        "end_confirmed": {
+          "type": "boolean",
+          "description": "A confirmed end can support notification only with both end_basis and end_version. Legacy observations may omit both."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "final": {
+          "type": "boolean"
+        },
+        "connection_generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_basis": {
+          "enum": [
+            "explicit_hangup",
+            "resume_expired",
+            "transport_disconnect",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "original_call_key",
+        "session_id",
+        "conversation_id",
+        "connection_id",
+        "occurred_at",
+        "policy",
+        "kind",
+        "end_confirmed",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "dependencies": {
+        "scope_ref": [
+          "scope_version"
+        ],
+        "scope_version": [
+          "scope_ref"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "end_confirmed": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "dependencies": {
+              "end_basis": [
+                "end_version"
+              ],
+              "end_version": [
+                "end_basis"
+              ]
+            },
+            "properties": {
+              "end_basis": {
+                "enum": [
+                  "explicit_hangup",
+                  "resume_expired"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "end_confirmed": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "end_basis": {
+                "enum": [
+                  "transport_disconnect",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

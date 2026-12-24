@@ -1,0 +1,19 @@
+flowchart TB
+%% 两小时逻辑会话可在 55、110 分钟轮换连接。旧音频按媒体代次隔离。
+%% 失联至可达 ≤30 秒可申请。可达后目标 5 秒内就绪，含鉴权。超窗、换人或丢状态须重呼，挂断优先。
+E1["E1 的旧音频"]
+Gate["当前播放代次"]
+Drop["丢弃旧音"]
+Lost["失联与本地停播"]
+Resume["续接资格核验"]
+E2["同一主体与快照"]
+Control["控制状态对齐"]
+Transfer["交接写入权"]
+Ready["E2 恢复媒体"]
+E1 -->|校验回复| Gate
+Gate -->|已过期| Drop
+Lost -->|可达后申请| Resume
+E2 <-->|核对主体与连续序号| Resume
+Resume -->|资格有效| Control
+Control -->|状态一致| Transfer
+Transfer -->|就绪确认| Ready

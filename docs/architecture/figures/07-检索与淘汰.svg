@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 984" width="1120" height="984" role="img" aria-labelledby="ttl07 desc07" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif"><title id="ttl07">短期按需检索，长期按容量分层</title><desc id="desc07">先核权，再取证。低频资料可冷存和恢复。撤权、删除或到期立即停读，不受访问频率与存储水位影响。</desc><defs><marker id="p070" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#006F65"/></marker><marker id="p071" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#2958A4"/></marker><marker id="p072" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#A24C12"/></marker><marker id="p073" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#694693"/></marker><marker id="p074" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9Z" fill="#49647A"/></marker></defs><rect x="0" y="0" width="1120" height="984" rx="0" fill="#FFFFFF" stroke="none"/><rect x="30" y="26" width="49" height="38" rx="9" fill="#132F44" stroke="none"/><text x="54" y="53" fill="#fff" font-size="22" font-weight="650" text-anchor="middle">07</text><text x="95" y="55" fill="#132F44" font-size="27" font-weight="700" text-anchor="start">短期按需检索，长期按容量分层</text><text x="31" y="96" fill="#49647A" font-size="17" font-weight="500" text-anchor="start">先核权，再取证。低频资料可冷存和恢复。撤权、删除或到期立即停读，不受访问频率与存储水位影响。</text><path d="M30 116 H1090" fill="none" stroke="#D6E2EA" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="152" fill="#2958A4" font-size="20" font-weight="650" text-anchor="start">短期查询</text>
+<text x="1090" y="152" fill="#49647A" font-size="16" font-weight="500" text-anchor="end">直查能回答时跳过扩展检索。虚线表示可选路径。</text>
+<g id="g07Pin" data-node="Pin"><rect x="30" y="174" width="292" height="237" rx="12" fill="#EEF4FF"/><rect x="30" y="188" width="4" height="209" rx="2" fill="#2958A4"/>
+<text x="49" y="206" fill="#2958A4" font-size="20" font-weight="650" text-anchor="start">核权后读 Pin 与已知 ID</text>
+<text x="49" y="236" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">按当前主体、工作域和用途</text>
+<text x="49" y="262" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">限定可读分区与有效版本</text>
+<path d="M49 283 h254" stroke="#2958A4" opacity=".25"/>
+<text x="49" y="315" fill="#2958A4" font-size="16" font-weight="650" text-anchor="start">先取必留内容</text>
+<text x="49" y="341" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">保留更正、否定与任务引用</text>
+<text x="49" y="367" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">已知标识直接回查原文或账本</text>
+<text x="49" y="393" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">证据不足时再扩展搜索</text>
+</g>
+<g id="g07Lex" data-node="Lex"><rect x="414" y="174" width="292" height="91" rx="12" fill="#EEF4FF"/><rect x="414" y="188" width="4" height="63" rx="2" fill="#2958A4"/>
+<text x="433" y="206" fill="#2958A4" font-size="20" font-weight="650" text-anchor="start">RAM 与分区 FTS5</text>
+<text x="433" y="236" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">查本通近轮与获准分区的原句</text>
+</g>
+<g id="g07Vec" data-node="Vec"><rect x="414" y="320" width="292" height="91" rx="12" fill="#F2ECFA"/><rect x="414" y="334" width="4" height="63" rx="2" fill="#694693"/>
+<text x="433" y="352" fill="#694693" font-size="20" font-weight="650" text-anchor="start">可选的并行向量检索</text>
+<text x="433" y="382" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">仅补充同一授权范围的候选</text>
+</g>
+<g id="g07Rank" data-node="Rank"><rect x="798" y="174" width="292" height="237" rx="12" fill="#EFF4F7"/><rect x="798" y="188" width="4" height="209" rx="2" fill="#49647A"/>
+<text x="817" y="206" fill="#49647A" font-size="20" font-weight="650" text-anchor="start">筛选、排序与组装</text>
+<text x="817" y="236" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">复核权限与版本，排除失效项</text>
+<text x="817" y="262" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">有据的更正优先于相似度</text>
+<path d="M817 283 h254" stroke="#49647A" opacity=".25"/>
+<text x="817" y="315" fill="#49647A" font-size="16" font-weight="650" text-anchor="start">限制检索结果与总耗时</text>
+<text x="817" y="341" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">最多 5 项且不超过 2,000 token</text>
+<text x="817" y="367" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">快照总预算建议 80 ms</text>
+<text x="817" y="393" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">不等待迟到的候选</text>
+</g>
+<g id="g07Reply" data-node="Reply"><rect x="30" y="486" width="507" height="83" rx="12" fill="#E6F6F1"/><rect x="30" y="500" width="4" height="55" rx="2" fill="#006F65"/>
+<text x="49" y="518" fill="#006F65" font-size="20" font-weight="650" text-anchor="start">按证据回答</text>
+<text x="49" y="548" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">输出前复核授权与来源。任务状态只认账本回执。</text>
+</g>
+<g id="g07Ask" data-node="Ask"><rect x="583" y="486" width="507" height="83" rx="12" fill="#FCF0DD"/><rect x="583" y="500" width="4" height="55" rx="2" fill="#A24C12"/>
+<text x="602" y="518" fill="#A24C12" font-size="20" font-weight="650" text-anchor="start">澄清或说明暂时无法核实</text>
+<text x="602" y="548" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">不把相似结果当成事实。迟到结果不改写本轮回答。</text>
+</g>
+<path data-from="Pin" data-to="Lex" d="M322 222 H414" stroke="#2958A4" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p071)"><title>按需</title></path>
+<text x="368" y="211" fill="#2958A4" font-size="15" font-weight="600" text-anchor="middle">按需</text>
+<path data-from="Pin" data-to="Vec" d="M322 368 H414" stroke="#694693" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#p073)"><title>可选并行</title></path>
+<text x="368" y="357" fill="#694693" font-size="15" font-weight="600" text-anchor="middle">可选并行</text>
+<path data-from="Pin" data-to="Rank" d="M322 298 H798" stroke="#2958A4" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p071)"><title>必留项与直查证据</title></path>
+<text x="560" y="289" fill="#2958A4" font-size="15" font-weight="600" text-anchor="middle">必留项与直查证据</text>
+<path data-from="Lex" data-to="Rank" d="M706 222 H798" stroke="#2958A4" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p071)"><title>原文证据</title></path>
+<text x="752" y="211" fill="#2958A4" font-size="15" font-weight="600" text-anchor="middle">原文证据</text>
+<path data-from="Vec" data-to="Rank" d="M706 368 H798" stroke="#694693" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#p073)"><title>候选引用</title></path>
+<text x="752" y="357" fill="#694693" font-size="15" font-weight="600" text-anchor="middle">候选引用</text>
+<path data-from="Rank" data-to="Reply" d="M856 411 V452 H284 V486" stroke="#006F65" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p070)"><title>证据充分</title></path>
+<text x="560" y="442" fill="#006F65" font-size="15" font-weight="600" text-anchor="middle">证据充分</text>
+<path data-from="Rank" data-to="Ask" d="M946 411 V486" stroke="#A24C12" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p072)"><title>模糊或超时</title></path>
+<text x="1011" y="456" fill="#A24C12" font-size="15" font-weight="600" text-anchor="middle">模糊或超时</text>
+<path d="M30 599 H1090" fill="none" stroke="#D6E2EA"/>
+<text x="30" y="634" fill="#006F65" font-size="20" font-weight="650" text-anchor="start">长期容量维护</text>
+<text x="1090" y="634" fill="#49647A" font-size="16" font-weight="500" text-anchor="end">分区独立计量，低频只影响存放层级。</text>
+<g id="g07Water" data-node="Water"><rect x="30" y="656" width="292" height="110" rx="12" fill="#E6F6F1"/><rect x="30" y="670" width="4" height="82" rx="2" fill="#006F65"/>
+<text x="49" y="688" fill="#006F65" font-size="20" font-weight="650" text-anchor="start">检查分区水位与保护项</text>
+<text x="49" y="718" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">保护更正、否定、唯一证据</text>
+<text x="49" y="744" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">和用户明确要求记住的内容</text>
+</g>
+<g id="g07Merge" data-node="Merge"><rect x="414" y="656" width="292" height="110" rx="12" fill="#E6F6F1"/><rect x="414" y="670" width="4" height="82" rx="2" fill="#006F65"/>
+<text x="433" y="688" fill="#006F65" font-size="20" font-weight="650" text-anchor="start">巩固去重，移出热层</text>
+<text x="433" y="718" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">合并等价记录，保留来源版本</text>
+<text x="433" y="744" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">仅将可降级项移出常用集合</text>
+</g>
+<g id="g07Cold" data-node="Cold"><rect x="798" y="656" width="292" height="110" rx="12" fill="#E6F6F1"/><rect x="798" y="670" width="4" height="82" rx="2" fill="#006F65"/>
+<text x="817" y="688" fill="#006F65" font-size="20" font-weight="650" text-anchor="start">可逆冷存，按需恢复</text>
+<text x="817" y="718" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">保留定位与证据，恢复前复核</text>
+<text x="817" y="744" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">当前授权、有效期和删除标记</text>
+</g>
+<path data-from="Water" data-to="Merge" d="M322 716 H414" stroke="#006F65" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p070)"><title>达水位</title></path>
+<text x="368" y="705" fill="#006F65" font-size="15" font-weight="600" text-anchor="middle">达水位</text>
+<path data-from="Merge" data-to="Cold" d="M706 716 H798" stroke="#006F65" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p070)"><title>可降级项</title></path>
+<text x="752" y="705" fill="#006F65" font-size="15" font-weight="600" text-anchor="middle">可降级项</text>
+<text x="30" y="820" fill="#A24C12" font-size="20" font-weight="650" text-anchor="start">撤销与清理</text>
+<text x="1090" y="820" fill="#49647A" font-size="16" font-weight="500" text-anchor="end">独立优先处理。保护项同样适用，停读不等于完成清理。</text>
+<g id="g07Revoke" data-node="Revoke"><rect x="30" y="842" width="292" height="110" rx="12" fill="#FCF0DD"/><rect x="30" y="856" width="4" height="82" rx="2" fill="#A24C12"/>
+<text x="49" y="874" fill="#A24C12" font-size="20" font-weight="650" text-anchor="start">撤权、删除或到期</text>
+<text x="49" y="904" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">按主体、用途和目标确定范围</text>
+<text x="49" y="930" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">无需等待容量维护</text>
+</g>
+<g id="g07Block" data-node="Block"><rect x="414" y="842" width="292" height="110" rx="12" fill="#FCF0DD"/><rect x="414" y="856" width="4" height="82" rx="2" fill="#A24C12"/>
+<text x="433" y="874" fill="#A24C12" font-size="20" font-weight="650" text-anchor="start">立即屏蔽旧版本</text>
+<text x="433" y="904" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">禁止读取、输出和旧作业回填</text>
+<text x="433" y="930" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">同步阻断热层与冷存恢复</text>
+</g>
+<g id="g07Purge" data-node="Purge"><rect x="798" y="842" width="292" height="110" rx="12" fill="#FCF0DD"/><rect x="798" y="856" width="4" height="82" rx="2" fill="#A24C12"/>
+<text x="817" y="874" fill="#A24C12" font-size="20" font-weight="650" text-anchor="start">逐项核销索引与副本</text>
+<text x="817" y="904" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">按范围清理摘要、索引与副本</text>
+<text x="817" y="930" fill="#132F44" font-size="16" font-weight="500" text-anchor="start">未确认的清理保留待核状态</text>
+</g>
+<path data-from="Revoke" data-to="Block" d="M322 902 H414" stroke="#A24C12" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p072)"><title>立即停读</title></path>
+<text x="368" y="891" fill="#A24C12" font-size="15" font-weight="600" text-anchor="middle">立即停读</text>
+<path data-from="Block" data-to="Purge" d="M706 902 H798" stroke="#A24C12" fill="none" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#p072)"><title>按范围</title></path>
+<text x="752" y="891" fill="#A24C12" font-size="15" font-weight="600" text-anchor="middle">按范围</text>
+</svg>

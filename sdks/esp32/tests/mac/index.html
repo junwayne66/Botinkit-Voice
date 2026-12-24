@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botinkit-Voice · ESP32 方屏</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#182632;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1010px;padding:0 30px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:86px;border-bottom:1px solid #d9dfe5}
+strong{font-size:19px;letter-spacing:-.7px}
+svg{vertical-align:middle;margin-right:10px}
+#status{font-size:13px;color:#145944;background:#d9efe7;padding:5px 13px;border-radius:24px}
+#status:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:8px}
+#status.error{color:#9b354a;background:#fce3e8}
+section{display:grid;grid-template-columns:46% 1fr;gap:44px;margin:48px 0}
+article{align-self:center;min-width:0}
+h1{font-size:30px;line-height:1.25;letter-spacing:-1px;margin:8px 0}
+p{color:#556778;margin:12px 0 22px}
+small,footer{font-size:13px;color:#56687a}
+figure{margin:0;align-self:center;text-align:center}
+.shell{padding:13px;border:2px solid #394454;border-radius:12%;background:#101823;box-shadow:0 24px 45px -20px #172c4e77,inset 0 0 0 2px #535d68;width:min(100%,370px);margin:auto}
+canvas{display:block;background:#091425;width:100%;aspect-ratio:1;border-radius:9%;touch-action:none;cursor:pointer}
+figcaption{margin-top:25px;font:12px ui-monospace,monospace;color:#5f7183;letter-spacing:1px}
+.panel{padding:19px 21px;border:1px solid #dde4e9;border-radius:18px;background:white}
+#phrase{font-weight:600;font-size:20px;margin:8px 0}
+#hint{min-height:44px;font-size:14px;color:#536578}
+button{font:inherit;font-weight:500;color:#203650;border-radius:11px;border:1px solid #ccd5de;background:white;padding:10px 16px;cursor:pointer}
+button:hover:enabled{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:default}
+#next{flex:1;background:#164bce;border-color:#164bce;color:white}
+.row{margin-top:16px}
+.settings{margin:0 0 14px;border-bottom:1px solid #e5ebf0;padding-bottom:12px;color:#425568;font-size:14px}
+input{accent-color:#164bce;vertical-align:middle;width:16px;height:16px}
+h2{font-size:14px;margin:23px 0 8px}
+ol{list-style:none;margin:0;padding:0;min-height:110px}
+li{display:flex;gap:14px;font-size:13px;line-height:2.1;white-space:nowrap;overflow:hidden}
+li span{overflow:hidden;text-overflow:ellipsis}
+time{font:12px/2.25 ui-monospace,monospace;color:#5e7183}
+footer{border-top:1px solid #d9dfe5;padding:17px 0;flex-wrap:wrap}
+@media(max-width:760px){main{padding:0 19px}header{height:62px}section{grid-template-columns:1fr;margin:18px 0;gap:18px}.shell{max-width:286px}figcaption{margin-top:13px}h1{font-size:23px}p{margin:6px 0 12px}.panel{padding:14px}#hint{min-height:0}}
+</style>
+<main>
+<header><strong><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#2155cb" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M3 11v6m5-10v14m5-18v22M18 8v12m5-10v8"/></svg>Botinkit-Voice</strong><span id="status" role="status">载入方屏</span></header>
+<section>
+<figure><div class="shell"><canvas width="240" height="240" aria-label="ESP32 通话触屏，回车接听、M 切换静音、Esc 挂断" tabindex="0"></canvas></div><figcaption>LVGL · 240 × 240 · RGB565</figcaption></figure>
+<article>
+<small>ESP32　/　MAC 模拟器</small>
+<h1>方屏通话验收</h1>
+<p id="intro">点绿色电话，体验 6 句合成语音。全程不使用麦克风。</p>
+<div class="panel">
+<div class="row settings"><label><input id="auto" type="checkbox" checked> 自动演示</label>
+<label><input id="silent" type="checkbox"> 无声验收（仅数字）</label></div>
+<small id="count">合成输入</small>
+<div id="phrase">准备中</div>
+<div id="hint" role="status">等待本机模拟器。</div>
+<div class="row"><button id="next" disabled>送入语音</button><button id="resume" disabled>模拟断线</button></div>
+</div>
+<h2>通话事件</h2><ol aria-live="polite"></ol>
+</article>
+</section>
+<footer><span id="mode">本机回环</span><span id="output">↵ 接听　 M 闭麦 / 开麦　 Esc 挂断</span></footer>
+</main><script type="module" src="/app.js"></script></html>
